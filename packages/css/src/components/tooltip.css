@@ -1,0 +1,72 @@
+/* Tooltip: pure CSS. The wrapper holds the trigger and the tip; hover or focus inside shows it.
+   Where CSS anchor positioning and anchor-scope exist, the tip is anchored and flips at viewport edges. */
+@layer yk21w.components {
+  .yk21w-tooltip {
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    flex: none;
+  }
+
+  .yk21w-tooltip-content {
+    position: absolute;
+    z-index: var(--yk21w-layer-popover);
+    inset-block-end: calc(100% + var(--yk21w-space-2));
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    width: max-content;
+    max-width: 240px;
+    padding: var(--yk21w-space-1) var(--yk21w-space-2);
+    border-radius: var(--yk21w-radius-sm);
+    background: var(--yk21w-tooltip-bg);
+    color: var(--yk21w-tooltip-fg);
+    font-size: var(--yk21w-text-xs);
+    line-height: var(--yk21w-leading-xs);
+    font-weight: var(--yk21w-weight-medium);
+    text-align: center;
+    white-space: normal;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--yk21w-duration-fast) var(--yk21w-ease),
+      visibility 0s linear var(--yk21w-duration-fast);
+  }
+
+  .yk21w-tooltip:hover > .yk21w-tooltip-content,
+  .yk21w-tooltip:has(> :focus-visible) > .yk21w-tooltip-content {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 300ms, 300ms;
+  }
+  .yk21w-tooltip:has(> :focus-visible) > .yk21w-tooltip-content { transition-delay: 0s, 0s; }
+
+  .yk21w-tooltip-bottom > .yk21w-tooltip-content { inset-block: calc(100% + var(--yk21w-space-2)) auto; }
+  .yk21w-tooltip-start > .yk21w-tooltip-content { inset-block: 50% auto; inset-inline: auto calc(100% + var(--yk21w-space-2)); translate: 0 -50%; }
+  .yk21w-tooltip-end > .yk21w-tooltip-content { inset-block: 50% auto; inset-inline: calc(100% + var(--yk21w-space-2)) auto; translate: 0 -50%; }
+
+  @supports (anchor-scope: all) and (position-try-fallbacks: flip-block) {
+    .yk21w-tooltip { anchor-scope: --yk21w-tip; }
+    .yk21w-tooltip > :first-child { anchor-name: --yk21w-tip; }
+    .yk21w-tooltip > .yk21w-tooltip-content {
+      position: fixed;
+      position-anchor: --yk21w-tip;
+      inset: auto;
+      translate: none;
+      margin: var(--yk21w-space-2);
+      position-area: block-start;
+      position-try-fallbacks: flip-block, flip-inline;
+    }
+    .yk21w-tooltip-bottom > .yk21w-tooltip-content { inset: auto; position-area: block-end; }
+    .yk21w-tooltip-start > .yk21w-tooltip-content { inset: auto; translate: none; position-area: inline-start; }
+    .yk21w-tooltip-end > .yk21w-tooltip-content { inset: auto; translate: none; position-area: inline-end; }
+    /* Inside dialogs and popovers the tip does not flip: WebKit freezes when a top-layer element
+       holding a tip with position-try fallbacks closes. */
+    :where(dialog, [popover]) .yk21w-tooltip > .yk21w-tooltip-content { position-try-fallbacks: none; }
+  }
+
+  @media (hover: none) {
+    .yk21w-tooltip:hover:not(:has(> :focus-visible)) > .yk21w-tooltip-content { opacity: 0; visibility: hidden; }
+  }
+}

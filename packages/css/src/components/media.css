@@ -1,0 +1,121 @@
+/* Carousel and Code Block. */
+@layer yk21w.components {
+  /* Carousel: native scroll snapping gives swipe; the behaviour adds buttons, indicators and autoplay. */
+  .yk21w-carousel { display: grid; gap: var(--yk21w-space-3); min-width: 0; }
+  .yk21w-carousel-track {
+    display: flex;
+    gap: var(--yk21w-space-4);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-radius: var(--yk21w-radius-md);
+  }
+  .yk21w-carousel-track::-webkit-scrollbar { display: none; }
+  .yk21w-carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    border-radius: var(--yk21w-radius-md);
+    overflow: hidden;
+  }
+  /* Several per view: as many as fit at 240px or more, up to three. */
+  .yk21w-carousel-multi .yk21w-carousel-slide { flex-basis: max(min(100%, 240px), calc((100% - 2 * var(--yk21w-space-4)) / 3)); }
+  .yk21w-carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: var(--yk21w-space-3); }
+  .yk21w-carousel-buttons { display: flex; align-items: center; gap: var(--yk21w-space-2); }
+  .yk21w-carousel-dots { display: flex; flex-wrap: wrap; align-items: center; gap: var(--yk21w-space-1); }
+  .yk21w-carousel-dot {
+    width: var(--yk21w-space-6);
+    height: var(--yk21w-space-6);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    border-radius: var(--yk21w-radius-sm);
+  }
+  .yk21w-carousel-dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: var(--yk21w-radius-full);
+    background: var(--yk21w-border-strong);
+    transition: background-color var(--yk21w-duration-fast) var(--yk21w-ease), scale var(--yk21w-duration-fast) var(--yk21w-ease);
+  }
+  .yk21w-carousel-dot:hover::before { background: var(--yk21w-fg-subtle); }
+  .yk21w-carousel-dot[aria-current='true']::before { background: var(--yk21w-primary); scale: 1.5; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .yk21w-carousel-track { scroll-behavior: auto; }
+  }
+
+  /* Code Block */
+  .yk21w-code {
+    min-width: 0;
+    margin: 0;
+    border: var(--yk21w-border-width) solid var(--yk21w-border);
+    border-radius: var(--yk21w-radius-md);
+    background: var(--yk21w-code-bg);
+    color: var(--yk21w-code-fg);
+    overflow: hidden;
+  }
+  .yk21w-code-header {
+    display: flex;
+    align-items: center;
+    gap: var(--yk21w-space-2);
+    min-height: var(--yk21w-control-md);
+    padding: var(--yk21w-space-1) var(--yk21w-space-1) var(--yk21w-space-1) var(--yk21w-space-3);
+    border-block-end: var(--yk21w-border-width) solid var(--yk21w-border);
+    color: var(--yk21w-fg-muted);
+    font-size: var(--yk21w-text-xs);
+    line-height: var(--yk21w-leading-xs);
+  }
+  .yk21w-code-header > .yk21w-icon { width: var(--yk21w-icon-sm); height: var(--yk21w-icon-sm); }
+  .yk21w-code-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--yk21w-font-code); }
+  .yk21w-code pre {
+    margin: 0;
+    padding: var(--yk21w-space-3) 0;
+    overflow: auto;
+    font-size: var(--yk21w-text-xs);
+    line-height: calc(var(--yk21w-leading-xs) + var(--yk21w-space-1));
+    tab-size: 2;
+  }
+  .yk21w-code code { display: block; min-width: fit-content; font-family: var(--yk21w-font-code); }
+  .yk21w-code-line { display: block; padding: 0 var(--yk21w-space-4); white-space: pre; }
+  .yk21w-code-line:empty::after { content: ' '; }
+
+  .yk21w-code[data-line-numbers] code { counter-reset: yk21w-line; }
+  .yk21w-code[data-line-numbers] .yk21w-code-line { padding-inline-start: var(--yk21w-space-2); }
+  .yk21w-code[data-line-numbers] .yk21w-code-line::before {
+    counter-increment: yk21w-line;
+    content: counter(yk21w-line);
+    display: inline-block;
+    width: var(--yk21w-space-8);
+    margin-inline-end: var(--yk21w-space-4);
+    color: var(--yk21w-fg-subtle);
+    text-align: end;
+    user-select: none;
+  }
+
+  .yk21w-code-added { background: var(--yk21w-code-added); }
+  .yk21w-code-removed { background: var(--yk21w-code-removed); }
+  .yk21w-code-added::after,
+  .yk21w-code-removed::after { content: none; }
+  .yk21w-code-line.yk21w-code-added > .yk21w-code-mark,
+  .yk21w-code-line.yk21w-code-removed > .yk21w-code-mark { color: var(--yk21w-fg-muted); user-select: none; }
+
+  /* Terminal: prompt lines start with $ that cannot be selected. */
+  .yk21w-code-prompt::before { content: '$ '; color: var(--yk21w-fg-subtle); user-select: none; }
+  .yk21w-code-output { color: var(--yk21w-fg-muted); }
+
+  /* Highlighter tokens */
+  .yk21w-tok-keyword { color: var(--yk21w-code-keyword); }
+  .yk21w-tok-string { color: var(--yk21w-code-string); }
+  .yk21w-tok-number { color: var(--yk21w-code-number); }
+  .yk21w-tok-comment { color: var(--yk21w-code-comment); font-style: italic; }
+  .yk21w-tok-function { color: var(--yk21w-code-function); }
+  .yk21w-tok-tag { color: var(--yk21w-code-tag); }
+  .yk21w-tok-attr { color: var(--yk21w-code-attr); }
+}

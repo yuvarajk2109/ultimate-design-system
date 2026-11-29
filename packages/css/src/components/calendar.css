@@ -1,0 +1,86 @@
+/* Calendar and Date Picker. */
+@layer yk21w.components {
+  .yk21w-calendar {
+    --_cell: var(--yk21w-control-md);
+    display: inline-grid;
+    width: fit-content;
+    gap: var(--yk21w-space-2);
+    max-width: 100%;
+    user-select: none;
+  }
+  .yk21w-calendar-header { display: flex; align-items: center; justify-content: space-between; gap: var(--yk21w-space-2); }
+  .yk21w-calendar-title { font-weight: var(--yk21w-weight-semibold); }
+  .yk21w-calendar-grid { border-collapse: separate; border-spacing: 0 var(--yk21w-space-1); }
+  .yk21w-calendar-grid th {
+    width: var(--_cell);
+    height: var(--yk21w-space-6);
+    padding: 0;
+    color: var(--yk21w-fg-subtle);
+    font-size: var(--yk21w-text-xs);
+    line-height: var(--yk21w-leading-xs);
+    font-weight: var(--yk21w-weight-medium);
+  }
+  .yk21w-calendar-grid td { padding: 0; }
+  .yk21w-day {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--_cell);
+    height: var(--_cell);
+    padding: 0;
+    border: var(--yk21w-border-width) solid transparent;
+    border-radius: var(--yk21w-radius-md);
+    background: transparent;
+    color: var(--yk21w-fg);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .yk21w-day:hover { background: var(--yk21w-surface-hover); }
+  .yk21w-day[data-outside] { color: var(--yk21w-fg-subtle); }
+  .yk21w-day[data-today] { border-color: var(--yk21w-primary-border); color: var(--yk21w-primary-fg); font-weight: var(--yk21w-weight-semibold); }
+  .yk21w-day:disabled { color: var(--yk21w-fg-disabled); text-decoration: line-through; cursor: not-allowed; background: transparent; }
+  .yk21w-day[data-in-range] { border-radius: 0; background: var(--yk21w-primary-subtle); color: var(--yk21w-fg); }
+  .yk21w-day[aria-selected='true'] { background: var(--yk21w-primary); border-color: var(--yk21w-primary); color: var(--yk21w-on-primary); }
+  .yk21w-day[data-range-start]:not([data-range-end]) { border-start-end-radius: 0; border-end-end-radius: 0; }
+  .yk21w-day[data-range-end]:not([data-range-start]) { border-start-start-radius: 0; border-end-start-radius: 0; }
+  .yk21w-day:focus-visible { outline-offset: 0; z-index: 1; }
+
+  .yk21w-calendar-bordered {
+    padding: var(--yk21w-space-3);
+    border: var(--yk21w-border-width) solid var(--yk21w-border);
+    border-radius: var(--yk21w-radius-md);
+    background: var(--yk21w-surface);
+  }
+
+  /* Date Picker: input group trigger with a popover holding presets and the calendar. */
+  .yk21w-date-picker { display: inline-flex; width: 100%; max-width: 360px; }
+  .yk21w-date-picker > .yk21w-popover-anchor { width: 100%; }
+  .yk21w-date-picker > .yk21w-input-group { cursor: pointer; }
+  .yk21w-date-picker > .yk21w-input-group > .yk21w-input { cursor: pointer; }
+  .yk21w-popover.yk21w-date-panel {
+    max-width: min(560px, 100vw - 32px);
+    padding: var(--yk21w-space-3);
+  }
+  .yk21w-date-panel-body { display: flex; flex-wrap: wrap; gap: var(--yk21w-space-3); }
+  .yk21w-date-presets {
+    display: grid;
+    align-content: start;
+    gap: var(--yk21w-space-1);
+    min-width: 160px;
+    flex: 1 1 160px;
+    padding-inline-end: var(--yk21w-space-3);
+    border-inline-end: var(--yk21w-border-width) solid var(--yk21w-border-subtle);
+  }
+  .yk21w-date-presets > button {
+    height: var(--yk21w-control-sm);
+    padding: 0 var(--yk21w-space-2);
+    border: 0;
+    border-radius: var(--yk21w-radius-sm);
+    background: transparent;
+    color: var(--yk21w-fg);
+    text-align: start;
+    cursor: pointer;
+  }
+  .yk21w-date-presets > button:hover { background: var(--yk21w-surface-hover); }
+  .yk21w-date-presets > button[aria-pressed='true'] { background: var(--yk21w-primary-subtle); color: var(--yk21w-primary-fg); font-weight: var(--yk21w-weight-medium); }
+}

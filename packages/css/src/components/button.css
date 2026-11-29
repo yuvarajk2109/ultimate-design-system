@@ -1,0 +1,152 @@
+/* Button, Icon Button and Button Group.
+   Variants set private --_ properties; status classes swap the colours those properties read. */
+@layer yk21w.components {
+  .yk21w-button {
+    --_fill: var(--yk21w-primary);
+    --_fill-hover: var(--yk21w-primary-hover);
+    --_fill-active: var(--yk21w-primary-active);
+    --_on: var(--yk21w-on-primary);
+    --_fg: var(--yk21w-primary-fg);
+    --_tint: var(--yk21w-primary-subtle);
+    --_tint-hover: var(--yk21w-primary-subtle-hover);
+    --_size: var(--yk21w-control-md);
+
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: var(--yk21w-space-2);
+    min-width: 0;
+    height: var(--_size);
+    padding: 0 var(--yk21w-space-4);
+    border: var(--yk21w-border-width) solid transparent;
+    border-radius: var(--yk21w-button-radius);
+    background: var(--_fill);
+    color: var(--_on);
+    font-family: var(--yk21w-font-body);
+    font-size: var(--yk21w-text-md);
+    line-height: var(--yk21w-leading-md);
+    font-weight: var(--yk21w-weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--yk21w-duration-fast) var(--yk21w-ease),
+      border-color var(--yk21w-duration-fast) var(--yk21w-ease),
+      color var(--yk21w-duration-fast) var(--yk21w-ease);
+  }
+
+  .yk21w-button:hover { background: var(--_fill-hover); }
+  .yk21w-button:active { background: var(--_fill-active); }
+
+  .yk21w-button-secondary {
+    background: var(--yk21w-surface);
+    border-color: var(--yk21w-border-strong);
+    color: var(--yk21w-fg);
+  }
+  .yk21w-button-secondary:hover { background: var(--yk21w-surface-hover); }
+  .yk21w-button-secondary:active { background: var(--yk21w-surface-active); }
+
+  .yk21w-button-tertiary {
+    background: transparent;
+    color: var(--_fg);
+  }
+  .yk21w-button-tertiary:hover { background: var(--_tint); }
+  .yk21w-button-tertiary:active { background: var(--_tint-hover); }
+
+  /* Status tones */
+  .yk21w-button-info { --_fill: var(--yk21w-info); --_on: var(--yk21w-on-info); --_fg: var(--yk21w-info-fg); --_tint: var(--yk21w-info-subtle); }
+  .yk21w-button-success { --_fill: var(--yk21w-success); --_on: var(--yk21w-on-success); --_fg: var(--yk21w-success-fg); --_tint: var(--yk21w-success-subtle); }
+  .yk21w-button-warning { --_fill: var(--yk21w-warning); --_on: var(--yk21w-on-warning); --_fg: var(--yk21w-warning-fg); --_tint: var(--yk21w-warning-subtle); }
+  .yk21w-button-error { --_fill: var(--yk21w-error); --_on: var(--yk21w-on-error); --_fg: var(--yk21w-error-fg); --_tint: var(--yk21w-error-subtle); }
+
+  :is(.yk21w-button-info, .yk21w-button-success, .yk21w-button-warning, .yk21w-button-error) {
+    --_fill-hover: oklch(from var(--_fill) calc(l - 0.05) c h);
+    --_fill-active: oklch(from var(--_fill) calc(l - 0.1) c h);
+    --_tint-hover: oklch(from var(--_tint) calc(l - 0.03) c h);
+  }
+
+  .yk21w-button-secondary:is(.yk21w-button-info, .yk21w-button-success, .yk21w-button-warning, .yk21w-button-error) {
+    color: var(--_fg);
+    border-color: var(--_fill);
+  }
+  .yk21w-button-secondary:is(.yk21w-button-info, .yk21w-button-success, .yk21w-button-warning, .yk21w-button-error):hover {
+    background: var(--_tint);
+  }
+
+  /* Focus: filled buttons keep the ring apart from the fill; outlined and plain ones draw it over their own border. */
+  .yk21w-button:is(.yk21w-button-secondary, .yk21w-button-tertiary):focus-visible { outline-offset: calc(-1 * var(--yk21w-border-width-strong)); }
+
+  /* Sizes */
+  .yk21w-button-sm { --_size: var(--yk21w-control-sm); padding: 0 var(--yk21w-space-3); }
+  .yk21w-button-lg { --_size: var(--yk21w-control-lg); padding: 0 var(--yk21w-space-6); }
+
+  /* Icon only: always a circle, always inside a tooltip. */
+  .yk21w-button-icon {
+    width: var(--_size);
+    padding: 0;
+    border-radius: var(--yk21w-radius-full);
+    flex: none;
+  }
+
+  .yk21w-button .yk21w-icon { width: var(--yk21w-icon-md); height: var(--yk21w-icon-md); }
+  .yk21w-button-sm .yk21w-icon { width: var(--yk21w-icon-sm); height: var(--yk21w-icon-sm); }
+
+  /* Disabled and loading */
+  .yk21w-button:is(:disabled, [aria-disabled='true']) {
+    background: var(--yk21w-surface-sunken);
+    border-color: var(--yk21w-border-subtle);
+    color: var(--yk21w-fg-disabled);
+    cursor: not-allowed;
+  }
+  .yk21w-button-tertiary:is(:disabled, [aria-disabled='true']) {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .yk21w-button[aria-busy='true'] {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+  }
+  /* Loading dots: the spinner drawing, sized to an icon and centred. Shapes live in surface.css. */
+  .yk21w-button[aria-busy='true'] { --_color: var(--_on); }
+  .yk21w-button[aria-busy='true']::before,
+  .yk21w-button[aria-busy='true']::after {
+    position: absolute;
+    inset: 0;
+    width: var(--yk21w-icon-md);
+    height: var(--yk21w-icon-md);
+    margin: auto;
+  }
+  .yk21w-button[aria-busy='true']::before {
+    width: calc(var(--yk21w-icon-md) * 0.84);
+    height: calc(var(--yk21w-icon-md) * 0.84);
+    margin: auto;
+  }
+  .yk21w-button-secondary[aria-busy='true'] { --_color: var(--yk21w-fg); }
+  .yk21w-button-tertiary[aria-busy='true'] { --_color: var(--_fg); }
+
+  /* Button Group */
+  .yk21w-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--yk21w-space-2);
+  }
+  .yk21w-button-group-center { justify-content: center; }
+  .yk21w-button-group-end { justify-content: flex-end; }
+  .yk21w-button-group-between { justify-content: space-between; }
+
+  .yk21w-button-group-attached {
+    gap: 0;
+    flex-wrap: nowrap;
+  }
+  .yk21w-button-group-attached > .yk21w-button { border-radius: 0; }
+  .yk21w-button-group-attached > .yk21w-button + .yk21w-button { margin-inline-start: -1px; }
+  .yk21w-button-group-attached > .yk21w-button:first-child { border-start-start-radius: var(--yk21w-button-radius); border-end-start-radius: var(--yk21w-button-radius); }
+  .yk21w-button-group-attached > .yk21w-button:last-child { border-start-end-radius: var(--yk21w-button-radius); border-end-end-radius: var(--yk21w-button-radius); }
+  .yk21w-button-group-attached > .yk21w-button:focus-visible { position: relative; z-index: 1; }
+}

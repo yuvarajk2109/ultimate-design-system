@@ -1,0 +1,120 @@
+/* Semantic tokens. light-dark() picks the value from the element's colour scheme,
+   so data-theme on any element switches everything inside it. */
+@layer yk21w.tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Backgrounds */
+    --yk21w-bg: light-dark(var(--yk21w-neutral-50), var(--yk21w-neutral-950));
+    --yk21w-surface: light-dark(var(--yk21w-neutral-0), var(--yk21w-neutral-900));
+    --yk21w-surface-raised: light-dark(var(--yk21w-neutral-0), var(--yk21w-neutral-850));
+    --yk21w-surface-sunken: light-dark(var(--yk21w-neutral-100), var(--yk21w-neutral-1000));
+    --yk21w-surface-hover: light-dark(var(--yk21w-neutral-100), var(--yk21w-neutral-800));
+    --yk21w-surface-active: light-dark(var(--yk21w-neutral-150), var(--yk21w-neutral-750));
+
+    /* Text */
+    --yk21w-fg: light-dark(var(--yk21w-neutral-900), oklch(from var(--yk21w-neutral-0) 94% 0 0));
+    --yk21w-fg-muted: light-dark(var(--yk21w-neutral-600), var(--yk21w-neutral-300));
+    --yk21w-fg-subtle: light-dark(var(--yk21w-neutral-500), var(--yk21w-neutral-400));
+    --yk21w-fg-disabled: light-dark(var(--yk21w-neutral-400), var(--yk21w-neutral-600));
+    --yk21w-fg-inverse: light-dark(var(--yk21w-neutral-50), var(--yk21w-neutral-900));
+
+    /* Borders */
+    --yk21w-border: light-dark(var(--yk21w-neutral-200), var(--yk21w-neutral-750));
+    --yk21w-border-strong: light-dark(var(--yk21w-neutral-300), var(--yk21w-neutral-600));
+    --yk21w-border-subtle: light-dark(var(--yk21w-neutral-150), var(--yk21w-neutral-800));
+    --yk21w-border-hover: light-dark(var(--yk21w-neutral-400), var(--yk21w-neutral-500));
+
+    /* Primary */
+    --yk21w-primary: var(--yk21w-primary-600);
+    --yk21w-primary-hover: var(--yk21w-primary-700);
+    --yk21w-primary-active: var(--yk21w-primary-800);
+    --yk21w-primary-subtle: light-dark(var(--yk21w-primary-50), var(--yk21w-primary-950));
+    --yk21w-primary-subtle-hover: light-dark(var(--yk21w-primary-100), var(--yk21w-primary-900));
+    --yk21w-primary-fg: light-dark(var(--yk21w-primary-700), var(--yk21w-primary-300));
+    --yk21w-primary-border: light-dark(var(--yk21w-primary-300), var(--yk21w-primary-700));
+    --yk21w-on-primary: var(--yk21w-neutral-0);
+
+    /* Focus, overlay, selection */
+    --yk21w-focus-ring: light-dark(var(--yk21w-primary-600), var(--yk21w-primary-400));
+    --yk21w-backdrop: light-dark(oklch(from var(--yk21w-neutral-950) l c h / 0.4), oklch(from var(--yk21w-neutral-1000) l c h / 0.7));
+    --yk21w-scrim: light-dark(oklch(from var(--yk21w-neutral-50) l c h / 0.9), oklch(from var(--yk21w-neutral-950) l c h / 0.9));
+    --yk21w-selection-bg: light-dark(var(--yk21w-primary-200), var(--yk21w-primary-800));
+    --yk21w-selection-fg: var(--yk21w-fg);
+
+    /* Status: info */
+    --yk21w-info: var(--yk21w-cyan-600);
+    --yk21w-on-info: var(--yk21w-neutral-0);
+    --yk21w-info-subtle: light-dark(var(--yk21w-cyan-50), var(--yk21w-cyan-950));
+    --yk21w-info-fg: light-dark(var(--yk21w-cyan-800), var(--yk21w-cyan-200));
+    --yk21w-info-border: light-dark(var(--yk21w-cyan-200), var(--yk21w-cyan-800));
+
+    /* Status: success */
+    --yk21w-success: var(--yk21w-green-600);
+    --yk21w-on-success: var(--yk21w-neutral-0);
+    --yk21w-success-subtle: light-dark(var(--yk21w-green-50), var(--yk21w-green-950));
+    --yk21w-success-fg: light-dark(var(--yk21w-green-800), var(--yk21w-green-200));
+    --yk21w-success-border: light-dark(var(--yk21w-green-200), var(--yk21w-green-800));
+
+    /* Status: warning */
+    --yk21w-warning: light-dark(var(--yk21w-amber-500), var(--yk21w-amber-400));
+    --yk21w-on-warning: var(--yk21w-amber-950);
+    --yk21w-warning-subtle: light-dark(var(--yk21w-amber-50), var(--yk21w-amber-950));
+    --yk21w-warning-fg: light-dark(var(--yk21w-amber-800), var(--yk21w-amber-200));
+    --yk21w-warning-border: light-dark(var(--yk21w-amber-300), var(--yk21w-amber-800));
+
+    /* Status: error */
+    --yk21w-error: var(--yk21w-red-600);
+    --yk21w-on-error: var(--yk21w-neutral-0);
+    --yk21w-error-subtle: light-dark(var(--yk21w-red-50), var(--yk21w-red-950));
+    --yk21w-error-fg: light-dark(var(--yk21w-red-700), var(--yk21w-red-200));
+    --yk21w-error-border: light-dark(var(--yk21w-red-200), var(--yk21w-red-800));
+
+    /* Data */
+    --yk21w-data-1: light-dark(var(--yk21w-data-light-1), var(--yk21w-data-dark-1));
+    --yk21w-data-2: light-dark(var(--yk21w-data-light-2), var(--yk21w-data-dark-2));
+    --yk21w-data-3: light-dark(var(--yk21w-data-light-3), var(--yk21w-data-dark-3));
+    --yk21w-data-4: light-dark(var(--yk21w-data-light-4), var(--yk21w-data-dark-4));
+    --yk21w-data-5: light-dark(var(--yk21w-data-light-5), var(--yk21w-data-dark-5));
+    --yk21w-data-6: light-dark(var(--yk21w-data-light-6), var(--yk21w-data-dark-6));
+    --yk21w-data-7: light-dark(var(--yk21w-data-light-7), var(--yk21w-data-dark-7));
+    --yk21w-data-8: light-dark(var(--yk21w-data-light-8), var(--yk21w-data-dark-8));
+
+    /* Tooltip */
+    --yk21w-tooltip-bg: light-dark(var(--yk21w-neutral-900), oklch(from var(--yk21w-neutral-0) 94% 0 0));
+    --yk21w-tooltip-fg: light-dark(var(--yk21w-neutral-50), var(--yk21w-neutral-900));
+
+    /* Code highlighting */
+    --yk21w-code-bg: light-dark(var(--yk21w-neutral-50), var(--yk21w-neutral-1000));
+    --yk21w-code-fg: var(--yk21w-fg);
+    --yk21w-code-keyword: light-dark(oklch(48% 0.2 300), oklch(76% 0.13 300));
+    --yk21w-code-string: light-dark(oklch(48% 0.12 140), oklch(78% 0.13 140));
+    --yk21w-code-number: light-dark(oklch(52% 0.14 55), oklch(80% 0.13 70));
+    --yk21w-code-comment: var(--yk21w-fg-subtle);
+    --yk21w-code-function: light-dark(var(--yk21w-primary-700), var(--yk21w-primary-300));
+    --yk21w-code-tag: light-dark(oklch(50% 0.17 20), oklch(76% 0.13 20));
+    --yk21w-code-attr: light-dark(oklch(50% 0.12 225), oklch(78% 0.1 222));
+    --yk21w-code-added: light-dark(var(--yk21w-green-50), oklch(from var(--yk21w-green-900) l c h / 0.6));
+    --yk21w-code-removed: light-dark(var(--yk21w-red-50), oklch(from var(--yk21w-red-900) l c h / 0.6));
+
+    /* Header and footer: black and white, never coloured. They share the card background: white in light mode,
+       dark grey in dark mode. */
+    --yk21w-header-bg: var(--yk21w-surface);
+    --yk21w-header-fg: var(--yk21w-fg);
+    --yk21w-header-fg-muted: var(--yk21w-fg-muted);
+    --yk21w-header-hover: var(--yk21w-surface-hover);
+    --yk21w-header-border: var(--yk21w-border);
+    --yk21w-footer-bg: var(--yk21w-header-bg);
+    --yk21w-footer-fg: var(--yk21w-fg);
+    --yk21w-footer-fg-muted: var(--yk21w-fg-muted);
+    --yk21w-footer-border: var(--yk21w-border);
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
+}

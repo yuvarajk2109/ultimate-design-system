@@ -1,0 +1,235 @@
+/* Checkbox, Radio Group, Switch, Toggle and Toggle Group: native inputs with custom drawing. */
+@layer yk21w.components {
+  .yk21w-checkbox,
+  .yk21w-radio,
+  .yk21w-switch {
+    appearance: none;
+    flex: none;
+    margin: 0;
+    border: var(--yk21w-border-width) solid var(--yk21w-border-strong);
+    background: var(--yk21w-surface);
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    transition:
+      background-color var(--yk21w-duration-fast) var(--yk21w-ease),
+      border-color var(--yk21w-duration-fast) var(--yk21w-ease);
+  }
+
+  :is(.yk21w-checkbox, .yk21w-radio, .yk21w-switch):hover { border-color: var(--yk21w-border-hover); }
+
+  :is(.yk21w-checkbox, .yk21w-radio, .yk21w-switch):is(:checked, :indeterminate) {
+    background: var(--yk21w-primary);
+    border-color: var(--yk21w-primary);
+  }
+
+  :is(.yk21w-checkbox, .yk21w-radio, .yk21w-switch):disabled {
+    background: var(--yk21w-surface-sunken);
+    border-color: var(--yk21w-border-subtle);
+    cursor: not-allowed;
+  }
+  :is(.yk21w-checkbox, .yk21w-radio, .yk21w-switch):is(:checked, :indeterminate):disabled {
+    background: var(--yk21w-border-strong);
+    border-color: var(--yk21w-border-strong);
+  }
+
+  :is(.yk21w-checkbox, .yk21w-radio):is([aria-invalid='true'], .yk21w-error) { border-color: var(--yk21w-error); }
+  :is(.yk21w-checkbox, .yk21w-radio).yk21w-warning { border-color: var(--yk21w-warning); }
+  :is(.yk21w-checkbox, .yk21w-radio).yk21w-success { border-color: var(--yk21w-success); }
+  :is(.yk21w-checkbox, .yk21w-radio).yk21w-info { border-color: var(--yk21w-info); }
+
+  /* Checkbox */
+  .yk21w-checkbox {
+    width: var(--yk21w-icon-md);
+    height: var(--yk21w-icon-md);
+    border-radius: var(--yk21w-radius-sm);
+  }
+  .yk21w-checkbox::before {
+    content: '';
+    width: var(--yk21w-icon-sm);
+    height: var(--yk21w-icon-sm);
+    background-color: var(--yk21w-on-primary);
+    mask: var(--yk21w-mask-check) center / contain no-repeat;
+    scale: 0;
+    transition: scale var(--yk21w-duration-fast) var(--yk21w-ease);
+  }
+  .yk21w-checkbox:checked::before { scale: 1; }
+  .yk21w-checkbox:indeterminate::before { scale: 1; mask-image: var(--yk21w-mask-minus); }
+
+  /* Radio */
+  .yk21w-radio {
+    width: var(--yk21w-icon-md);
+    height: var(--yk21w-icon-md);
+    border-radius: var(--yk21w-radius-full);
+  }
+  .yk21w-radio::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: var(--yk21w-radius-full);
+    background: var(--yk21w-on-primary);
+    scale: 0;
+    transition: scale var(--yk21w-duration-fast) var(--yk21w-ease);
+  }
+  .yk21w-radio:checked::before { scale: 1; }
+
+  /* Switch */
+  .yk21w-switch {
+    --_w: 40px;
+    --_h: 24px;
+    --_thumb: 16px;
+
+    width: var(--_w);
+    height: var(--_h);
+    place-content: center start;
+    padding-inline: calc((var(--_h) - 2 * var(--yk21w-border-width) - var(--_thumb)) / 2);
+    border-radius: calc(var(--_h) / 2);
+    background: var(--yk21w-border-strong);
+    border-color: var(--yk21w-border-strong);
+  }
+  .yk21w-switch::before {
+    content: '';
+    width: var(--_thumb);
+    height: var(--_thumb);
+    border-radius: var(--yk21w-radius-full);
+    background: var(--yk21w-on-primary);
+    transition: translate var(--yk21w-duration-fast) var(--yk21w-ease);
+  }
+  .yk21w-switch:checked::before { translate: calc(var(--_w) - var(--_h)) 0; }
+  .yk21w-switch:disabled::before { background: var(--yk21w-surface); }
+  .yk21w-switch-sm { --_w: 32px; --_h: 20px; --_thumb: 12px; }
+  .yk21w-switch-lg { --_w: 48px; --_h: 28px; --_thumb: 20px; }
+
+  /* Label wrapping a choice control and its text. */
+  .yk21w-choice {
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: flex-start;
+    gap: var(--yk21w-space-2);
+    cursor: pointer;
+  }
+  .yk21w-choice > :is(.yk21w-checkbox, .yk21w-radio) { margin-block-start: 2px; }
+  .yk21w-choice:has(:disabled) { color: var(--yk21w-fg-disabled); cursor: not-allowed; }
+  .yk21w-choice-text { display: grid; gap: 0; }
+  .yk21w-choice-hint { color: var(--yk21w-fg-muted); font-size: var(--yk21w-text-xs); line-height: var(--yk21w-leading-xs); }
+
+  /* Radio Group and checkbox groups */
+  .yk21w-choice-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--yk21w-space-3);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .yk21w-choice-group-horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: var(--yk21w-space-6);
+  }
+
+  /* Toggle: a checkbox or radio inside a label styled as a button. */
+  .yk21w-toggle {
+    --_size: var(--yk21w-control-md);
+
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: var(--yk21w-space-2);
+    height: var(--_size);
+    min-width: var(--_size);
+    padding: 0 var(--yk21w-space-3);
+    border: var(--yk21w-border-width) solid var(--yk21w-border-strong);
+    border-radius: var(--yk21w-radius-md);
+    background: var(--yk21w-surface);
+    color: var(--yk21w-fg-muted);
+    font-weight: var(--yk21w-weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--yk21w-duration-fast) var(--yk21w-ease), color var(--yk21w-duration-fast) var(--yk21w-ease);
+  }
+  .yk21w-toggle > input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .yk21w-toggle:hover { background: var(--yk21w-surface-hover); color: var(--yk21w-fg); }
+  .yk21w-toggle:has(input:checked) {
+    background: var(--yk21w-primary-subtle);
+    border-color: var(--yk21w-primary-border);
+    color: var(--yk21w-primary-fg);
+  }
+  .yk21w-toggle:has(input:focus-visible) {
+    outline: var(--yk21w-border-width-strong) solid var(--yk21w-focus-ring);
+    outline-offset: calc(-1 * var(--yk21w-border-width-strong));
+  }
+  .yk21w-toggle:has(input:disabled) {
+    background: var(--yk21w-surface-sunken);
+    border-color: var(--yk21w-border-subtle);
+    color: var(--yk21w-fg-disabled);
+    cursor: not-allowed;
+  }
+  .yk21w-toggle-sm { --_size: var(--yk21w-control-sm); padding-inline: var(--yk21w-space-2); }
+  .yk21w-toggle-lg { --_size: var(--yk21w-control-lg); padding-inline: var(--yk21w-space-4); }
+  .yk21w-toggle-icon { padding: 0; width: var(--_size); }
+
+  /* Toggle Group: toggles fill one framed row edge to edge, like contained tabs. Scrolls sideways when it runs out of room. */
+  .yk21w-toggle-group {
+    display: inline-flex;
+    gap: 0;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: var(--yk21w-border-width) solid var(--yk21w-border);
+    border-radius: var(--yk21w-radius-md);
+    background: var(--yk21w-surface-sunken);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .yk21w-toggle-group > .yk21w-toggle {
+    --_size: calc(var(--yk21w-control-md) - 2 * var(--yk21w-border-width));
+    flex: none;
+    padding-inline: var(--yk21w-space-4);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .yk21w-toggle-group > .yk21w-toggle:hover { background: var(--yk21w-surface-hover); }
+  .yk21w-toggle-group > .yk21w-toggle:has(input:checked) {
+    background: var(--yk21w-surface);
+    color: var(--yk21w-fg);
+  }
+  .yk21w-toggle-group > .yk21w-toggle:has(input:checked):not(:first-child) { border-inline-start: var(--yk21w-border-width) solid var(--yk21w-border); }
+  .yk21w-toggle-group > .yk21w-toggle:has(input:checked):not(:last-child) { border-inline-end: var(--yk21w-border-width) solid var(--yk21w-border); }
+  .yk21w-toggle-group > .yk21w-toggle:has(input:checked) + .yk21w-toggle:has(input:checked) { border-inline-start: 0; }
+}
+
+/* Slider: native range input, filled and coloured through accent-color. */
+@layer yk21w.components {
+  .yk21w-slider {
+    display: block;
+    width: 100%;
+    height: var(--yk21w-space-6);
+    margin: 0;
+    accent-color: var(--yk21w-primary);
+    cursor: pointer;
+  }
+  .yk21w-slider:disabled { accent-color: var(--yk21w-fg-disabled); cursor: not-allowed; }
+  .yk21w-slider-field { display: grid; gap: var(--yk21w-space-2); }
+  .yk21w-slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    color: var(--yk21w-fg-subtle);
+    font-size: var(--yk21w-text-xs);
+    line-height: var(--yk21w-leading-xs);
+  }
+}

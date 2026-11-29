@@ -1,0 +1,269 @@
+/* Popover, Dialog (with alert and sheet variants), Toast, Menu and Menu Bar. All live in the browser top layer. */
+@layer yk21w.components {
+  /* Shared raised panel */
+  .yk21w-popover,
+  .yk21w-menu {
+    margin: 0;
+    padding: var(--yk21w-space-4);
+    border: var(--yk21w-border-width) solid var(--yk21w-border);
+    border-radius: var(--yk21w-radius-md);
+    background: var(--yk21w-surface-raised);
+    color: var(--yk21w-fg);
+    max-width: min(320px, 100vw - 32px);
+    opacity: 0;
+    translate: 0 calc(-1 * var(--yk21w-space-1));
+    transition:
+      opacity var(--yk21w-duration-fast) var(--yk21w-ease),
+      translate var(--yk21w-duration-fast) var(--yk21w-ease),
+      overlay var(--yk21w-duration-fast) allow-discrete,
+      display var(--yk21w-duration-fast) allow-discrete;
+  }
+  :is(.yk21w-popover, .yk21w-menu):popover-open { opacity: 1; translate: 0 0; }
+  @starting-style {
+    :is(.yk21w-popover, .yk21w-menu):popover-open { opacity: 0; translate: 0 calc(-1 * var(--yk21w-space-1)); }
+  }
+
+  /* Popover: wrap trigger and panel in .yk21w-popover-anchor; the trigger uses popovertarget. */
+  .yk21w-popover-anchor { display: inline-flex; width: fit-content; max-width: 100%; anchor-scope: --yk21w-pop; }
+  .yk21w-popover-anchor > :first-child { anchor-name: --yk21w-pop; }
+  .yk21w-popover-anchor > .yk21w-popover,
+  .yk21w-popover-anchor > .yk21w-menu,
+  .yk21w-menubar-anchor > .yk21w-menu {
+    position-anchor: --yk21w-pop;
+    inset: auto;
+    margin-block: var(--yk21w-space-2);
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  /* Without anchor positioning a panel sits at its static position: the anchor flows as a block,
+     so the panel lands just below its trigger, start-aligned, without flipping. */
+  @supports not (position-anchor: --a) {
+    .yk21w-popover-anchor,
+    .yk21w-menubar-anchor { display: inline-block; }
+  }
+  .yk21w-popover-header { display: flex; align-items: center; justify-content: space-between; gap: var(--yk21w-space-2); margin-block-end: var(--yk21w-space-2); }
+  .yk21w-popover-header > :is(h2, h3, h4) { font-size: var(--yk21w-text-md); line-height: var(--yk21w-leading-md); }
+
+  /* Dialog */
+  .yk21w-dialog {
+    --_w: 560px;
+    width: min(var(--_w), 100% - var(--yk21w-space-8));
+    max-width: none;
+    max-height: calc(100dvh - var(--yk21w-space-16));
+    margin: auto;
+    padding: 0;
+    border: var(--yk21w-border-width) solid var(--yk21w-border);
+    border-radius: var(--yk21w-radius-lg);
+    background: var(--yk21w-surface-raised);
+    color: var(--yk21w-fg);
+    opacity: 0;
+    scale: 0.96;
+    transition:
+      opacity var(--yk21w-duration-base) var(--yk21w-ease),
+      scale var(--yk21w-duration-base) var(--yk21w-ease),
+      translate var(--yk21w-duration-slow) var(--yk21w-ease),
+      overlay var(--yk21w-duration-base) allow-discrete,
+      display var(--yk21w-duration-base) allow-discrete;
+  }
+  .yk21w-dialog[open] { display: flex; flex-direction: column; opacity: 1; scale: 1; }
+  @starting-style {
+    .yk21w-dialog[open] { opacity: 0; scale: 0.96; }
+  }
+  .yk21w-dialog::backdrop {
+    background: var(--yk21w-backdrop);
+    opacity: 0;
+    transition: opacity var(--yk21w-duration-base) var(--yk21w-ease), overlay var(--yk21w-duration-base) allow-discrete, display var(--yk21w-duration-base) allow-discrete;
+  }
+  .yk21w-dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    .yk21w-dialog[open]::backdrop { opacity: 0; }
+  }
+
+  .yk21w-dialog-header {
+    display: flex;
+    align-items: center;
+    gap: var(--yk21w-space-3);
+    padding: var(--yk21w-space-4) var(--yk21w-space-4) 0 var(--yk21w-space-6);
+  }
+  .yk21w-dialog-header > :is(h1, h2, h3) { flex: 1; min-width: 0; font-size: var(--yk21w-text-xl); line-height: var(--yk21w-leading-xl); }
+  .yk21w-dialog-header > .yk21w-icon { width: var(--yk21w-icon-lg); height: var(--yk21w-icon-lg); color: var(--_tone, var(--yk21w-fg-muted)); }
+  .yk21w-dialog-content { flex: 1; min-height: 0; overflow: auto; padding: var(--yk21w-space-4) var(--yk21w-space-6); }
+  .yk21w-dialog-header:not(:has(.yk21w-tooltip)) { padding-inline-end: var(--yk21w-space-6); padding-block-start: var(--yk21w-space-6); }
+  .yk21w-dialog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--yk21w-space-2);
+    padding: var(--yk21w-space-4) var(--yk21w-space-6) var(--yk21w-space-6);
+  }
+  .yk21w-dialog-sm { --_w: 400px; }
+  .yk21w-dialog-lg { --_w: 800px; }
+  .yk21w-dialog-full { --_w: 100vw; height: calc(100dvh - var(--yk21w-space-8)); max-height: none; }
+
+  /* Alert dialog tones colour the header icon */
+  .yk21w-dialog-info { --_tone: var(--yk21w-info); }
+  .yk21w-dialog-success { --_tone: var(--yk21w-success); }
+  .yk21w-dialog-warning { --_tone: var(--yk21w-warning); }
+  .yk21w-dialog-error { --_tone: var(--yk21w-error); }
+
+  /* Sheet placements */
+  .yk21w-dialog-side {
+    --_w: 400px;
+    width: min(var(--_w), 100%);
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    border-block: 0;
+    border-inline-end: 0;
+    border-radius: var(--yk21w-radius-lg) 0 0 var(--yk21w-radius-lg);
+    translate: 100% 0;
+    scale: 1;
+  }
+  .yk21w-dialog-side[open] { translate: 0 0; }
+  @starting-style {
+    .yk21w-dialog-side[open] { translate: 100% 0; scale: 1; }
+  }
+  .yk21w-dialog-bottom {
+    width: 100%;
+    max-width: 100%;
+    max-height: 80dvh;
+    margin: auto 0 0;
+    border-inline: 0;
+    border-block-end: 0;
+    border-radius: var(--yk21w-radius-lg) var(--yk21w-radius-lg) 0 0;
+    translate: 0 100%;
+    scale: 1;
+  }
+  .yk21w-dialog-bottom[open] { translate: 0 0; }
+  @starting-style {
+    .yk21w-dialog-bottom[open] { translate: 0 100%; scale: 1; }
+  }
+
+  /* Toast: a manual popover holds the stack so it sits above dialogs. */
+  .yk21w-toaster {
+    position: fixed;
+    inset: var(--yk21w-toast-top, var(--yk21w-space-4)) var(--yk21w-space-4) auto auto;
+    width: min(360px, 100vw - 32px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    display: none;
+    flex-direction: column;
+    gap: var(--yk21w-space-2);
+    pointer-events: none;
+  }
+  .yk21w-toaster:popover-open { display: flex; }
+  .yk21w-toast {
+    pointer-events: auto;
+    background: var(--yk21w-surface-raised);
+    transition:
+      opacity var(--yk21w-duration-base) var(--yk21w-ease),
+      translate var(--yk21w-duration-base) var(--yk21w-ease);
+  }
+  .yk21w-toast:is(.yk21w-alert-info, .yk21w-alert-success, .yk21w-alert-warning, .yk21w-alert-error) { background: var(--_bg); }
+  @starting-style {
+    .yk21w-toast { opacity: 0; translate: var(--yk21w-space-4) 0; }
+  }
+  .yk21w-toast[data-leaving] { opacity: 0; translate: var(--yk21w-space-4) 0; }
+  .yk21w-toast-action { margin-block-start: var(--yk21w-space-2); }
+
+  /* Menu */
+  .yk21w-menu {
+    min-width: 192px;
+    padding: var(--yk21w-space-1);
+  }
+  .yk21w-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--yk21w-space-2);
+    width: 100%;
+    min-height: var(--yk21w-control-sm);
+    padding: var(--yk21w-space-1) var(--yk21w-space-2);
+    border: 0;
+    border-radius: var(--yk21w-radius-sm);
+    background: transparent;
+    color: var(--yk21w-fg);
+    text-align: start;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .yk21w-menu-item:is(:hover, :focus-visible, [data-active]) { background: var(--yk21w-surface-hover); outline: none; }
+  .yk21w-menu-item > .yk21w-icon { width: var(--yk21w-icon-sm); height: var(--yk21w-icon-sm); color: var(--yk21w-fg-muted); }
+  .yk21w-menu-item:disabled,
+  .yk21w-menu-item[aria-disabled='true'] { color: var(--yk21w-fg-disabled); cursor: not-allowed; background: transparent; }
+  .yk21w-menu-item-error { color: var(--yk21w-error-fg); }
+  .yk21w-menu-item-error > .yk21w-icon { color: currentColor; }
+  .yk21w-menu-item-error:is(:hover, :focus-visible) { background: var(--yk21w-error-subtle); }
+  .yk21w-menu-shortcut { margin-inline-start: auto; padding-inline-start: var(--yk21w-space-6); color: var(--yk21w-fg-subtle); font-size: var(--yk21w-text-xs); line-height: var(--yk21w-leading-xs); }
+  .yk21w-menu-separator { height: var(--yk21w-border-width); margin: var(--yk21w-space-1) calc(-1 * var(--yk21w-space-1)); border: 0; background: var(--yk21w-border); }
+  .yk21w-menu-label { padding: var(--yk21w-space-1) var(--yk21w-space-2); color: var(--yk21w-fg-subtle); font-size: var(--yk21w-text-xs); line-height: var(--yk21w-leading-xs); font-weight: var(--yk21w-weight-semibold); }
+
+  /* Checkable items reserve a slot for the tick. */
+  .yk21w-menu-item:is([role='menuitemcheckbox'], [role='menuitemradio'])::before {
+    content: '';
+    flex: none;
+    width: var(--yk21w-icon-sm);
+    height: var(--yk21w-icon-sm);
+    background-color: var(--yk21w-primary-fg);
+    mask: var(--yk21w-mask-check) center / contain no-repeat;
+    visibility: hidden;
+  }
+  .yk21w-menu-item[aria-checked='true']::before { visibility: visible; }
+
+  .yk21w-menu-item[aria-haspopup]::after {
+    content: '';
+    width: var(--yk21w-icon-sm);
+    height: var(--yk21w-icon-sm);
+    margin-inline-start: auto;
+    background-color: var(--yk21w-fg-muted);
+    mask: var(--yk21w-mask-chevron-right) center / contain no-repeat;
+  }
+  .yk21w-menu-item[aria-expanded='true'] { background: var(--yk21w-surface-hover); }
+  .yk21w-submenu-anchor { display: block; anchor-scope: --yk21w-sub; }
+  .yk21w-submenu-anchor > .yk21w-menu-item { anchor-name: --yk21w-sub; }
+  .yk21w-submenu-anchor > .yk21w-menu { position-anchor: --yk21w-sub; inset: auto; position-area: inline-end span-block-end; margin: 0 var(--yk21w-space-1); position-try-fallbacks: flip-inline, flip-block; }
+
+  /* Context menu opens at the pointer; the behaviour sets its position. */
+  .yk21w-menu[data-at-pointer] { position: fixed; inset: auto; margin: 0; }
+
+  .yk21w-context-area {
+    display: grid;
+    place-items: center;
+    min-height: 160px;
+    border: var(--yk21w-border-width) dashed var(--yk21w-border-strong);
+    border-radius: var(--yk21w-radius-md);
+    color: var(--yk21w-fg-muted);
+    user-select: none;
+  }
+
+  /* Menu Bar */
+  .yk21w-menubar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--yk21w-space-1);
+    width: fit-content;
+    max-width: 100%;
+    padding: var(--yk21w-space-1);
+    border: var(--yk21w-border-width) solid var(--yk21w-border);
+    border-radius: var(--yk21w-radius-md);
+    background: var(--yk21w-surface);
+  }
+  .yk21w-menubar-anchor { display: inline-flex; anchor-scope: --yk21w-pop; }
+  .yk21w-menubar-anchor > :first-child { anchor-name: --yk21w-pop; }
+  .yk21w-menubar-trigger {
+    height: var(--yk21w-control-sm);
+    padding: 0 var(--yk21w-space-3);
+    border: 0;
+    border-radius: var(--yk21w-radius-sm);
+    background: transparent;
+    color: var(--yk21w-fg);
+    font-weight: var(--yk21w-weight-medium);
+    cursor: pointer;
+  }
+  .yk21w-menubar-trigger:hover,
+  .yk21w-menubar-trigger[aria-expanded='true'] { background: var(--yk21w-surface-hover); }
+}

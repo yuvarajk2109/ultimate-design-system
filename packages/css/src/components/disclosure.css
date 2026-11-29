@@ -1,0 +1,139 @@
+/* Accordion and Collapsible, both built on <details>. Opening animates through ::details-content. */
+@layer yk21w.components {
+  .yk21w-accordion { display: grid; min-width: 0; }
+
+  .yk21w-accordion-item { border-block-end: var(--yk21w-border-width) solid var(--yk21w-border); }
+
+  .yk21w-accordion-item > summary,
+  .yk21w-collapsible > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--yk21w-space-3);
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    border-radius: var(--yk21w-radius-sm);
+  }
+  :is(.yk21w-accordion-item, .yk21w-collapsible) > summary::-webkit-details-marker { display: none; }
+
+  .yk21w-accordion-item > summary {
+    justify-content: space-between;
+    min-height: var(--yk21w-control-lg);
+    padding: var(--yk21w-space-3) 0;
+    font-weight: var(--yk21w-weight-medium);
+  }
+  .yk21w-accordion-item > summary::after,
+  .yk21w-collapsible > summary::before {
+    content: '';
+    flex: none;
+    width: var(--yk21w-icon-md);
+    height: var(--yk21w-icon-md);
+    background-color: var(--yk21w-fg-muted);
+    mask: var(--yk21w-mask-chevron-down) center / contain no-repeat;
+    transition: rotate var(--yk21w-duration-base) var(--yk21w-ease);
+  }
+  .yk21w-accordion-item[open] > summary::after { rotate: 180deg; }
+  .yk21w-accordion-item > summary:hover { color: var(--yk21w-primary-fg); }
+
+  :is(.yk21w-accordion-item, .yk21w-collapsible)::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--yk21w-duration-base) var(--yk21w-ease),
+      content-visibility var(--yk21w-duration-base) allow-discrete;
+  }
+  :is(.yk21w-accordion-item, .yk21w-collapsible)[open]::details-content { block-size: auto; }
+
+  .yk21w-accordion-content { padding-block-end: var(--yk21w-space-4); color: var(--yk21w-fg-muted); }
+
+  /* Disabled item: summary gets tabindex="-1" and aria-disabled="true" in the markup. */
+  .yk21w-accordion-item-disabled > summary {
+    color: var(--yk21w-fg-disabled);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .yk21w-accordion-item-disabled > summary::after { background-color: var(--yk21w-fg-disabled); }
+
+  /* Border on the whole accordion */
+  .yk21w-accordion-bordered {
+    border: var(--yk21w-border-width) solid var(--yk21w-border);
+    border-radius: var(--yk21w-radius-md);
+    background: var(--yk21w-surface);
+  }
+  .yk21w-accordion-bordered > .yk21w-accordion-item > summary,
+  .yk21w-accordion-bordered > .yk21w-accordion-item > .yk21w-accordion-content { padding-inline: var(--yk21w-space-4); }
+  .yk21w-accordion-bordered > .yk21w-accordion-item:last-child { border-block-end: 0; }
+
+  /* Border on every item, spaced apart */
+  .yk21w-accordion-separated { gap: var(--yk21w-space-2); }
+  .yk21w-accordion-separated > .yk21w-accordion-item {
+    border: var(--yk21w-border-width) solid var(--yk21w-border);
+    border-radius: var(--yk21w-radius-md);
+    background: var(--yk21w-surface);
+  }
+  .yk21w-accordion-separated > .yk21w-accordion-item > summary,
+  .yk21w-accordion-separated > .yk21w-accordion-item > .yk21w-accordion-content { padding-inline: var(--yk21w-space-4); }
+  .yk21w-accordion-separated > .yk21w-accordion-item[open] { border-color: var(--yk21w-border-strong); }
+
+  /* Collapsible: chevron before the label, pointing right when closed. Nests for file trees. */
+  .yk21w-collapsible > summary {
+    min-height: var(--yk21w-control-sm);
+    padding: var(--yk21w-space-1) var(--yk21w-space-2);
+  }
+  .yk21w-collapsible > summary::before {
+    width: var(--yk21w-icon-sm);
+    height: var(--yk21w-icon-sm);
+    mask-image: var(--yk21w-mask-chevron-right);
+  }
+  .yk21w-collapsible[open] > summary::before { rotate: 90deg; }
+  .yk21w-collapsible > summary:hover { background: var(--yk21w-surface-hover); }
+  .yk21w-collapsible-content { padding-inline-start: var(--yk21w-space-6); }
+  .yk21w-collapsible-row {
+    display: flex;
+    align-items: center;
+    gap: var(--yk21w-space-2);
+    min-height: var(--yk21w-control-sm);
+    padding: var(--yk21w-space-1) var(--yk21w-space-2) var(--yk21w-space-1) var(--yk21w-space-8);
+    border-radius: var(--yk21w-radius-sm);
+  }
+  .yk21w-collapsible-row:hover { background: var(--yk21w-surface-hover); }
+  :is(.yk21w-collapsible > summary, .yk21w-collapsible-row) > .yk21w-icon { width: var(--yk21w-icon-sm); height: var(--yk21w-icon-sm); color: var(--yk21w-fg-muted); }
+}
+
+/* Tree: role="tree" list; the behaviour sets levels, focus and expansion. */
+@layer yk21w.components {
+  .yk21w-tree,
+  .yk21w-tree [role='group'] { margin: 0; padding: 0; list-style: none; }
+  .yk21w-tree { display: grid; gap: 0; min-width: 0; }
+  .yk21w-tree [role='treeitem'] { outline: none; }
+  .yk21w-tree [role='treeitem'][aria-expanded='false'] > [role='group'] { display: none; }
+  .yk21w-tree-row {
+    --_depth: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--yk21w-space-2);
+    min-height: var(--yk21w-control-sm);
+    padding: var(--yk21w-space-1) var(--yk21w-space-2) var(--yk21w-space-1) calc(var(--yk21w-space-2) + var(--_depth) * var(--yk21w-space-5));
+    border-radius: var(--yk21w-radius-sm);
+    color: var(--yk21w-fg);
+    cursor: pointer;
+    user-select: none;
+  }
+  .yk21w-tree-row::before {
+    content: '';
+    flex: none;
+    width: var(--yk21w-icon-sm);
+    height: var(--yk21w-icon-sm);
+    background-color: var(--yk21w-fg-muted);
+    mask: var(--yk21w-mask-chevron-right) center / contain no-repeat;
+    transition: rotate var(--yk21w-duration-fast) var(--yk21w-ease);
+    visibility: hidden;
+  }
+  [role='treeitem'][aria-expanded] > .yk21w-tree-row::before { visibility: visible; }
+  [role='treeitem'][aria-expanded='true'] > .yk21w-tree-row::before { rotate: 90deg; }
+  .yk21w-tree-row > .yk21w-icon { width: var(--yk21w-icon-sm); height: var(--yk21w-icon-sm); color: var(--yk21w-fg-muted); }
+  .yk21w-tree-row:hover { background: var(--yk21w-surface-hover); }
+  [role='treeitem'][aria-selected='true'] > .yk21w-tree-row { background: var(--yk21w-primary-subtle); color: var(--yk21w-primary-fg); }
+  [role='treeitem'][aria-selected='true'] > .yk21w-tree-row > .yk21w-icon { color: currentColor; }
+  [role='treeitem']:focus-visible > .yk21w-tree-row { outline: var(--yk21w-border-width-strong) solid var(--yk21w-focus-ring); outline-offset: -2px; }
+}

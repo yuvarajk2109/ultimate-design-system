@@ -1,0 +1,86 @@
+/* Scale tokens: spacing, sizes, radius, borders, type, motion and layers. All multiples of 4px except 1px and 2px borders. */
+@layer yk21w.tokens {
+  :root {
+    --yk21w-space-0: 0;
+    --yk21w-space-1: 4px;
+    --yk21w-space-2: 8px;
+    --yk21w-space-3: 12px;
+    --yk21w-space-4: 16px;
+    --yk21w-space-5: 20px;
+    --yk21w-space-6: 24px;
+    --yk21w-space-8: 32px;
+    --yk21w-space-10: 40px;
+    --yk21w-space-12: 48px;
+    --yk21w-space-16: 64px;
+    --yk21w-space-20: 80px;
+    --yk21w-space-24: 96px;
+
+    --yk21w-control-sm: 32px;
+    --yk21w-control-md: 40px;
+    --yk21w-control-lg: 48px;
+
+    --yk21w-icon-sm: 16px;
+    --yk21w-icon-md: 20px;
+    --yk21w-icon-lg: 24px;
+
+    --yk21w-border-width: 1px;
+    --yk21w-border-width-strong: 2px;
+
+    --yk21w-radius-sm: 4px;
+    --yk21w-radius-md: 8px;
+    --yk21w-radius-lg: 12px;
+    --yk21w-radius-full: 9999px;
+
+    /* Corner radius of every button: fully rounded ends. */
+    --yk21w-button-radius: var(--yk21w-radius-full);
+
+    --yk21w-font-heading: 'Crete Round', Georgia, serif;
+    --yk21w-font-body: 'Onest', system-ui, sans-serif;
+    --yk21w-font-code: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+
+    --yk21w-text-xs: 12px;
+    --yk21w-text-md: 16px;
+    --yk21w-text-lg: 20px;
+    --yk21w-text-xl: 24px;
+    --yk21w-text-2xl: 32px;
+    --yk21w-text-3xl: 40px;
+    --yk21w-text-4xl: 48px;
+    --yk21w-leading-xs: 16px;
+    --yk21w-leading-md: 24px;
+    --yk21w-leading-lg: 28px;
+    --yk21w-leading-xl: 32px;
+    --yk21w-leading-2xl: 40px;
+    --yk21w-leading-3xl: 48px;
+    --yk21w-leading-4xl: 56px;
+
+    --yk21w-weight-regular: 400;
+    --yk21w-weight-medium: 500;
+    --yk21w-weight-semibold: 600;
+
+    --yk21w-duration-fast: 120ms;
+    --yk21w-duration-base: 200ms;
+    --yk21w-duration-slow: 320ms;
+    --yk21w-ease: cubic-bezier(0.2, 0, 0, 1);
+
+    --yk21w-layer-sticky: 100;
+    --yk21w-layer-sidebar: 200;
+    --yk21w-layer-popover: 300;
+    --yk21w-layer-toast: 400;
+
+    --yk21w-page-narrow: 640px;
+    --yk21w-page-default: 1024px;
+    --yk21w-page-wide: 1280px;
+
+    /* Spinner dot shapes, used as masks */
+    --yk21w-mask-dots-outer: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2212%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2288%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2250%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2250%22%20r%3D%2212%22%2F%3E%3C%2Fsvg%3E");
+    --yk21w-mask-dots-inner: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%229.6%22%20r%3D%229.6%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2290.4%22%20r%3D%229.6%22%2F%3E%3Ccircle%20cx%3D%2290.4%22%20cy%3D%2250%22%20r%3D%229.6%22%2F%3E%3Ccircle%20cx%3D%229.6%22%20cy%3D%2250%22%20r%3D%229.6%22%2F%3E%3C%2Fsvg%3E");
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --yk21w-duration-fast: 0ms;
+      --yk21w-duration-base: 0ms;
+      --yk21w-duration-slow: 0ms;
+    }
+  }
+}
