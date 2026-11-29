@@ -1,0 +1,17 @@
+node_modules/
+dist/
+showcase/lib/
+.angular/
+.vite/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+COMMIT_GUIDE.md
+HANDOFF.md
+.claude/
+CLAUDE.md
+AGENTS.md
