@@ -1,0 +1,199 @@
+// Angular mode: usage snippets, keyed by page id then block id. Import each component from 'yk21.web-angular'.
+// A string is highlighted as an Angular template; { lang, code } picks another language.
+(function () {
+  var ts = function (code) { return { lang: 'ts', code: code }; };
+
+  window.Showcase.snippets.angular = {
+    attachment: {
+      states: `<ul class="yk21w-attachment-list">
+  <li yk21wAttachment name="quarterly-report.pdf" [size]="2516582" state="done" downloadable (download)="save()" (remove)="drop()"></li>
+  <li yk21wAttachment name="brand-guidelines.zip" [size]="18874368" state="uploading" [progress]="64"></li>
+  <li yk21wAttachment name="holiday-video.mov" [size]="1288490188" state="failed" message="Larger than 500 MB" (retry)="retry()"></li>
+</ul>`,
+      image: `<ul class="yk21w-attachment-list">
+  <li yk21wAttachment variant="image" name="photo-1.jpg" [size]="2202009" [src]="previewUrl" (remove)="drop()"></li>
+</ul>`,
+    },
+    avatar: {
+      sizes: `<span yk21wAvatar name="Ada Lovelace" size="sm"></span>
+<span yk21wAvatar name="Ada Lovelace" size="xl"></span>
+<!-- A failed image falls back to the initials -->
+<span yk21wAvatar name="Grace Hopper" src="/photos/grace.jpg"></span>
+<span yk21wAvatar size="lg" label="Unknown user"><svg yk21wIcon="user"></svg></span>`,
+      group: `<div class="yk21w-avatar-group">
+  @for (p of people; track p) {<span yk21wAvatar [name]="p"></span>}
+  <span class="yk21w-tooltip"><span class="yk21w-avatar yk21w-avatar-more" role="img" aria-label="Three more people" tabindex="0">+3</span><span class="yk21w-tooltip-content" role="tooltip">Three more people</span></span>
+</div>`,
+    },
+    calendar: {
+      single: `<div yk21wCalendar bordered [(value)]="due"></div>`,
+      range: `<div yk21wCalendar bordered mode="range" [min]="today" [max]="inSixtyDays" [(start)]="from" [(end)]="to" (picked)="onPick($event)"></div>`,
+    },
+    carousel: {
+      default: `<div yk21wCarousel label="Highlights" [autoplay]="5000" loop>
+  @for (s of slides; track s.title) {
+    <div class="yk21w-carousel-slide">...</div>
+  }
+</div>`,
+      multi: `<div yk21wCarousel class="yk21w-carousel-multi" label="Projects">
+  <div class="yk21w-carousel-slide">...</div>
+</div>`,
+    },
+    'code-block': {
+      header: `<figure yk21wCodeBlock lang="ts" title="save-button.ts" lineNumbers [code]="source"></figure>`,
+      languages: `<figure yk21wCodeBlock lang="html" [code]="markup"></figure>
+<figure yk21wCodeBlock lang="css" [code]="styles"></figure>`,
+      terminal: `<!-- Lines starting with "$ " are commands; only they are copied -->
+<figure yk21wCodeBlock mode="terminal" title="Terminal" icon="terminal" copyLabel="Copy commands" [code]="session"></figure>`,
+      diff: `<!-- Lines start with +, - or a space -->
+<figure yk21wCodeBlock lang="css" mode="diff" [code]="change"></figure>`,
+    },
+    combobox: {
+      single: `<div yk21wCombobox label="Framework" placeholder="Search frameworks" [options]="frameworks" [(value)]="framework"></div>`,
+      multiple: `<div yk21wCombobox label="Tech stack" placeholder="Type and press Enter" multiple free [options]="frameworks" [(value)]="stack"></div>`,
+    },
+    command: {
+      default: `<button class="yk21w-button yk21w-button-secondary" (click)="palette.open()"><svg yk21wIcon="search"></svg>Open the palette</button>
+<!-- items: { value, label, group, icon, hint, keywords }[] -->
+<dialog yk21wCommand #palette="yk21wCommand" label="Go to page" shortcut="k" [items]="pages" (command)="go($event)"></dialog>`,
+    },
+    'context-menu': {
+      default: `<div class="yk21w-context-area" [yk21wContextMenu]="actions">Right click anywhere in this area</div>
+<div yk21wMenu #actions="yk21wMenu" label="Actions">
+  <button yk21wMenuItem (select)="rename()"><svg yk21wIcon="edit"></svg>Rename<span class="yk21w-menu-shortcut">F2</span></button>
+  <button yk21wMenuItem disabled><svg yk21wIcon="lock"></svg>Lock</button>
+  <hr class="yk21w-menu-separator" />
+  <button yk21wMenuItem type="checkbox" [(checked)]="grid">Show grid</button>
+  <button yk21wMenuItem tone="error"><svg yk21wIcon="trash"></svg>Delete</button>
+</div>`,
+    },
+    'data-table': {
+      default: `<div yk21wDataTable [columns]="columns" [rows]="people" [filters]="filters" selectable searchLabel="Search people" (selectionChange)="picked = $event">
+  <ng-template yk21wCell="status" let-value>
+    <span class="yk21w-marker-status">{{ value }}</span>
+  </ng-template>
+</div>`,
+    },
+    'date-picker': {
+      single: `<label class="yk21w-label" for="due">Due date</label>
+<div yk21wDatePicker inputId="due" presets [(value)]="due"></div>`,
+      range: `<label class="yk21w-label" for="period">Reporting period</label>
+<div yk21wDatePicker inputId="period" mode="range" presets placeholder="Pick a date range" [(start)]="from" [(end)]="to"></div>`,
+    },
+    dialog: {
+      standard: `<button class="yk21w-button" (click)="edit.show()">Edit profile</button>
+<dialog yk21wDialog #edit="yk21wDialog" aria-labelledby="edit-title" (closed)="onClose($event)">
+  <div class="yk21w-dialog-header"><h2 id="edit-title">Edit Profile</h2><span yk21wIconButton icon="x" label="Close" yk21wDialogClose></span></div>
+  <div class="yk21w-dialog-content">...</div>
+  <div class="yk21w-dialog-footer">
+    <button class="yk21w-button yk21w-button-secondary" yk21wDialogClose>Cancel</button>
+    <button class="yk21w-button" yk21wDialogClose="save">Save</button>
+  </div>
+</dialog>`,
+      alert: `<!-- Closes only from its buttons -->
+<dialog yk21wDialog alert size="sm" tone="error" [(open)]="confirming" aria-labelledby="delete-title">
+  <div class="yk21w-dialog-header"><svg yk21wIcon="error"></svg><h2 id="delete-title">Delete Project</h2></div>
+  <div class="yk21w-dialog-content"><p class="yk21w-muted">This cannot be undone.</p></div>
+  <div class="yk21w-dialog-footer">
+    <button class="yk21w-button yk21w-button-secondary" yk21wDialogClose="cancel">Cancel</button>
+    <button class="yk21w-button yk21w-button-error" yk21wDialogClose="confirm">Delete</button>
+  </div>
+</dialog>`,
+      sheet: `<dialog yk21wDialog placement="side" [(open)]="filtersOpen" aria-labelledby="filters-title">...</dialog>
+<dialog yk21wDialog placement="bottom" [(open)]="sheetOpen" aria-labelledby="sheet-title">...</dialog>`,
+    },
+    'dropdown-menu': {
+      default: `<div class="yk21w-popover-anchor">
+  <button class="yk21w-button yk21w-button-secondary" [yk21wMenuTrigger]="options">Options<svg yk21wIcon="chevron-down"></svg></button>
+  <div yk21wMenu #options="yk21wMenu" label="Options">
+    <button yk21wMenuItem><svg yk21wIcon="external-link"></svg>Open in new tab</button>
+    <div class="yk21w-submenu-anchor">
+      <button yk21wMenuItem><svg yk21wIcon="send"></svg>Share</button>
+      <div yk21wMenu label="Share"><button yk21wMenuItem>Email</button><button yk21wMenuItem>Copy link</button></div>
+    </div>
+    <hr class="yk21w-menu-separator" />
+    <div yk21wMenuGroup label="Sort" [(value)]="sort">
+      <p class="yk21w-menu-label">Sort by</p>
+      <button yk21wMenuItem type="radio" value="name">Name</button>
+      <button yk21wMenuItem type="radio" value="date">Date</button>
+    </div>
+  </div>
+</div>`,
+    },
+    'file-upload': {
+      default: `<div yk21wFileUpload #up accept="image/*,.pdf" multiple [maxSize]="5242880" hint="Images and PDFs up to 5 MB" (added)="upload(up, $event)"></div>`,
+    },
+    'icon-button': {
+      variants: `<span yk21wIconButton icon="plus" label="Add item" variant="primary" (click)="add()"></span>
+<span yk21wIconButton icon="edit" label="Edit" variant="secondary"></span>
+<span yk21wIconButton icon="more-horizontal" label="More actions"></span>
+<span yk21wIconButton icon="trash" label="Delete" variant="secondary" tone="error"></span>`,
+      sizes: `<span yk21wIconButton icon="settings" label="Settings" variant="secondary" size="sm"></span>
+<span yk21wIconButton icon="settings" label="Settings" variant="secondary" size="lg"></span>`,
+    },
+    'input-otp': {
+      lengths: `<div yk21wInputOtp label="Four digit code" [length]="4"></div>
+<div yk21wInputOtp label="Six digit code" [length]="6" [(value)]="code" (complete)="verify($event)"></div>
+<div yk21wInputOtp label="Recovery code" [length]="8" type="alphanumeric"></div>`,
+      events: `<div yk21wInputOtp label="Code" [length]="4" tone="error"></div>`,
+    },
+    'menu-bar': {
+      default: `<div yk21wMenubar label="Editor">
+  <div class="yk21w-menubar-anchor">
+    <button [yk21wMenubarTrigger]="file">File</button>
+    <div yk21wMenu #file="yk21wMenu" label="File">
+      <button yk21wMenuItem>New file</button>
+      <button yk21wMenuItem>Open</button>
+    </div>
+  </div>
+</div>`,
+    },
+    'message-scroller': {
+      default: `<div yk21wMessageScroller #scroller="yk21wMessageScroller" history (loadHistory)="loadOlder()">
+  @for (m of messages(); track m.id) {
+    <div class="yk21w-message" [class.yk21w-message-end]="m.mine">...</div>
+  }
+  <form class="yk21w-scroller-composer" (submit)="send($event)">...</form>
+</div>`,
+    },
+    pagination: {
+      default: `<nav yk21wPagination [total]="248" [(page)]="page" [(pageSize)]="size" (changed)="load($event)"></nav>
+<!-- Previous, page of total and next only -->
+<nav yk21wPagination short [total]="248" [(page)]="page"></nav>`,
+    },
+    sidebar: {
+      collapse: `<div class="yk21w-app">
+  <header class="yk21w-header">
+    <span yk21wIconButton class="yk21w-header-menu" icon="menu" place="bottom" [label]="side.toggleLabel()" [expanded]="side.expanded()" (click)="side.toggle()"></span>
+    ...
+  </header>
+  <aside yk21wSidebar #side="yk21wSidebar" aria-label="Main" remember>
+    <nav class="yk21w-sidebar-content">...</nav>
+  </aside>
+  <div class="yk21w-app-backdrop"></div>
+  <main class="yk21w-app-main">...</main>
+</div>`,
+    },
+    tabs: {
+      line: `<div yk21wTabs label="Project" [(selected)]="tab">
+  <ng-template yk21wTab="overview" label="Overview">Project summary.</ng-template>
+  <ng-template yk21wTab="files" label="Files">Every file.</ng-template>
+  <ng-template yk21wTab="archive" label="Archive" disabled></ng-template>
+</div>`,
+      contained: `<div yk21wTabs variant="contained" label="Project">...</div>`,
+    },
+    toast: {
+      events: ts(`private readonly toast = inject(Yk21wToastService);
+
+save() {
+  this.toast.show({ tone: 'success', title: 'Invoice sent', message: 'The client will get it in a minute.' });
+}`),
+      options: ts(`this.toast.show({ tone: 'warning', title: 'Maintenance tonight', duration: null });
+this.toast.show({ title: 'File deleted', action: { label: 'Undo', onClick: () => this.restore() } });`),
+    },
+    tree: {
+      files: `<!-- nodes: { id, label, icon?, expanded?, children? }[] -->
+<ul yk21wTree label="Project files" [nodes]="files" [(selected)]="selected"></ul>`,
+    },
+  };
+})();

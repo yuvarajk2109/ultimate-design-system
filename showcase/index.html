@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>yk21-web Design System</title>
+    <link rel="stylesheet" href="lib/styles.css" />
+    <link rel="stylesheet" href="core/showcase.css" />
+    <script>
+      // Apply the saved theme before first paint.
+      try {
+        var t = localStorage.getItem('yk21w-showcase-theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>The showcase needs JavaScript.</noscript>
+
+    <!-- Shared: shell, router, search and live demos -->
+    <script src="lib/icons.js"></script>
+    <script src="lib/yk21w.js"></script>
+    <script src="core/registry.js"></script>
+    <script src="core/pages/tokens.js"></script>
+    <script src="core/pages/components.js"></script>
+    <script src="core/pages/components-2.js"></script>
+    <script src="core/pages/components-3.js"></script>
+    <script src="core/pages/layouts.js"></script>
+
+    <!-- Design mode -->
+    <script src="design/notes.js"></script>
+
+    <!-- Angular mode -->
+    <script src="angular/snippets.js"></script>
+
+    <!-- Vue mode -->
+    <script src="vue/snippets.js"></script>
+
+    <script src="core/app.js"></script>
+  </body>
+</html>
