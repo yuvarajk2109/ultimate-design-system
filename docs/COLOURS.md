@@ -19,7 +19,8 @@ Every token name starts with `--yk21w-`. The tables below show the part after th
 
 - Teal leads. Primary is a deep teal that holds contrast in both modes.
 - Flat colour only. No gradients, no shadows.
-- Every semantic token has a light and a dark value, except header and footer tokens.
+- Every semantic token has a light and a dark value.
+- Primary is for accents only. Page backgrounds, surfaces, header and footer stay neutral: a peach cream page with white cards and light grey borders in light mode, a dark grey page (#151515) with grey cards (#1F1F1F) in dark mode.
 - Text meets WCAG AA on the surfaces it is meant for: 4.5:1 for body text, 3:1 for large text, icons and borders that carry meaning.
 
 ## Token Layers
@@ -32,7 +33,7 @@ Every token name starts with `--yk21w-`. The tables below show the part after th
 | Scale | Steps |
 |---|---|
 | `primary` | 50, 100 to 900 in steps of 100, 950. Derived from the seed |
-| `neutral` | 0, 50, 100, 150, 200, 300 to 700, 750, 800, 850, 900, 950, 1000. Tinted with the seed hue |
+| `neutral` | 0, 50, 100, 150, 200, 300 to 700, 750, 800, 850, 900, 950, 1000. Independent of the seed: 0 is white, 50 and 100 are a peach cream (hue `neutral-hue`, 65), 150 and darker are plain grey |
 | `cyan`, `green`, `amber`, `red` | 50, 100 to 900 in steps of 100, 950 |
 | `data-light-1` to `data-light-8`, `data-dark-1` to `data-dark-8` | Categorical data colours for each mode |
 
@@ -40,7 +41,7 @@ Palette tokens are identical in both modes; semantic tokens pick different palet
 
 ## Primary Colour
 
-The whole primary scale is derived from one token, `primary-seed`, using relative OKLCH colour. Changing the seed re-themes the system, including the neutral tint and the header and footer. Nothing references a primary shade by value. Keep the seed lightness between 48% and 56%, and check that white text on `primary` reaches 4.5:1; greens and teals need the low end of that range. The default seed is `oklch(48% 0.12 180)`.
+The whole primary scale is derived from one token, `primary-seed`, using relative OKLCH colour. Changing the seed re-themes every accent; backgrounds, surfaces, header and footer stay neutral. Nothing references a primary shade by value. Keep the seed lightness between 48% and 56%, and check that white text on `primary` reaches 4.5:1; greens and teals need the low end of that range. The default seed is `oklch(48% 0.12 180)`.
 
 | Token | Role |
 |---|---|
@@ -86,7 +87,7 @@ Info, success, warning and error share one set of tokens each. Info is a cyan-le
 
 ## Header and Footer
 
-`header-bg`, `header-fg`, `header-fg-muted`, `header-hover`, `header-border` and the matching `footer-` tokens hold one value for both modes. They are the only tokens that ignore the colour mode.
+`header-bg`, `header-fg`, `header-fg-muted`, `header-hover`, `header-border` and the matching `footer-` tokens keep the header and footer black and white. Their background is `surface`, the same as cards: white in light mode, dark grey in dark mode, with `fg` text and a `border` line against the page. They never use primary.
 
 ## Light and Dark Modes
 
