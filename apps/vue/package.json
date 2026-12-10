@@ -1,0 +1,9 @@
+{
+  "name": "yk21.web-vue-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5183",
+    "build": "vue-tsc --noEmit && vite build"
+  }
+}

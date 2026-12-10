@@ -1,0 +1,8 @@
+{
+  "name": "yk21.web-angular-demo",
+  "private": true,
+  "scripts": {
+    "start": "ng serve --port 5182",
+    "build": "ng build"
+  }
+}
