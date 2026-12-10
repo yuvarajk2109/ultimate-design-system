@@ -19,6 +19,7 @@ The decisions every style and component is built on. Colour has its own rule boo
 ## Principles
 
 - Flat surfaces. Depth comes from surface tone and borders, never shadows.
+- No tints. Backgrounds are neutral surfaces or solid fills, never a pale wash of a colour.
 - Native HTML first. A component exists only where native elements cannot provide the behaviour.
 - A class is enough. Adding a component's classes gives a finished, responsive result with no extra CSS.
 - Calm text. No uppercase styling, no separator characters, one heading per block, headings on one line.
@@ -74,11 +75,11 @@ Controls share three heights:
 | `radius-sm` | 4px | Checkboxes, small controls, kbd |
 | `radius-md` | 8px | Inputs, cards, menus, popovers |
 | `radius-lg` | 12px | Dialogs, sheets, large containers |
-| `radius-full` | 9999px | Buttons, icon-only buttons, icon-only inputs and avatars |
+| `radius-full` | 9999px | Buttons, icon-only buttons, icon-only inputs, icon tiles and avatars |
 
 `button-radius` sets the corners of every button. It is `radius-full`, giving buttons fully rounded ends, and it is the one place to change button shape.
 
-Apart from buttons, text never sits in a fully rounded capsule.
+Apart from buttons, text never sits in a fully rounded capsule. Every icon that sits in a shape sits in a circle, never a rounded square: icon-only buttons and toggles, the File Upload, attachment and empty-state icon tiles, and avatars.
 
 ## Typography
 

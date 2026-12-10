@@ -84,8 +84,8 @@
   }
 
   ::selection {
-    background: var(--yk21w-selection-bg);
-    color: var(--yk21w-selection-fg);
+    background: var(--yk21w-primary);
+    color: var(--yk21w-on-primary);
   }
 
   :focus-visible {

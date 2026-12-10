@@ -168,7 +168,7 @@
   width: 96px;
   height: 96px;
   border: var(--yk21w-border-width-strong) solid var(--yk21w-primary);
-  background: var(--yk21w-primary-subtle);
+  background: var(--yk21w-surface);
   color: var(--yk21w-primary-fg);
   font-family: var(--yk21w-font-code);
   font-size: var(--yk21w-text-xs);

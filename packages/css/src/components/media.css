@@ -99,12 +99,12 @@
     user-select: none;
   }
 
-  .yk21w-code-added { background: var(--yk21w-code-added); }
-  .yk21w-code-removed { background: var(--yk21w-code-removed); }
+  /* Diff lines: no background; only the + and − marker carries the colour. */
   .yk21w-code-added::after,
   .yk21w-code-removed::after { content: none; }
-  .yk21w-code-line.yk21w-code-added > .yk21w-code-mark,
-  .yk21w-code-line.yk21w-code-removed > .yk21w-code-mark { color: var(--yk21w-fg-muted); user-select: none; }
+  .yk21w-code-line:is(.yk21w-code-added, .yk21w-code-removed) > .yk21w-code-mark { user-select: none; }
+  .yk21w-code-line.yk21w-code-added > .yk21w-code-mark { color: var(--yk21w-success-fg); }
+  .yk21w-code-line.yk21w-code-removed > .yk21w-code-mark { color: var(--yk21w-error-fg); }
 
   /* Terminal: prompt lines start with $ that cannot be selected. */
   .yk21w-code-prompt::before { content: '$ '; color: var(--yk21w-fg-subtle); user-select: none; }
