@@ -15,7 +15,7 @@ Every component and layout in the system, in alphabetical order within each sect
 |---|---|
 | CSS | Classes on native HTML. Native elements provide the behaviour, so there is no Angular or Vue component; projects use the classes directly. |
 | Component | Needs state or behaviour. Exists as an Angular component, a Vue component and a plain JavaScript behaviour, all applying the same classes. |
-| Events | Supports the info, success, warning and error tones on top of every other variant. |
+| Events | Comes in info, success, warning and error. On buttons these are styles of their own and never combine with primary, secondary or tertiary. |
 | Sizes | Small, default and large. |
 
 ## Components
@@ -28,7 +28,7 @@ Every component and layout in the system, in alphabetical order within each sect
 | Avatar | Component | Profile image with initials fallback when the image fails | Sizes; circle; group with overflow count |
 | Breadcrumb | CSS | Trail of links to the current page | Collapses middle items on narrow screens |
 | Bubble | CSS | Conversational content in a message bubble | Variants; start or end alignment; grouping; reactions; collapsible content |
-| Button | CSS | Native button or link styled as a button | Events; sizes; primary, secondary, tertiary; disabled; loading; fully rounded ends from `--yk21w-button-radius` |
+| Button | CSS | Native button or link styled as a button | One style per button: primary, secondary, tertiary, info, success, warning or error; sizes; disabled; loading; fully rounded ends from `--yk21w-button-radius` |
 | Button Group | CSS | Buttons on one line, placed at the start, centre, end or spread | Attached or spaced; wraps on narrow screens |
 | Calendar | Component | Month grid for picking a date or a range | Single date; range; min and max; disabled dates; week start |
 | Card | CSS | Container with optional header and footer around required content | Bordered; interactive |
@@ -48,7 +48,7 @@ Every component and layout in the system, in alphabetical order within each sect
 | Empty | CSS | Empty state with message and optional action | With icon; with action |
 | Field | CSS | Label, control, help text and error text composed accessibly | Vertical or horizontal; required; optional; grouped fieldset |
 | File Upload | Component | Drop zone and picker that produce Attachments | Single or multiple; accepted types; size limit |
-| Icon Button | Component | Circular button with only an icon, always paired with a tooltip | Events; sizes; primary, secondary, tertiary; required label |
+| Icon Button | Component | Circular button with only an icon, always paired with a tooltip | The same seven styles as Button, set with one `variant`; sizes; required label |
 | Input | CSS | Text input | Sizes; disabled; read only; events for validation; icon-only search that collapses to a circle on narrow containers |
 | Input Group | CSS | Input with addons, buttons and helper content | Leading and trailing addons, icons and buttons |
 | Input OTP | Component | One box per character with paste spread across boxes | 4, 6 or 8 characters; numeric or alphanumeric; events for validation |
@@ -66,7 +66,7 @@ Every component and layout in the system, in alphabetical order within each sect
 | Separator | CSS | Horizontal or vertical divider line | Horizontal; vertical |
 | Skeleton | CSS | Placeholder while content loads | Text lines, block, circle |
 | Slider | CSS | Pick a value in a range, built on `<input type="range">` | Steps; disabled |
-| Spinner | CSS | Two rings of four dots turning, drawn with SVG masks in the primary colour | Small 16, default 24, large 40; inline with text; inside busy buttons; full page at 56 on the scrim with a plain message beneath |
+| Spinner | CSS | Two rings of four dots turning, drawn with SVG masks in the primary colour | Small 16, default 24, large 40; inline with text; inside busy buttons; full page at 56 on the scrim with a plain message beneath; in place of one region's content at 40, with no scrim, appearing only after 200ms so fast loads never flash it |
 | Stepper | CSS | Steps of a process with the current step marked | Horizontal or vertical; done, current, upcoming, error |
 | Switch | CSS | On and off control, a checkbox with `role="switch"` | Sizes; disabled |
 | Table | CSS | Plain data table | Bordered rows; striped; compact; scrolls horizontally on narrow screens |
@@ -93,7 +93,7 @@ Every component and layout in the system, in alphabetical order within each sect
 
 ## Framework Components
 
-Every item marked Component exists in both `packages/angular` and `packages/vue` with the same name, inputs and events, rendering exactly the markup and classes of the plain version. Tooltip and Navigation Menu are CSS only.
+Every item marked Component exists in both `packages/angular` and `packages/vue` with the same name, inputs and events, rendering exactly the markup and classes of the plain version. Tooltip and Navigation Menu are CSS only. The npm package exposes them as `yk21.web/angular` and `yk21.web/vue`.
 
 | Framework | Form | Example |
 |---|---|---|

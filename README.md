@@ -1,6 +1,6 @@
 # yk21-web Design System
 
-A teal-led design system built on one stylesheet, with matching Angular and Vue 3 components.
+A navy-led design system built on one stylesheet, with matching Angular and Vue 3 components.
 
 ## Contents
 
@@ -8,6 +8,7 @@ A teal-led design system built on one stylesheet, with matching Angular and Vue 
 - [Repository Layout](#repository-layout)
 - [Using the Styles](#using-the-styles)
 - [Using the Components](#using-the-components)
+- [Publishing](#publishing)
 - [Showcase](#showcase)
 - [Documentation](#documentation)
 - [Rules](#rules)
@@ -16,7 +17,7 @@ A teal-led design system built on one stylesheet, with matching Angular and Vue 
 
 All visual styling lives in a single `styles.css`, driven by colour tokens with light and dark modes. Components that need behaviour exist in Angular and Vue versions that apply the same classes. Everything else is plain CSS on native HTML. See [docs/DESIGN.md](docs/DESIGN.md).
 
-The npm package is `yk21.web`, with `yk21.web-angular` and `yk21.web-vue` for the frameworks. Classes, custom properties, data attributes, events and icon ids start with `yk21w-`, and the plain JavaScript API lives on `window.yk21w`.
+The npm package is `yk21.web`: one install holds the styles, icons and plain JavaScript, with the components at `yk21.web/angular` and `yk21.web/vue`. Classes, custom properties, data attributes, events and icon ids start with `yk21w-`, and the plain JavaScript API lives on `window.yk21w`.
 
 ## Repository Layout
 
@@ -25,7 +26,7 @@ The npm package is `yk21.web`, with `yk21.web-angular` and `yk21.web-vue` for th
 | `packages/css` | Tokens, base styles, fonts and component styles grouped by family, bundled into `dist/styles.css` |
 | `packages/icons` | Hand-drawn SVG icons, built into a sprite and `icons.js` |
 | `packages/js` | Plain JavaScript behaviours for use without a framework, built into `yk21w.js` |
-| `scripts` | The dependency-free build |
+| `scripts` | The dependency-free build, and `package.mjs`, which assembles the npm package |
 | `packages/angular` | Angular standalone components, one folder each |
 | `packages/vue` | Vue 3 single-file components, one folder each |
 | `apps/angular`, `apps/vue` | Live demo apps built from those components |
@@ -38,7 +39,11 @@ Run `npm run build` (Node 24, no dependencies to install). Then copy `packages/c
 
 ## Using the Components
 
-Each component is a self-contained folder that depends only on `styles.css` and the icons. Copy the folder into a project, or install the package once it is published. Details are in [docs/COMPONENTS.md](docs/COMPONENTS.md).
+Each component is a self-contained folder that depends only on `styles.css` and the icons. Copy the folder into a project, or run `npm install yk21.web` and import from `yk21.web/angular` or `yk21.web/vue`. Details are in [docs/COMPONENTS.md](docs/COMPONENTS.md).
+
+## Publishing
+
+`npm run package` builds the package into `dist/yk21.web`, with its own `package.json` and the README in [packages/README.md](packages/README.md). Publish it with `npm publish dist/yk21.web`. The version comes from the root `package.json`.
 
 ## Showcase
 
