@@ -20,8 +20,13 @@ Every change to this repository follows these rules, whoever makes it. A change 
 ## Shape
 
 1. Buttons have fully rounded ends. No other text sits in a fully rounded capsule: no pills, tags or labels shaped that way.
-2. Circles are only for icon-only buttons, icon-only inputs and avatars.
+2. Every icon that sits in a shape sits in a circle, never a rounded square: icon-only buttons, icon-only inputs, icon tiles and avatars. Circles are used for nothing else.
 3. No badges.
+
+## Buttons
+
+1. A button has exactly one style: primary, secondary, tertiary, info, success, warning or error. Styles never combine, so there is no secondary error or tertiary info.
+2. Every style also comes as an icon-only button.
 
 ## Colour
 
@@ -33,6 +38,7 @@ Every change to this repository follows these rules, whoever makes it. A change 
 6. Status colours (info, success, warning, error) stay distinct from primary.
 7. Page backgrounds, surfaces, header and footer are never tinted with primary. Light mode sits on a warm off-white page with white surfaces; dark mode on a dark grey page with lighter grey surfaces. Borders are light grey. Neutral tokens never derive from the primary seed.
 8. Header and footer are black and white and share the card background (`surface`): white with dark text in light mode, dark grey with light text in dark mode, separated from the page by a border.
+9. No tinted backgrounds. A background is a neutral surface or a solid fill. Hover, selected and status states use neutral surfaces, borders and coloured icons or text, never a pale wash of a colour.
 
 ## Sizing
 
