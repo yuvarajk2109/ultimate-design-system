@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { nextTick, ref } from 'vue';
-import { Yk21wAvatar, Yk21wIcon, Yk21wMessageScroller } from 'yk21.web-vue';
+import { Yk21wAvatar, Yk21wIcon, Yk21wMessageScroller } from 'yk21.web/vue';
 
 interface Msg {
   id: string;

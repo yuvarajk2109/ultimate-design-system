@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { ref } from 'vue';
-import { Yk21wFileUpload, type UploadItem } from 'yk21.web-vue';
+import { Yk21wFileUpload, type UploadItem } from 'yk21.web/vue';
 const up = ref<InstanceType<typeof Yk21wFileUpload>>();
 
 /** Pretends to upload; files with "fail" in the name fail halfway. */

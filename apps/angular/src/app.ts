@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { Yk21wIcon, Yk21wIconButton, Yk21wSidebar, store } from 'yk21.web-angular';
+import { Yk21wIcon, Yk21wIconButton, Yk21wSidebar, store } from 'yk21.web/angular';
 import { Showcase, sectionPages } from './showcase';
 
 const THEME_KEY = 'yk21w-showcase-theme';

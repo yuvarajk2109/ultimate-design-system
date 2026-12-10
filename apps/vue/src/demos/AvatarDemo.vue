@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
-import { Yk21wAvatar, Yk21wIcon } from 'yk21.web-vue';
+import { Yk21wAvatar, Yk21wIcon } from 'yk21.web/vue';
 const people = ['Ada Lovelace', 'Grace Hopper', 'Katherine Johnson', 'Margaret Hamilton'];
 </script>
 

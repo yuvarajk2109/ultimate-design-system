@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
-import { Yk21wTabs } from 'yk21.web-vue';
+import { Yk21wTabs } from 'yk21.web/vue';
 const variants = [
   { id: 'line' as const, title: 'Line' },
   { id: 'contained' as const, title: 'Contained' },

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { ref } from 'vue';
-import { Yk21wCalendar, addDays, formatDate, iso, parseIso, today } from 'yk21.web-vue';
+import { Yk21wCalendar, addDays, formatDate, iso, parseIso, today } from 'yk21.web/vue';
 const day = ref('');
 const min = iso(today());
 const max = iso(addDays(today(), 60));

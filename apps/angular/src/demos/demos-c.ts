@@ -18,7 +18,7 @@ import {
   Yk21wIconButton,
   Yk21wMessageScroller,
   Yk21wSidebar,
-} from 'yk21.web-angular';
+} from 'yk21.web/angular';
 import { DemoBlock } from '../demo-block';
 import { Showcase, sectionPages } from '../showcase';
 
@@ -69,7 +69,7 @@ export class CommandDemo {
 export class CodeBlockDemo {
   protected readonly ts = "import { Component, input } from '@angular/core';\n\n// A button that shows a spinner while busy\n@Component({ selector: 'yk21w-save', template: '<button class=\"yk21w-button\">Save</button>' })\nexport class SaveButton {\n  busy = input(false);\n  count = 42;\n}";
   protected readonly html = '<!-- Primary button -->\n<button class="yk21w-button" type="submit">\n  Save changes\n</button>';
-  protected readonly css = ':root {\n  /* Re-theme everything */\n  --yk21w-primary-seed: oklch(48% 0.12 180);\n}\n.card { padding: 16px; }';
+  protected readonly css = ':root {\n  /* Re-theme everything */\n  --yk21w-primary-seed: oklch(43.2% 0.105 260);\n}\n.card { padding: 16px; }';
   protected readonly terminal = '$ npm run build\nbuilt in 42ms\n$ npm run dev --silent\nwatching for changes';
   protected readonly diff = ' .yk21w-spinner {\n-  border: 2px solid var(--yk21w-border);\n+  display: inline-grid;\n+  width: var(--_size);\n }';
 }

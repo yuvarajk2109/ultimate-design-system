@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { ref } from 'vue';
-import { Yk21wIcon, Yk21wMenu, Yk21wMenuGroup, Yk21wMenuItem, vYk21wMenuTrigger } from 'yk21.web-vue';
+import { Yk21wIcon, Yk21wMenu, Yk21wMenuGroup, Yk21wMenuItem, vYk21wMenuTrigger } from 'yk21.web/vue';
 import MenuItems from './MenuItems.vue';
 const options = ref();
 const more = ref();

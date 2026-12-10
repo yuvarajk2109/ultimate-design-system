@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
-import { Yk21wMenu, Yk21wMenuItem, Yk21wMenubar, vYk21wMenubarTrigger } from 'yk21.web-vue';
+import { Yk21wMenu, Yk21wMenuItem, Yk21wMenubar, vYk21wMenubarTrigger } from 'yk21.web/vue';
 const menus = [
   { title: 'File', items: ['New file', 'Open', 'Save', 'Export'] },
   { title: 'Edit', items: ['Undo', 'Redo', 'Cut', 'Copy', 'Paste'] },

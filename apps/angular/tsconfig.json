@@ -13,7 +13,7 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "paths": { "yk21.web-angular": ["./../../packages/angular/src/public-api.ts"] }
+    "paths": { "yk21.web/angular": ["./../../packages/angular/src/public-api.ts"] }
   },
   "angularCompilerOptions": {
     "strictInjectionParameters": true,

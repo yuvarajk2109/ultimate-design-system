@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
  * Circular icon-only button, always inside a tooltip that repeats its label.
+ * `variant` is exactly one style: primary, secondary, tertiary (default), info, success, warning or error.
  * Class and style go on the tooltip wrapper; other attributes and listeners go on the button.
  * Needs folders: icon, core.
  */
@@ -13,8 +14,7 @@ const props = withDefaults(
   defineProps<{
     icon: string;
     label: string;
-    variant?: 'primary' | 'secondary' | 'tertiary';
-    tone?: Tone;
+    variant?: 'primary' | 'secondary' | 'tertiary' | Tone;
     size?: Size;
     place?: Placement;
     disabled?: boolean;
@@ -35,7 +35,6 @@ const buttonAttrs = computed(() => {
 });
 const buttonClass = computed(() => [
   props.variant !== 'primary' && `yk21w-button-${props.variant}`,
-  props.tone && `yk21w-button-${props.tone}`,
   props.size !== 'md' && `yk21w-button-${props.size}`,
 ]);
 const button = ref<HTMLButtonElement>();

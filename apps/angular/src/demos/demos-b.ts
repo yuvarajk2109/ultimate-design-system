@@ -13,7 +13,7 @@ import {
   Yk21wMenuItem,
   Yk21wMenuTrigger,
   Yk21wTree,
-} from 'yk21.web-angular';
+} from 'yk21.web/angular';
 import { DemoBlock } from '../demo-block';
 
 /** The shared item set of the menu demos. */

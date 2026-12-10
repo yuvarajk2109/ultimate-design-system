@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { ref } from 'vue';
-import { Yk21wCombobox } from 'yk21.web-vue';
+import { Yk21wCombobox } from 'yk21.web/vue';
 const frameworks = ['Angular', 'Astro', 'Ember', 'Next', 'Nuxt', 'Preact', 'Qwik', 'React', 'Remix', 'Solid', 'Svelte', 'Vue'].map((f) => ({ value: f.toLowerCase(), label: f }));
 const one = ref<string | string[]>('');
 const many = ref<string | string[]>([]);

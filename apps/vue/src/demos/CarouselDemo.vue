@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
-import { Yk21wCarousel } from 'yk21.web-vue';
+import { Yk21wCarousel } from 'yk21.web/vue';
 const highlights = [
   { color: 'data-1', title: 'Plan' },
   { color: 'data-7', title: 'Design' },

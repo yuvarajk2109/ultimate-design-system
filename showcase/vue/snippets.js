@@ -1,4 +1,4 @@
-// Vue mode: usage snippets, keyed by page id then block id. Import each component from 'yk21.web-vue'.
+// Vue mode: usage snippets, keyed by page id then block id. Import each component from 'yk21.web/vue'.
 // A string is highlighted as a Vue template; { lang, code } picks another language.
 (function () {
   var ts = function (code) { return { lang: 'ts', code: code }; };
@@ -126,7 +126,7 @@
       variants: `<Yk21wIconButton icon="plus" label="Add item" variant="primary" @click="add" />
 <Yk21wIconButton icon="edit" label="Edit" variant="secondary" />
 <Yk21wIconButton icon="more-horizontal" label="More actions" />
-<Yk21wIconButton icon="trash" label="Delete" variant="secondary" tone="error" />`,
+<Yk21wIconButton icon="trash" label="Delete" variant="error" />`,
       sizes: `<Yk21wIconButton icon="settings" label="Settings" variant="secondary" size="sm" />
 <Yk21wIconButton icon="settings" label="Settings" variant="secondary" size="lg" />`,
     },
@@ -186,7 +186,7 @@
       contained: `<Yk21wTabs variant="contained" label="Project" :tabs="tabs">...</Yk21wTabs>`,
     },
     toast: {
-      events: ts(`import { toast } from 'yk21.web-vue';
+      events: ts(`import { toast } from 'yk21.web/vue';
 
 toast({ tone: 'success', title: 'Invoice sent', message: 'The client will get it in a minute.' });`),
       options: ts(`toast({ tone: 'warning', title: 'Maintenance tonight', duration: null });

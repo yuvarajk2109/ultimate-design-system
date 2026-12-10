@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { reactive, ref } from 'vue';
-import { Yk21wDialog, Yk21wIcon, Yk21wIconButton, type Tone } from 'yk21.web-vue';
+import { Yk21wDialog, Yk21wIcon, Yk21wIconButton, type Tone } from 'yk21.web/vue';
 const edit = ref(false);
 const openAlert = reactive<Record<string, boolean>>({});
 const openSheet = reactive<Record<string, boolean>>({});
@@ -30,7 +30,7 @@ const alerts: { tone: Tone; title: string; text: string; action: string }[] = [
   </div></DemoBlock>
   <DemoBlock block="alert"><h2>Alert Dialog</h2><div class="sc-preview">
     <template v-for="a in alerts" :key="a.tone">
-      <button class="yk21w-button yk21w-button-secondary" :class="`yk21w-button-${a.tone}`" @click="openAlert[a.tone] = true">{{ cap(a.tone) }}</button>
+      <button class="yk21w-button yk21w-button-secondary" @click="openAlert[a.tone] = true">{{ cap(a.tone) }}</button>
       <Yk21wDialog v-model:open="openAlert[a.tone]" alert size="sm" :tone="a.tone" :aria-labelledby="`demo-alert-${a.tone}`" v-slot="{ close }">
         <div class="yk21w-dialog-header"><Yk21wIcon :name="a.tone" /><h2 :id="`demo-alert-${a.tone}`">{{ a.title }}</h2></div>
         <div class="yk21w-dialog-content"><p class="yk21w-muted">{{ a.text }}</p></div>

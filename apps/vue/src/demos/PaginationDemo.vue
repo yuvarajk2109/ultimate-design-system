@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { ref } from 'vue';
-import { Yk21wPagination } from 'yk21.web-vue';
+import { Yk21wPagination } from 'yk21.web/vue';
 const page = ref(6);
 const size = ref(10);
 const short = ref(false);

@@ -2,7 +2,7 @@
 import DemoBlock from '../DemoBlock.vue';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { Yk21wCommand, Yk21wIcon } from 'yk21.web-vue';
+import { Yk21wCommand, Yk21wIcon } from 'yk21.web/vue';
 import { Showcase, sectionPages } from '../showcase';
 const router = useRouter();
 const palette = ref<InstanceType<typeof Yk21wCommand>>();

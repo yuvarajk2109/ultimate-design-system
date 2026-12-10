@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
-import { Yk21wDataTable, Yk21wIcon, type DataColumn } from 'yk21.web-vue';
+import { Yk21wDataTable, Yk21wIcon, type DataColumn } from 'yk21.web/vue';
 const teams = ['Design', 'Engineering', 'Research', 'Support'];
 const statuses = ['Active', 'Away', 'Offline'];
 const filters = [

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { RouterLink } from 'vue-router';
-import { Yk21wIcon } from 'yk21.web-vue';
+import { Yk21wIcon } from 'yk21.web/vue';
 import { Showcase, sectionPages } from './showcase';
 import { DEMOS } from './demos/registry';
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { ref } from 'vue';
-import { Yk21wTree, type TreeNode } from 'yk21.web-vue';
+import { Yk21wTree, type TreeNode } from 'yk21.web/vue';
 const selected = ref(['index.css']);
 const files: TreeNode[] = [
   {

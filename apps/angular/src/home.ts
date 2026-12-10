@@ -1,6 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Yk21wIcon } from 'yk21.web-angular';
+import { Yk21wIcon } from 'yk21.web/angular';
 import { Showcase, sectionPages } from './showcase';
 import { DEMOS } from './demos/registry';
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
-import { Yk21wIcon, Yk21wIconButton, Yk21wSidebar, store } from 'yk21.web-vue';
+import { Yk21wIcon, Yk21wIconButton, Yk21wSidebar, store } from 'yk21.web/vue';
 import { Showcase, sectionPages } from './showcase';
 
 const route = useRoute();

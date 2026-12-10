@@ -4,7 +4,7 @@
 // CSS pages show that markup as HTML under each demo.
 import { computed, nextTick, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { Yk21wCodeBlock } from 'yk21.web-vue';
+import { Yk21wCodeBlock } from 'yk21.web/vue';
 import { Showcase, findPage } from './showcase';
 import { DEMOS } from './demos/registry';
 

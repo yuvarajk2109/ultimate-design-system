@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { ref } from 'vue';
-import { Yk21wInputOtp, type Tone } from 'yk21.web-vue';
+import { Yk21wInputOtp, type Tone } from 'yk21.web/vue';
 const tones: Tone[] = ['info', 'success', 'warning', 'error'];
 const sixTone = ref<Tone>();
 const message = ref('Paste a code into any box. Try 123456 in the second row.');

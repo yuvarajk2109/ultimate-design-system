@@ -4,6 +4,7 @@ import type { Placement, Size, Tone } from '../core/core';
 
 /**
  * Circular icon-only button, always inside a tooltip that repeats its label.
+ * `variant` is exactly one style: primary, secondary, tertiary (default), info, success, warning or error.
  * `<span yk21wIconButton icon="edit" label="Edit" (click)="edit()"></span>`
  * Needs folders: icon, core.
  */
@@ -34,8 +35,7 @@ export class Yk21wIconButton {
   readonly icon = input.required<string>();
   /** Accessible name, also shown in the tooltip. */
   readonly label = input.required<string>();
-  readonly variant = input<'primary' | 'secondary' | 'tertiary'>('tertiary');
-  readonly tone = input<Tone | undefined>(undefined);
+  readonly variant = input<'primary' | 'secondary' | 'tertiary' | Tone>('tertiary');
   readonly size = input<Size>('md');
   readonly place = input<Placement>('top');
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -51,7 +51,6 @@ export class Yk21wIconButton {
   protected readonly buttonClass = computed(() => {
     const c: string[] = [];
     if (this.variant() !== 'primary') c.push(`yk21w-button-${this.variant()}`);
-    if (this.tone()) c.push(`yk21w-button-${this.tone()}`);
     if (this.size() !== 'md') c.push(`yk21w-button-${this.size()}`);
     return c.join(' ');
   });

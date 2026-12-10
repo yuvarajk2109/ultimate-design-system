@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { ref } from 'vue';
-import { Yk21wMenu, vYk21wContextMenu } from 'yk21.web-vue';
+import { Yk21wMenu, vYk21wContextMenu } from 'yk21.web/vue';
 import MenuItems from './MenuItems.vue';
 const menu = ref();
 </script>

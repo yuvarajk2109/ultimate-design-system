@@ -4,7 +4,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
-import { Yk21wCodeBlock } from 'yk21.web-angular';
+import { Yk21wCodeBlock } from 'yk21.web/angular';
 import { Showcase, findPage } from './showcase';
 import { DEMOS } from './demos/registry';
 

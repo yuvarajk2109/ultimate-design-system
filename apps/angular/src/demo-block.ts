@@ -2,7 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
-import { Yk21wCodeBlock } from 'yk21.web-angular';
+import { Yk21wCodeBlock } from 'yk21.web/angular';
 import { Showcase } from './showcase';
 
 /**

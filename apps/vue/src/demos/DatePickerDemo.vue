@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { ref } from 'vue';
-import { Yk21wDatePicker } from 'yk21.web-vue';
+import { Yk21wDatePicker } from 'yk21.web/vue';
 const due = ref('');
 const from = ref('');
 const to = ref('');

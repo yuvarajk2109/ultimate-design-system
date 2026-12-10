@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
-import { Yk21wAttachment } from 'yk21.web-vue';
+import { Yk21wAttachment } from 'yk21.web/vue';
 const images = ['data-1', 'data-3', 'data-7'];
 </script>
 

@@ -1,4 +1,4 @@
-// Angular mode: usage snippets, keyed by page id then block id. Import each component from 'yk21.web-angular'.
+// Angular mode: usage snippets, keyed by page id then block id. Import each component from 'yk21.web/angular'.
 // A string is highlighted as an Angular template; { lang, code } picks another language.
 (function () {
   var ts = function (code) { return { lang: 'ts', code: code }; };
@@ -127,7 +127,7 @@
       variants: `<span yk21wIconButton icon="plus" label="Add item" variant="primary" (click)="add()"></span>
 <span yk21wIconButton icon="edit" label="Edit" variant="secondary"></span>
 <span yk21wIconButton icon="more-horizontal" label="More actions"></span>
-<span yk21wIconButton icon="trash" label="Delete" variant="secondary" tone="error"></span>`,
+<span yk21wIconButton icon="trash" label="Delete" variant="error"></span>`,
       sizes: `<span yk21wIconButton icon="settings" label="Settings" variant="secondary" size="sm"></span>
 <span yk21wIconButton icon="settings" label="Settings" variant="secondary" size="lg"></span>`,
     },

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
 import { ref } from 'vue';
-import { Yk21wIcon, Yk21wIconButton, Yk21wSidebar } from 'yk21.web-vue';
+import { Yk21wIcon, Yk21wIconButton, Yk21wSidebar } from 'yk21.web/vue';
 const side = ref<InstanceType<typeof Yk21wSidebar>>();
 const items = [
   { icon: 'home', label: 'Dashboard' },

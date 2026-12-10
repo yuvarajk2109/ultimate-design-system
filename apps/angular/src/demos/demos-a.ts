@@ -19,7 +19,7 @@ import {
   parseIso,
   today,
   addDays,
-} from 'yk21.web-angular';
+} from 'yk21.web/angular';
 import { DemoBlock } from '../demo-block';
 
 const tones: Tone[] = ['info', 'success', 'warning', 'error'];
@@ -55,9 +55,10 @@ export class AvatarDemo {
       <span yk21wIconButton icon="plus" label="Add item" variant="primary"></span>
       <span yk21wIconButton icon="edit" label="Edit" variant="secondary"></span>
       <span yk21wIconButton icon="more-horizontal" label="More actions"></span>
-      <span yk21wIconButton icon="trash" label="Delete" variant="primary" tone="error"></span>
-      <span yk21wIconButton icon="trash" label="Delete" variant="secondary" tone="error"></span>
-      <span yk21wIconButton icon="success" label="Approve" tone="success"></span>
+      <span yk21wIconButton icon="info" label="Details" variant="info"></span>
+      <span yk21wIconButton icon="success" label="Approve" variant="success"></span>
+      <span yk21wIconButton icon="warning" label="Flag" variant="warning"></span>
+      <span yk21wIconButton icon="trash" label="Delete" variant="error"></span>
     </div></section>
     <section demoBlock="sizes"><h2>Sizes</h2><div class="sc-preview">
       <span yk21wIconButton icon="settings" label="Settings" variant="secondary" size="sm"></span>
@@ -169,7 +170,7 @@ export class DatePickerDemo {
     </div></section>
     <section demoBlock="alert"><h2>Alert Dialog</h2><div class="sc-preview">
       @for (a of alerts; track a.tone) {
-        <button class="yk21w-button yk21w-button-secondary" [class]="'yk21w-button-' + a.tone" (click)="dlg.show()">{{ cap(a.tone) }}</button>
+        <button class="yk21w-button yk21w-button-secondary" (click)="dlg.show()">{{ cap(a.tone) }}</button>
         <dialog yk21wDialog #dlg="yk21wDialog" alert size="sm" [tone]="a.tone" [attr.aria-labelledby]="'demo-alert-' + a.tone">
           <div class="yk21w-dialog-header"><svg [yk21wIcon]="a.tone"></svg><h2 [id]="'demo-alert-' + a.tone">{{ a.title }}</h2></div>
           <div class="yk21w-dialog-content"><p class="yk21w-muted">{{ a.text }}</p></div>
@@ -211,7 +212,7 @@ export class DialogDemo {
   imports: [DemoBlock],
   template: `<section demoBlock="events"><h2>Events</h2><div class="sc-preview">
       <button class="yk21w-button yk21w-button-secondary" (click)="show('')">Neutral</button>
-      @for (t of tones; track t) {<button class="yk21w-button yk21w-button-secondary" [class]="'yk21w-button-' + t" (click)="show(t)">{{ cap(t) }}</button>}
+      @for (t of tones; track t) {<button class="yk21w-button yk21w-button-secondary" (click)="show(t)">{{ cap(t) }}</button>}
     </div></section>
     <section demoBlock="options"><h2>Persistent and With Action</h2><div class="sc-preview">
       <button class="yk21w-button yk21w-button-secondary" (click)="sticky()">Stays until dismissed</button>

@@ -3,7 +3,7 @@
 // showcase/vue/snippets.js, keyed by page id and block id.
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import { Yk21wCodeBlock } from 'yk21.web-vue';
+import { Yk21wCodeBlock } from 'yk21.web/vue';
 import { Showcase } from './showcase';
 
 const props = defineProps<{ block: string }>();

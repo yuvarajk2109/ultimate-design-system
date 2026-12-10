@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** The shared item set of the menu demos. */
 import { ref } from 'vue';
-import { Yk21wIcon, Yk21wMenuItem } from 'yk21.web-vue';
+import { Yk21wIcon, Yk21wMenuItem } from 'yk21.web/vue';
 const grid = ref(true);
 const rulers = ref(false);
 </script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DemoBlock from '../DemoBlock.vue';
-import { toast, type Tone } from 'yk21.web-vue';
+import { toast, type Tone } from 'yk21.web/vue';
 const tones: Tone[] = ['info', 'success', 'warning', 'error'];
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const copy: Record<string, [string, string]> = {
@@ -18,7 +18,7 @@ const undo = () => toast({ title: 'File deleted', message: 'report.pdf moved to 
 <template>
   <DemoBlock block="events"><h2>Events</h2><div class="sc-preview">
     <button class="yk21w-button yk21w-button-secondary" @click="show('')">Neutral</button>
-    <button v-for="t in tones" :key="t" class="yk21w-button yk21w-button-secondary" :class="`yk21w-button-${t}`" @click="show(t)">{{ cap(t) }}</button>
+    <button v-for="t in tones" :key="t" class="yk21w-button yk21w-button-secondary" @click="show(t)">{{ cap(t) }}</button>
   </div></DemoBlock>
   <DemoBlock block="options"><h2>Persistent and With Action</h2><div class="sc-preview">
     <button class="yk21w-button yk21w-button-secondary" @click="sticky">Stays until dismissed</button>
