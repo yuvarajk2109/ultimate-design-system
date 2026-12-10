@@ -26,47 +26,39 @@
     --yk21w-border-hover: light-dark(var(--yk21w-neutral-400), var(--yk21w-neutral-500));
 
     /* Primary */
-    --yk21w-primary: var(--yk21w-primary-600);
-    --yk21w-primary-hover: var(--yk21w-primary-700);
-    --yk21w-primary-active: var(--yk21w-primary-800);
-    --yk21w-primary-subtle: light-dark(var(--yk21w-primary-50), var(--yk21w-primary-950));
-    --yk21w-primary-subtle-hover: light-dark(var(--yk21w-primary-100), var(--yk21w-primary-900));
+    --yk21w-primary: light-dark(var(--yk21w-primary-600), var(--yk21w-primary-dark-600));
+    --yk21w-primary-hover: light-dark(var(--yk21w-primary-700), var(--yk21w-primary-dark-700));
+    --yk21w-primary-active: light-dark(var(--yk21w-primary-800), var(--yk21w-primary-dark-800));
     --yk21w-primary-fg: light-dark(var(--yk21w-primary-700), var(--yk21w-primary-300));
     --yk21w-primary-border: light-dark(var(--yk21w-primary-300), var(--yk21w-primary-700));
     --yk21w-on-primary: var(--yk21w-neutral-0);
 
-    /* Focus, overlay, selection */
+    /* Focus and overlay */
     --yk21w-focus-ring: light-dark(var(--yk21w-primary-600), var(--yk21w-primary-400));
     --yk21w-backdrop: light-dark(oklch(from var(--yk21w-neutral-950) l c h / 0.4), oklch(from var(--yk21w-neutral-1000) l c h / 0.7));
     --yk21w-scrim: light-dark(oklch(from var(--yk21w-neutral-50) l c h / 0.9), oklch(from var(--yk21w-neutral-950) l c h / 0.9));
-    --yk21w-selection-bg: light-dark(var(--yk21w-primary-200), var(--yk21w-primary-800));
-    --yk21w-selection-fg: var(--yk21w-fg);
 
     /* Status: info */
     --yk21w-info: var(--yk21w-cyan-600);
     --yk21w-on-info: var(--yk21w-neutral-0);
-    --yk21w-info-subtle: light-dark(var(--yk21w-cyan-50), var(--yk21w-cyan-950));
     --yk21w-info-fg: light-dark(var(--yk21w-cyan-800), var(--yk21w-cyan-200));
     --yk21w-info-border: light-dark(var(--yk21w-cyan-200), var(--yk21w-cyan-800));
 
     /* Status: success */
     --yk21w-success: var(--yk21w-green-600);
     --yk21w-on-success: var(--yk21w-neutral-0);
-    --yk21w-success-subtle: light-dark(var(--yk21w-green-50), var(--yk21w-green-950));
     --yk21w-success-fg: light-dark(var(--yk21w-green-800), var(--yk21w-green-200));
     --yk21w-success-border: light-dark(var(--yk21w-green-200), var(--yk21w-green-800));
 
     /* Status: warning */
     --yk21w-warning: light-dark(var(--yk21w-amber-500), var(--yk21w-amber-400));
     --yk21w-on-warning: var(--yk21w-amber-950);
-    --yk21w-warning-subtle: light-dark(var(--yk21w-amber-50), var(--yk21w-amber-950));
     --yk21w-warning-fg: light-dark(var(--yk21w-amber-800), var(--yk21w-amber-200));
     --yk21w-warning-border: light-dark(var(--yk21w-amber-300), var(--yk21w-amber-800));
 
     /* Status: error */
     --yk21w-error: var(--yk21w-red-600);
     --yk21w-on-error: var(--yk21w-neutral-0);
-    --yk21w-error-subtle: light-dark(var(--yk21w-red-50), var(--yk21w-red-950));
     --yk21w-error-fg: light-dark(var(--yk21w-red-700), var(--yk21w-red-200));
     --yk21w-error-border: light-dark(var(--yk21w-red-200), var(--yk21w-red-800));
 
@@ -94,8 +86,6 @@
     --yk21w-code-function: light-dark(var(--yk21w-primary-700), var(--yk21w-primary-300));
     --yk21w-code-tag: light-dark(oklch(50% 0.17 20), oklch(76% 0.13 20));
     --yk21w-code-attr: light-dark(oklch(50% 0.12 225), oklch(78% 0.1 222));
-    --yk21w-code-added: light-dark(var(--yk21w-green-50), oklch(from var(--yk21w-green-900) l c h / 0.6));
-    --yk21w-code-removed: light-dark(var(--yk21w-red-50), oklch(from var(--yk21w-red-900) l c h / 0.6));
 
     /* Header and footer: black and white, never coloured. They share the card background: white in light mode,
        dark grey in dark mode. */

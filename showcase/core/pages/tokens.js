@@ -5,13 +5,13 @@
   // ---- Colours ----
   var groups = [
     { id: 'backgrounds', title: 'Backgrounds', tokens: ['bg', 'surface', 'surface-raised', 'surface-sunken', 'surface-hover', 'surface-active', 'backdrop'] },
-    { id: 'text', title: 'Text', tokens: ['fg', 'fg-muted', 'fg-subtle', 'fg-disabled', 'fg-inverse', 'selection-bg'] },
+    { id: 'text', title: 'Text', tokens: ['fg', 'fg-muted', 'fg-subtle', 'fg-disabled', 'fg-inverse'] },
     { id: 'borders', title: 'Borders and Focus', tokens: ['border', 'border-subtle', 'border-strong', 'border-hover', 'focus-ring'] },
-    { id: 'primary', title: 'Primary', tokens: ['primary', 'primary-hover', 'primary-active', 'primary-subtle', 'primary-subtle-hover', 'primary-fg', 'primary-border', 'on-primary'] },
-    { id: 'info', title: 'Info', tokens: ['info', 'on-info', 'info-subtle', 'info-fg', 'info-border'] },
-    { id: 'success', title: 'Success', tokens: ['success', 'on-success', 'success-subtle', 'success-fg', 'success-border'] },
-    { id: 'warning', title: 'Warning', tokens: ['warning', 'on-warning', 'warning-subtle', 'warning-fg', 'warning-border'] },
-    { id: 'error', title: 'Error', tokens: ['error', 'on-error', 'error-subtle', 'error-fg', 'error-border'] },
+    { id: 'primary', title: 'Primary', tokens: ['primary', 'primary-hover', 'primary-active', 'primary-fg', 'primary-border', 'on-primary'] },
+    { id: 'info', title: 'Info', tokens: ['info', 'on-info', 'info-fg', 'info-border'] },
+    { id: 'success', title: 'Success', tokens: ['success', 'on-success', 'success-fg', 'success-border'] },
+    { id: 'warning', title: 'Warning', tokens: ['warning', 'on-warning', 'warning-fg', 'warning-border'] },
+    { id: 'error', title: 'Error', tokens: ['error', 'on-error', 'error-fg', 'error-border'] },
     { id: 'data', title: 'Data', tokens: ['data-1', 'data-2', 'data-3', 'data-4', 'data-5', 'data-6', 'data-7', 'data-8'] },
     { id: 'code', title: 'Code', tokens: ['code-bg', 'code-fg', 'code-keyword', 'code-string', 'code-number', 'code-comment', 'code-function', 'code-tag', 'code-attr', 'code-added', 'code-removed'] },
     { id: 'tooltip', title: 'Tooltip', tokens: ['tooltip-bg', 'tooltip-fg'] },
@@ -58,18 +58,21 @@
   }
 
   function fillValues(root) {
-    root.querySelectorAll('[data-swatch]').forEach(function (sw) {
+    // Read every colour before writing any value: interleaving them forces a style recalculation per swatch.
+    var swatches = Array.prototype.slice.call(root.querySelectorAll('[data-swatch]'));
+    var colours = swatches.map(function (sw) { return getComputedStyle(sw).backgroundColor; });
+    swatches.forEach(function (sw, i) {
       var out = sw.parentElement.querySelector('[data-value]');
-      if (out) out.textContent = S.toHex(getComputedStyle(sw).backgroundColor);
+      if (out) out.textContent = S.toHex(colours[i]);
     });
   }
 
   // Seed limits: lightness keeps white text readable on primary fills; chroma stays vivid without clipping.
-  var SEED = { h: 180, l: 48, c: 0.12 };
+  var SEED = { h: 260, l: 43.2, c: 0.105 };
   var LIMITS = {
     h: { min: 0, max: 359, step: 1, label: 'Hue', unit: '' },
-    l: { min: 48, max: 56, step: 1, label: 'Lightness', unit: '%' },
-    c: { min: 0.1, max: 0.25, step: 0.01, label: 'Chroma', unit: '' },
+    l: { min: 42, max: 56, step: 0.1, label: 'Lightness', unit: '%' },
+    c: { min: 0.1, max: 0.25, step: 0.001, label: 'Chroma', unit: '' },
   };
 
   function seedField(key) {
@@ -99,6 +102,7 @@
           '</div>' +
           '<p class="sc-token-name" id="sc-seed-out"></p>' +
           scale('primary', steps) +
+          scale('primary-dark', ['600', '700', '800']) +
           '<div class="yk21w-button-group"><button class="yk21w-button">Primary</button><button class="yk21w-button yk21w-button-secondary">Secondary</button><button class="yk21w-button yk21w-button-tertiary">Tertiary</button><a class="yk21w-link" href="#">Link text</a></div>',
       },
       { id: 'neutral', title: 'Neutral Palette', html: scale('neutral', neutralSteps) },
@@ -177,7 +181,7 @@
           var v = Number(inputs[k].value);
           if (isNaN(v) || inputs[k].value === '') v = seed[k];
           v = Math.min(lim.max, Math.max(lim.min, v));
-          seed[k] = k === 'c' ? Math.round(v * 100) / 100 : Math.round(v);
+          seed[k] = k === 'c' ? Math.round(v * 1000) / 1000 : k === 'l' ? Math.round(v * 10) / 10 : Math.round(v);
           show();
           apply();
         });
