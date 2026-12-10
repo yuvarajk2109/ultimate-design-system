@@ -132,8 +132,6 @@
   .yk21w-header .yk21w-button-tertiary,
   .yk21w-header .yk21w-button-secondary {
     --_fg: var(--yk21w-header-fg);
-    --_tint: var(--yk21w-header-hover);
-    --_tint-hover: var(--yk21w-header-border);
     background: transparent;
     border-color: transparent;
     color: var(--yk21w-header-fg);
@@ -204,7 +202,8 @@
     cursor: pointer;
   }
   .yk21w-sidebar-item:hover { background: var(--yk21w-surface-hover); color: var(--yk21w-fg); }
-  .yk21w-sidebar-item[aria-current='page'] { background: var(--yk21w-primary-subtle); color: var(--yk21w-primary-fg); }
+  .yk21w-sidebar-item[aria-current='page'] { background: var(--yk21w-primary); color: var(--yk21w-on-primary); }
+  .yk21w-sidebar-item[aria-current='page']:hover { background: var(--yk21w-primary-hover); color: var(--yk21w-on-primary); }
   .yk21w-sidebar-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .yk21w-sidebar .yk21w-tooltip { display: flex; width: auto; }
   .yk21w-sidebar:not([data-collapsed]) .yk21w-tooltip-content { display: none; }
