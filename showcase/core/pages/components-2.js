@@ -264,7 +264,7 @@
                 error: ['Delete Project', 'This removes the project and its files for everyone. It cannot be undone.', 'Delete'],
               }[t];
               return (
-                '<button class="yk21w-button yk21w-button-secondary yk21w-button-' + t + '" data-yk21w-dialog-open="sc-alert-' + t + '">' + cap(t) + '</button>' +
+                '<button class="yk21w-button yk21w-button-secondary" data-yk21w-dialog-open="sc-alert-' + t + '">' + cap(t) + '</button>' +
                 '<dialog class="yk21w-dialog yk21w-dialog-sm yk21w-dialog-' + t + '" id="sc-alert-' + t + '" role="alertdialog" aria-labelledby="sc-alert-' + t + '-t" aria-describedby="sc-alert-' + t + '-d">' +
                 '<div class="yk21w-dialog-header">' + i(t) + '<h2 id="sc-alert-' + t + '-t">' + copy[0] + '</h2></div>' +
                 '<div class="yk21w-dialog-content"><p id="sc-alert-' + t + '-d" class="yk21w-muted">' + copy[1] + '</p></div>' +
@@ -555,7 +555,7 @@
         title: 'Events',
         html:
           '<button class="yk21w-button yk21w-button-secondary" data-sc-toast="">Neutral</button>' +
-          tones.map(function (t) { return '<button class="yk21w-button yk21w-button-secondary yk21w-button-' + t + '" data-sc-toast="' + t + '">' + cap(t) + '</button>'; }).join(''),
+          tones.map(function (t) { return '<button class="yk21w-button yk21w-button-secondary" data-sc-toast="' + t + '">' + cap(t) + '</button>'; }).join(''),
       },
       {
         id: 'options',

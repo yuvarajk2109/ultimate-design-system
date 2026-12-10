@@ -1,5 +1,6 @@
 /* Button, Icon Button and Button Group.
-   Variants set private --_ properties; status classes swap the colours those properties read. */
+   A button has exactly one style: primary (the default), secondary, tertiary, info, success, warning or error.
+   Styles never combine. Status styles swap the colours the private --_ properties read. */
 @layer yk21w.components {
   .yk21w-button {
     --_fill: var(--yk21w-primary);
@@ -7,8 +8,6 @@
     --_fill-active: var(--yk21w-primary-active);
     --_on: var(--yk21w-on-primary);
     --_fg: var(--yk21w-primary-fg);
-    --_tint: var(--yk21w-primary-subtle);
-    --_tint-hover: var(--yk21w-primary-subtle-hover);
     --_size: var(--yk21w-control-md);
 
     display: inline-flex;
@@ -53,27 +52,18 @@
     background: transparent;
     color: var(--_fg);
   }
-  .yk21w-button-tertiary:hover { background: var(--_tint); }
-  .yk21w-button-tertiary:active { background: var(--_tint-hover); }
+  .yk21w-button-tertiary:hover { background: var(--yk21w-surface-hover); }
+  .yk21w-button-tertiary:active { background: var(--yk21w-surface-active); }
 
-  /* Status tones */
-  .yk21w-button-info { --_fill: var(--yk21w-info); --_on: var(--yk21w-on-info); --_fg: var(--yk21w-info-fg); --_tint: var(--yk21w-info-subtle); }
-  .yk21w-button-success { --_fill: var(--yk21w-success); --_on: var(--yk21w-on-success); --_fg: var(--yk21w-success-fg); --_tint: var(--yk21w-success-subtle); }
-  .yk21w-button-warning { --_fill: var(--yk21w-warning); --_on: var(--yk21w-on-warning); --_fg: var(--yk21w-warning-fg); --_tint: var(--yk21w-warning-subtle); }
-  .yk21w-button-error { --_fill: var(--yk21w-error); --_on: var(--yk21w-on-error); --_fg: var(--yk21w-error-fg); --_tint: var(--yk21w-error-subtle); }
+  /* Status styles: solid fills */
+  .yk21w-button-info { --_fill: var(--yk21w-info); --_on: var(--yk21w-on-info); }
+  .yk21w-button-success { --_fill: var(--yk21w-success); --_on: var(--yk21w-on-success); }
+  .yk21w-button-warning { --_fill: var(--yk21w-warning); --_on: var(--yk21w-on-warning); }
+  .yk21w-button-error { --_fill: var(--yk21w-error); --_on: var(--yk21w-on-error); }
 
   :is(.yk21w-button-info, .yk21w-button-success, .yk21w-button-warning, .yk21w-button-error) {
     --_fill-hover: oklch(from var(--_fill) calc(l - 0.05) c h);
     --_fill-active: oklch(from var(--_fill) calc(l - 0.1) c h);
-    --_tint-hover: oklch(from var(--_tint) calc(l - 0.03) c h);
-  }
-
-  .yk21w-button-secondary:is(.yk21w-button-info, .yk21w-button-success, .yk21w-button-warning, .yk21w-button-error) {
-    color: var(--_fg);
-    border-color: var(--_fill);
-  }
-  .yk21w-button-secondary:is(.yk21w-button-info, .yk21w-button-success, .yk21w-button-warning, .yk21w-button-error):hover {
-    background: var(--_tint);
   }
 
   /* Focus: filled buttons keep the ring apart from the fill; outlined and plain ones draw it over their own border. */

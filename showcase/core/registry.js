@@ -31,7 +31,7 @@
   // Icon-only button, always wrapped in a tooltip and labelled.
   S.iconButton = function (icon, label, opts) {
     opts = opts || {};
-    var cls = 'yk21w-button yk21w-button-icon ' + (opts.variant || 'yk21w-button-tertiary') + (opts.size ? ' ' + opts.size : '');
+    var cls = 'yk21w-button yk21w-button-icon ' + (opts.variant != null ? opts.variant : 'yk21w-button-tertiary') + (opts.size ? ' ' + opts.size : '');
     var attrs = opts.attrs || '';
     return (
       '<span class="yk21w-tooltip' + (opts.place ? ' yk21w-tooltip-' + opts.place : '') + (opts.wrap ? ' ' + opts.wrap : '') + '">' +
