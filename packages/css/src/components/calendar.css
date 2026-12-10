@@ -39,9 +39,10 @@
   .yk21w-day[data-outside] { color: var(--yk21w-fg-subtle); }
   .yk21w-day[data-today] { border-color: var(--yk21w-primary-border); color: var(--yk21w-primary-fg); font-weight: var(--yk21w-weight-semibold); }
   .yk21w-day:disabled { color: var(--yk21w-fg-disabled); text-decoration: line-through; cursor: not-allowed; background: transparent; }
-  .yk21w-day[data-in-range] { border-radius: 0; background: var(--yk21w-primary-subtle); color: var(--yk21w-fg); }
+  .yk21w-day[data-in-range] { border-radius: 0; background: var(--yk21w-surface-active); color: var(--yk21w-fg); }
   .yk21w-day[aria-selected='true'] { background: var(--yk21w-primary); border-color: var(--yk21w-primary); color: var(--yk21w-on-primary); }
-  .yk21w-day[data-range-start]:not([data-range-end]) { border-start-end-radius: 0; border-end-end-radius: 0; }
+  /* The start only joins the range once there is one: an end or days in between. Alone, it stays fully rounded. */
+  .yk21w-calendar:has(.yk21w-day[data-in-range], .yk21w-day[data-range-end]) .yk21w-day[data-range-start]:not([data-range-end]) { border-start-end-radius: 0; border-end-end-radius: 0; }
   .yk21w-day[data-range-end]:not([data-range-start]) { border-start-start-radius: 0; border-end-start-radius: 0; }
   .yk21w-day:focus-visible { outline-offset: 0; z-index: 1; }
 
@@ -82,5 +83,5 @@
     cursor: pointer;
   }
   .yk21w-date-presets > button:hover { background: var(--yk21w-surface-hover); }
-  .yk21w-date-presets > button[aria-pressed='true'] { background: var(--yk21w-primary-subtle); color: var(--yk21w-primary-fg); font-weight: var(--yk21w-weight-medium); }
+  .yk21w-date-presets > button[aria-pressed='true'] { background: var(--yk21w-primary); color: var(--yk21w-on-primary); font-weight: var(--yk21w-weight-medium); }
 }
