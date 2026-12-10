@@ -31,7 +31,7 @@ Every change to this repository follows these rules, whoever makes it. A change 
 4. Every token has a light and a dark value.
 5. The primary colour comes from a single seed token. Nothing hard-codes a primary shade.
 6. Status colours (info, success, warning, error) stay distinct from primary.
-7. Page backgrounds, surfaces, header and footer are never tinted with primary. Light mode sits on a peach cream page with white surfaces; dark mode on a dark grey page with lighter grey surfaces. Borders are light grey. Neutral tokens never derive from the primary seed.
+7. Page backgrounds, surfaces, header and footer are never tinted with primary. Light mode sits on a warm off-white page with white surfaces; dark mode on a dark grey page with lighter grey surfaces. Borders are light grey. Neutral tokens never derive from the primary seed.
 8. Header and footer are black and white and share the card background (`surface`): white with dark text in light mode, dark grey with light text in dark mode, separated from the page by a border.
 
 ## Sizing

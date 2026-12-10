@@ -20,7 +20,7 @@ Every token name starts with `--yk21w-`. The tables below show the part after th
 - Teal leads. Primary is a deep teal that holds contrast in both modes.
 - Flat colour only. No gradients, no shadows.
 - Every semantic token has a light and a dark value.
-- Primary is for accents only. Page backgrounds, surfaces, header and footer stay neutral: a peach cream page with white cards and light grey borders in light mode, a dark grey page (#151515) with grey cards (#1F1F1F) in dark mode.
+- Primary is for accents only. Page backgrounds, surfaces, header and footer stay neutral: a warm off-white page with white cards and light grey borders in light mode, a dark grey page (#151515) with grey cards (#1F1F1F) in dark mode.
 - Text meets WCAG AA on the surfaces it is meant for: 4.5:1 for body text, 3:1 for large text, icons and borders that carry meaning.
 
 ## Token Layers
@@ -33,7 +33,7 @@ Every token name starts with `--yk21w-`. The tables below show the part after th
 | Scale | Steps |
 |---|---|
 | `primary` | 50, 100 to 900 in steps of 100, 950. Derived from the seed |
-| `neutral` | 0, 50, 100, 150, 200, 300 to 700, 750, 800, 850, 900, 950, 1000. Independent of the seed: 0 is white, 50 and 100 are a peach cream (hue `neutral-hue`, 65), 150 and darker are plain grey |
+| `neutral` | 0, 50, 100, 150, 200, 300 to 700, 750, 800, 850, 900, 950, 1000. Independent of the seed: 0 is white, 50 and 100 are a warm off-white (hue `neutral-hue`, 91; #F8F7F4 and #F2F0ED), 150 and darker are plain grey |
 | `cyan`, `green`, `amber`, `red` | 50, 100 to 900 in steps of 100, 950 |
 | `data-light-1` to `data-light-8`, `data-dark-1` to `data-dark-8` | Categorical data colours for each mode |
 
