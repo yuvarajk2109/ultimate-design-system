@@ -10,8 +10,3 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
-COMMIT_GUIDE.md
-HANDOFF.md
-.claude/
-CLAUDE.md
-AGENTS.md
