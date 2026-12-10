@@ -52,10 +52,10 @@
   .yk21w-alert-title { font-weight: var(--yk21w-weight-semibold); }
   .yk21w-alert > .yk21w-tooltip,
   .yk21w-alert > .yk21w-button { margin: -4px -8px -4px 0; color: var(--_fg); }
-  .yk21w-alert-info { --_bg: var(--yk21w-info-subtle); --_border: var(--yk21w-info-border); --_fg: var(--yk21w-info-fg); --_icon: var(--yk21w-info); }
-  .yk21w-alert-success { --_bg: var(--yk21w-success-subtle); --_border: var(--yk21w-success-border); --_fg: var(--yk21w-success-fg); --_icon: var(--yk21w-success); }
-  .yk21w-alert-warning { --_bg: var(--yk21w-warning-subtle); --_border: var(--yk21w-warning-border); --_fg: var(--yk21w-warning-fg); --_icon: var(--yk21w-warning); }
-  .yk21w-alert-error { --_bg: var(--yk21w-error-subtle); --_border: var(--yk21w-error-border); --_fg: var(--yk21w-error-fg); --_icon: var(--yk21w-error); }
+  .yk21w-alert-info { --_border: var(--yk21w-border); --_fg: var(--yk21w-info-fg); --_icon: var(--yk21w-info); }
+  .yk21w-alert-success { --_border: var(--yk21w-border); --_fg: var(--yk21w-success-fg); --_icon: var(--yk21w-success); }
+  .yk21w-alert-warning { --_border: var(--yk21w-border); --_fg: var(--yk21w-warning-fg); --_icon: var(--yk21w-warning); }
+  .yk21w-alert-error { --_border: var(--yk21w-border); --_fg: var(--yk21w-error-fg); --_icon: var(--yk21w-error); }
 
   /* Field: label, control, help and error text. */
   .yk21w-field {
@@ -126,7 +126,7 @@
     place-items: center;
     width: var(--yk21w-control-lg);
     height: var(--yk21w-control-lg);
-    border-radius: var(--yk21w-radius-md);
+    border-radius: var(--yk21w-radius-full);
     background: var(--yk21w-surface-sunken);
     color: var(--yk21w-fg-subtle);
   }
@@ -228,6 +228,22 @@
   .yk21w-spinner-page > .yk21w-spinner { --_size: 56px; }
   .yk21w-spinner-page > p { color: var(--yk21w-fg-muted); font-weight: var(--yk21w-weight-medium); }
   .yk21w-spinner-overlay { position: absolute; }
+
+  /* Content spinner: stands in for one region's content while it loads, with no scrim over the rest of the page.
+     It stays invisible for --_delay, so loads faster than that never flash a spinner. */
+  .yk21w-spinner-content {
+    --_delay: var(--yk21w-duration-base);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--yk21w-space-3);
+    min-height: var(--yk21w-space-24);
+    padding: var(--yk21w-space-8) var(--yk21w-space-4);
+    color: var(--yk21w-fg-muted);
+    animation: yk21w-appear var(--yk21w-duration-fast) var(--yk21w-ease) var(--_delay) both;
+  }
+  .yk21w-spinner-content > .yk21w-spinner { --_size: var(--yk21w-space-10); }
+  @keyframes yk21w-appear { from { opacity: 0; } }
 
   @keyframes yk21w-spin-half { to { rotate: 0.5turn; } }
 

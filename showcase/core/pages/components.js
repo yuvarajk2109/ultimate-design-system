@@ -46,12 +46,6 @@
     ],
   });
 
-  var buttonRow = function (variant, extra) {
-    return (
-      '<button class="yk21w-button ' + variant + ' ' + (extra || '') + '">Save changes</button>' +
-      tones.map(function (t) { return '<button class="yk21w-button ' + variant + ' yk21w-button-' + t + ' ' + (extra || '') + '">' + cap(t) + '</button>'; }).join('')
-    );
-  };
 
   S.add({
     id: 'button',
@@ -61,9 +55,16 @@
     kind: 'CSS',
     keywords: 'button action primary secondary tertiary cta event loading',
     blocks: [
-      { id: 'primary', title: 'Primary', html: buttonRow('') },
-      { id: 'secondary', title: 'Secondary', html: buttonRow('yk21w-button-secondary') },
-      { id: 'tertiary', title: 'Tertiary', html: buttonRow('yk21w-button-tertiary') },
+      {
+        id: 'styles',
+        title: 'Styles',
+        html: '<button class="yk21w-button">Primary</button><button class="yk21w-button yk21w-button-secondary">Secondary</button><button class="yk21w-button yk21w-button-tertiary">Tertiary</button>',
+      },
+      {
+        id: 'status',
+        title: 'Status',
+        html: tones.map(function (t) { return '<button class="yk21w-button yk21w-button-' + t + '">' + cap(t) + '</button>'; }).join(''),
+      },
       {
         id: 'sizes',
         title: 'Sizes',
@@ -274,9 +275,10 @@
           S.iconButton('plus', 'Add item', { variant: '' }) +
           S.iconButton('edit', 'Edit', { variant: 'yk21w-button-secondary' }) +
           S.iconButton('more-horizontal', 'More actions') +
-          S.iconButton('trash', 'Delete', { variant: 'yk21w-button-error' }) +
-          S.iconButton('trash', 'Delete', { variant: 'yk21w-button-secondary yk21w-button-error' }) +
-          S.iconButton('success', 'Approve', { variant: 'yk21w-button-tertiary yk21w-button-success' }),
+          S.iconButton('info', 'Details', { variant: 'yk21w-button-info' }) +
+          S.iconButton('success', 'Approve', { variant: 'yk21w-button-success' }) +
+          S.iconButton('warning', 'Flag', { variant: 'yk21w-button-warning' }) +
+          S.iconButton('trash', 'Delete', { variant: 'yk21w-button-error' }),
       },
       {
         id: 'sizes',
@@ -525,6 +527,14 @@
         title: 'Full Page',
         html: '<button class="yk21w-button yk21w-button-secondary" id="sc-spin-page">Show for two seconds</button>',
       },
+      {
+        id: 'content',
+        title: 'In Place of Content',
+        stack: true,
+        html:
+          '<div class="yk21w-button-group"><button class="yk21w-button yk21w-button-secondary" id="sc-spin-slow">Load in two seconds</button><button class="yk21w-button yk21w-button-secondary" id="sc-spin-fast">Load in 100ms</button></div>' +
+          '<div class="yk21w-card sc-w-full" id="sc-spin-region" aria-live="polite"><div class="yk21w-card-content"><p>Report ready. Open it from the list or start a new one.</p></div></div>',
+      },
     ],
     mount: function (root) {
       root.querySelector('#sc-spin-page').addEventListener('click', function () {
@@ -535,6 +545,16 @@
         document.body.appendChild(el);
         setTimeout(function () { el.remove(); }, 2000);
       });
+
+      // The region swaps to the spinner at once; the spinner itself only shows if loading outlasts its delay.
+      var region = root.querySelector('#sc-spin-region');
+      var loaded = region.innerHTML;
+      function load(ms) {
+        region.innerHTML = '<div class="yk21w-spinner-content" role="status"><span class="yk21w-spinner" aria-hidden="true"></span><p>Loading report</p></div>';
+        setTimeout(function () { region.innerHTML = loaded; }, ms);
+      }
+      root.querySelector('#sc-spin-slow').addEventListener('click', function () { load(2000); });
+      root.querySelector('#sc-spin-fast').addEventListener('click', function () { load(100); });
     },
   });
 
@@ -662,7 +682,7 @@
       {
         id: 'icon',
         title: 'On Icon Buttons',
-        html: S.iconButton('copy', 'Copy link') + S.iconButton('download', 'Download') + S.iconButton('trash', 'Delete', { variant: 'yk21w-button-tertiary yk21w-button-error' }),
+        html: S.iconButton('copy', 'Copy link') + S.iconButton('download', 'Download') + S.iconButton('trash', 'Delete'),
       },
     ],
   });
