@@ -133,7 +133,7 @@
   [role='treeitem'][aria-expanded='true'] > .yk21w-tree-row::before { rotate: 90deg; }
   .yk21w-tree-row > .yk21w-icon { width: var(--yk21w-icon-sm); height: var(--yk21w-icon-sm); color: var(--yk21w-fg-muted); }
   .yk21w-tree-row:hover { background: var(--yk21w-surface-hover); }
-  [role='treeitem'][aria-selected='true'] > .yk21w-tree-row { background: var(--yk21w-primary-subtle); color: var(--yk21w-primary-fg); }
+  [role='treeitem'][aria-selected='true'] > .yk21w-tree-row { background: var(--yk21w-surface-active); color: var(--yk21w-fg); }
   [role='treeitem'][aria-selected='true'] > .yk21w-tree-row > .yk21w-icon { color: currentColor; }
   [role='treeitem']:focus-visible > .yk21w-tree-row { outline: var(--yk21w-border-width-strong) solid var(--yk21w-focus-ring); outline-offset: -2px; }
 }

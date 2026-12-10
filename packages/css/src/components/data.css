@@ -33,7 +33,7 @@
   }
   .yk21w-table tbody tr:last-child > * { border-block-end: 0; }
   .yk21w-table tbody tr:hover { background: var(--yk21w-surface-hover); }
-  .yk21w-table tbody tr[aria-selected='true'] { background: var(--yk21w-primary-subtle); }
+  .yk21w-table tbody tr[aria-selected='true'] { background: var(--yk21w-surface-active); }
   .yk21w-table .yk21w-num { text-align: end; }
   .yk21w-table .yk21w-wrap { white-space: normal; min-width: 240px; }
   .yk21w-table-striped tbody tr:nth-child(even) { background: var(--yk21w-surface-sunken); }
@@ -76,8 +76,8 @@
     width: var(--_size);
     height: var(--_size);
     border-radius: var(--yk21w-radius-full);
-    background: var(--yk21w-primary-subtle);
-    color: var(--yk21w-primary-fg);
+    background: var(--yk21w-surface-sunken);
+    color: var(--yk21w-fg-muted);
     font-weight: var(--yk21w-weight-semibold);
     font-size: var(--yk21w-text-xs);
     line-height: var(--yk21w-leading-xs);

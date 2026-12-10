@@ -113,8 +113,8 @@
     }
 
     .yk21w-select option:checked {
-      background: var(--yk21w-primary-subtle);
-      color: var(--yk21w-primary-fg);
+      background: var(--yk21w-surface-active);
+      color: var(--yk21w-fg);
       font-weight: var(--yk21w-weight-medium);
     }
 

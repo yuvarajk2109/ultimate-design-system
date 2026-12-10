@@ -196,7 +196,7 @@
   .yk21w-menu-item[aria-disabled='true'] { color: var(--yk21w-fg-disabled); cursor: not-allowed; background: transparent; }
   .yk21w-menu-item-error { color: var(--yk21w-error-fg); }
   .yk21w-menu-item-error > .yk21w-icon { color: currentColor; }
-  .yk21w-menu-item-error:is(:hover, :focus-visible) { background: var(--yk21w-error-subtle); }
+  .yk21w-menu-item-error:is(:hover, :focus-visible) { background: var(--yk21w-surface-hover); }
   .yk21w-menu-shortcut { margin-inline-start: auto; padding-inline-start: var(--yk21w-space-6); color: var(--yk21w-fg-subtle); font-size: var(--yk21w-text-xs); line-height: var(--yk21w-leading-xs); }
   .yk21w-menu-separator { height: var(--yk21w-border-width); margin: var(--yk21w-space-1) calc(-1 * var(--yk21w-space-1)); border: 0; background: var(--yk21w-border); }
   .yk21w-menu-label { padding: var(--yk21w-space-1) var(--yk21w-space-2); color: var(--yk21w-fg-subtle); font-size: var(--yk21w-text-xs); line-height: var(--yk21w-leading-xs); font-weight: var(--yk21w-weight-semibold); }

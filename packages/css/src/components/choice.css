@@ -163,10 +163,11 @@
   }
   .yk21w-toggle:hover { background: var(--yk21w-surface-hover); color: var(--yk21w-fg); }
   .yk21w-toggle:has(input:checked) {
-    background: var(--yk21w-primary-subtle);
-    border-color: var(--yk21w-primary-border);
-    color: var(--yk21w-primary-fg);
+    background: var(--yk21w-primary);
+    border-color: var(--yk21w-primary);
+    color: var(--yk21w-on-primary);
   }
+  .yk21w-toggle:has(input:checked):hover { background: var(--yk21w-primary-hover); color: var(--yk21w-on-primary); }
   .yk21w-toggle:has(input:focus-visible) {
     outline: var(--yk21w-border-width-strong) solid var(--yk21w-focus-ring);
     outline-offset: calc(-1 * var(--yk21w-border-width-strong));
@@ -179,7 +180,7 @@
   }
   .yk21w-toggle-sm { --_size: var(--yk21w-control-sm); padding-inline: var(--yk21w-space-2); }
   .yk21w-toggle-lg { --_size: var(--yk21w-control-lg); padding-inline: var(--yk21w-space-4); }
-  .yk21w-toggle-icon { padding: 0; width: var(--_size); }
+  .yk21w-toggle-icon { padding: 0; width: var(--_size); border-radius: var(--yk21w-radius-full); }
 
   /* Toggle Group: toggles fill one framed row edge to edge, like contained tabs. Scrolls sideways when it runs out of room. */
   .yk21w-toggle-group {

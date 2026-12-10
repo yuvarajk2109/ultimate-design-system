@@ -122,9 +122,9 @@
   }
   .yk21w-pagination-page:hover { background: var(--yk21w-surface-hover); }
   .yk21w-pagination-page[aria-current='page'] {
-    border-color: var(--yk21w-primary-border);
-    background: var(--yk21w-primary-subtle);
-    color: var(--yk21w-primary-fg);
+    border-color: var(--yk21w-primary);
+    background: var(--yk21w-primary);
+    color: var(--yk21w-on-primary);
     font-weight: var(--yk21w-weight-semibold);
   }
   .yk21w-pagination-count { min-width: var(--yk21w-space-20); text-align: center; color: var(--yk21w-fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -188,8 +188,8 @@
   .yk21w-step[data-state='done'] { --_marker: var(--yk21w-primary); --_marker-border: var(--yk21w-primary); --_marker-fg: transparent; }
   .yk21w-step[data-state='done']::before { background: var(--yk21w-primary); }
   .yk21w-step[data-state='done'] + .yk21w-step { --_line: var(--yk21w-primary); }
-  .yk21w-step[data-state='current'] { --_marker-border: var(--yk21w-primary); --_marker-fg: var(--yk21w-primary-fg); --_marker: var(--yk21w-primary-subtle); }
-  .yk21w-step[data-state='error'] { --_marker-border: var(--yk21w-error); --_marker-fg: var(--yk21w-error-fg); --_marker: var(--yk21w-error-subtle); }
+  .yk21w-step[data-state='current'] { --_marker-border: var(--yk21w-primary); --_marker-fg: var(--yk21w-primary-fg); --_marker: var(--yk21w-surface); }
+  .yk21w-step[data-state='error'] { --_marker-border: var(--yk21w-error); --_marker-fg: var(--yk21w-error-fg); --_marker: var(--yk21w-surface); }
   .yk21w-step[data-state='upcoming'] .yk21w-step-label { color: var(--yk21w-fg-muted); }
   .yk21w-step[data-state='done'] .yk21w-step-check {
     position: absolute;
