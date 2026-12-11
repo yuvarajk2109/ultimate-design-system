@@ -1,6 +1,6 @@
 # yk21.web
 
-A navy-led design system built on one stylesheet, with matching Angular and Vue 3 components. One install serves plain HTML, Angular and Vue.
+One design system for your Angular and Vue 3 applications. Contains a comprehensive package of useful components and styles.
 
 ```
 npm install yk21.web
@@ -16,6 +16,7 @@ npm install yk21.web
 | `yk21.web/angular` | Angular 22 standalone components and directives |
 | `yk21.web/vue` | Vue 3.5 single-file components |
 | `yk21.web/icons/*.svg` | Each icon as its own SVG file |
+| `agent-instructions/` | Instructions and reference for coding agents |
 
 Angular and Vue are optional peer dependencies: a project only needs the framework it uses.
 
@@ -59,6 +60,10 @@ Load the stylesheet, the icons and the behaviours, from `node_modules` or a CDN 
 <script src="https://cdn.jsdelivr.net/npm/yk21.web/icons.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/yk21.web/yk21w.js" defer></script>
 ```
+
+## Coding Agents
+
+`node_modules/yk21.web/agent-instructions` lets Claude Code, Copilot, Cursor and other agents build UI with the system's components and tokens instead of custom CSS. Point the agent at `INSTRUCTIONS.md`; the folder's `README.md` shows how for each agent.
 
 ## Naming
 

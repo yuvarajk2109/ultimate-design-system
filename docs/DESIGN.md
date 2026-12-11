@@ -170,4 +170,6 @@ In Angular and Vue modes, examples on CSS pages show their HTML instead: the dem
 
 `showcase/core` holds the shell, sidebar, search, mode switch and live demos shared by all three.
 
+`npm run agent-docs` turns the same pages, snippets and notes into `agent-instructions/reference`: one Markdown file per component and layout with its HTML, Angular and Vue examples, cleaned the same way as the HTML panels. A demo driven by a `mount` function also gets that function's source as its plain JavaScript usage.
+
 The demo apps in `apps/angular` and `apps/vue` load the same page definitions from `showcase/core/pages`. Component pages are rebuilt with the framework components; every other page renders the shared demo markup unchanged, with the same HTML panel under each CSS example. Component demos sit in a `DemoBlock` wrapper that adds the matching Angular or Vue snippet from the showcase snippet files, so each app shows its own framework's code. The apps never load `yk21w.js`, whose document-wide listeners would act on the framework components, so demos on CSS pages that rely on it, such as the navigation menu's side sheet, stay still there. The sidebar has three sections in this order: Design Tokens, Components, Layouts, each sorted alphabetically.
