@@ -71,7 +71,7 @@ Angular and Vue are optional peer dependencies, so npm installs neither. An app 
    npm pack --dry-run ./dist/yk21.web
    ```
 
-   Check the name and version, then the files: `styles.css`, `fonts/` (four font files and two font licences), `icons.js`, `sprite.svg`, `icons/` (one SVG per icon), `yk21w.js`, `angular/`, `vue/`, `README.md`, `LICENSE` and `package.json`. Nothing else belongs there: no source folders, build manifests, `node_modules` or notes.
+   Check the name and version, then the files: `styles.css`, `fonts/` (four font files and two font licences), `icons.js`, `sprite.svg`, `icons/` (one SVG per icon), `yk21w.js`, `angular/`, `vue/`, `agent-instructions/` (`INSTRUCTIONS.md`, `SKILL.md`, `README.md`, `check.mjs` and `reference/`), `README.md`, `LICENSE` and `package.json`. Nothing else belongs there: no source folders, build manifests (including the reference's `.generated.json`), `node_modules` or notes.
 
 4. Publish. Enter the two-factor code when asked. An unscoped package is public by default, so no `--access` flag is needed.
 
