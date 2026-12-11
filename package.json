@@ -1,6 +1,6 @@
 {
   "name": "yk21.web",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "yk21-web design system: one stylesheet with Angular and Vue 3 components",
   "license": "MIT",
