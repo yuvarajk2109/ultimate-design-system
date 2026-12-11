@@ -38,8 +38,11 @@ export class Yk21wDialog {
   constructor() {
     effect(() => {
       const d = this.element;
-      if (this.open() && !d.open) d.showModal();
-      else if (!this.open() && d.open) d.close();
+      if (this.open() && !d.open) {
+        // A dialog dismissed with Escape keeps the last return value, so clear it on each opening.
+        d.returnValue = '';
+        d.showModal();
+      } else if (!this.open() && d.open) d.close();
     });
   }
 

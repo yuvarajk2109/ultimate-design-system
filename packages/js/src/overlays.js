@@ -14,7 +14,11 @@
   yk21w.dialog = {
     open: function (id) {
       var d = typeof id === 'string' ? document.getElementById(id) : id;
-      if (d && !d.open) d.showModal();
+      if (d && !d.open) {
+        // A dialog dismissed with Escape keeps the last return value, so clear it on each opening.
+        d.returnValue = '';
+        d.showModal();
+      }
       return d;
     },
     close: function (d, value) {

@@ -19,8 +19,11 @@ const el = ref<HTMLDialogElement>();
 function sync() {
   const d = el.value;
   if (!d) return;
-  if (open.value && !d.open) d.showModal();
-  else if (!open.value && d.open) d.close();
+  if (open.value && !d.open) {
+    // A dialog dismissed with Escape keeps the last return value, so clear it on each opening.
+    d.returnValue = '';
+    d.showModal();
+  } else if (!open.value && d.open) d.close();
 }
 watch(open, sync);
 onMounted(sync);
