@@ -66,11 +66,33 @@
 </Yk21wMenu>`,
     },
     'data-table': {
-      default: `<Yk21wDataTable :columns="columns" :rows="people" :filters="filters" selectable search-label="Search people" @selection-change="picked = $event">
-  <template #cell-status="{ value }">
-    <span class="yk21w-marker-status">{{ value }}</span>
-  </template>
-</Yk21wDataTable>`,
+      default: `<script setup lang="ts">
+import { ref } from 'vue';
+import { Yk21wDataTable, Yk21wIcon, type DataColumn, type DataFilter } from 'yk21.web/vue';
+
+// key names a field of each row; align 'end' right-aligns figures.
+const columns: DataColumn[] = [
+  { key: 'name', label: 'Name', sortable: true },
+  { key: 'team', label: 'Team', sortable: true },
+  { key: 'status', label: 'Status' },
+  { key: 'commits', label: 'Commits', sortable: true, align: 'end' },
+];
+// Each filter is a dropdown over one column's exact values.
+const filters: DataFilter[] = [{ key: 'team', label: 'Team', options: ['Design', 'Engineering', 'Support'] }];
+const people = [{ name: 'Ada Lovelace', team: 'Engineering', status: 'Active', commits: 1204 }];
+const tone: Record<string, string> = { Active: 'yk21w-success', Away: 'yk21w-warning' };
+const icon: Record<string, string> = { Active: 'success', Away: 'warning' };
+// Slot values are unknown to TypeScript, so cells convert them before use.
+const picked = ref<Record<string, unknown>[]>([]);
+</script>
+
+<template>
+  <Yk21wDataTable :columns="columns" :rows="people" :filters="filters" selectable search-label="Search people" @selection-change="picked = $event">
+    <template #cell-status="{ value }">
+      <span class="yk21w-marker-status" :class="tone[String(value)]"><Yk21wIcon :name="icon[String(value)] ?? 'clock'" />{{ value }}</span>
+    </template>
+  </Yk21wDataTable>
+</template>`,
     },
     'date-picker': {
       single: `<label class="yk21w-label" for="due">Due date</label>
@@ -88,10 +110,10 @@
     <button class="yk21w-button" @click="close('save')">Save</button>
   </div>
 </Yk21wDialog>`,
-      alert: `<!-- Closes only from its buttons -->
-<Yk21wDialog v-model:open="confirming" alert size="sm" tone="error" aria-labelledby="delete-title" v-slot="{ close }">
+      alert: `<!-- Closes only from its buttons. @closed receives the value passed to close() -->
+<Yk21wDialog v-model:open="confirming" alert size="sm" tone="error" aria-labelledby="delete-title" aria-describedby="delete-text" @closed="(v) => v === 'confirm' && deleteProject()" v-slot="{ close }">
   <div class="yk21w-dialog-header"><Yk21wIcon name="error" /><h2 id="delete-title">Delete Project</h2></div>
-  <div class="yk21w-dialog-content"><p class="yk21w-muted">This cannot be undone.</p></div>
+  <div class="yk21w-dialog-content"><p id="delete-text" class="yk21w-muted">This cannot be undone.</p></div>
   <div class="yk21w-dialog-footer">
     <button class="yk21w-button yk21w-button-secondary" @click="close('cancel')">Cancel</button>
     <button class="yk21w-button yk21w-button-error" @click="close('confirm')">Delete</button>
@@ -126,7 +148,9 @@
       variants: `<Yk21wIconButton icon="plus" label="Add item" variant="primary" @click="add" />
 <Yk21wIconButton icon="edit" label="Edit" variant="secondary" />
 <Yk21wIconButton icon="more-horizontal" label="More actions" />
-<Yk21wIconButton icon="trash" label="Delete" variant="error" />`,
+<Yk21wIconButton icon="trash" label="Delete" variant="error" />
+<!-- Without variant it is tertiary. In a form, type="submit" sends the form -->
+<Yk21wIconButton icon="send" label="Send message" variant="primary" type="submit" />`,
       sizes: `<Yk21wIconButton icon="settings" label="Settings" variant="secondary" size="sm" />
 <Yk21wIconButton icon="settings" label="Settings" variant="secondary" size="lg" />`,
     },
@@ -148,13 +172,50 @@
 </Yk21wMenubar>`,
     },
     'message-scroller': {
-      default: `<Yk21wMessageScroller ref="scroller" history @load-history="loadOlder">
-  <div v-for="m in messages" :key="m.id" class="yk21w-message" :class="{ 'yk21w-message-end': m.mine }">...</div>
-  <template #composer>
-    <form class="yk21w-scroller-composer" @submit.prevent="send">...</form>
-  </template>
-</Yk21wMessageScroller>
-<!-- scroller.prepend(() => messages.unshift(...older)) keeps the reader's place -->`,
+      default: `<script setup lang="ts">
+import { ref, useTemplateRef } from 'vue';
+import { Yk21wIconButton, Yk21wMessageScroller } from 'yk21.web/vue';
+
+interface Turn { id: number; text: string; mine: boolean }
+const scroller = useTemplateRef<InstanceType<typeof Yk21wMessageScroller>>('scroller');
+const messages = ref<Turn[]>([]);
+const draft = ref('');
+
+function send() {
+  if (!draft.value.trim()) return;
+  messages.value.push({ id: Date.now(), text: draft.value, mine: true });
+  draft.value = '';
+  // Follows new messages only while the reader is at the bottom; after sending, always go there.
+  scroller.value?.toBottom();
+}
+
+function loadOlder() {
+  const older: Turn[] = [];
+  scroller.value?.prepend(() => messages.value.unshift(...older));
+  if (!older.length) scroller.value?.endHistory();
+}
+</script>
+
+<template>
+  <!-- The scroller fills its parent's height, so give it one -->
+  <div class="chat">
+    <Yk21wMessageScroller ref="scroller" history style="block-size: 100%" @load-history="loadOlder">
+      <div v-for="m in messages" :key="m.id" class="yk21w-message" :class="{ 'yk21w-message-end': m.mine }">
+        <div class="yk21w-message-body"><div class="yk21w-bubble" :class="{ 'yk21w-bubble-primary': m.mine }">{{ m.text }}</div></div>
+      </div>
+      <template #composer>
+        <form class="yk21w-scroller-composer" @submit.prevent="send">
+          <input v-model="draft" class="yk21w-input" aria-label="Message" placeholder="Write a message" />
+          <Yk21wIconButton icon="send" label="Send message" variant="primary" type="submit" />
+        </form>
+      </template>
+    </Yk21wMessageScroller>
+  </div>
+</template>
+
+<style scoped>
+.chat { block-size: 70dvh; }
+</style>`,
     },
     pagination: {
       default: `<Yk21wPagination :total="248" v-model:page="page" v-model:page-size="size" @changed="load" />
@@ -168,7 +229,17 @@
     ...
   </header>
   <Yk21wSidebar ref="side" aria-label="Main" remember>
-    <nav class="yk21w-sidebar-content">...</nav>
+    <nav class="yk21w-sidebar-content">
+      <div class="yk21w-sidebar-group">
+        <!-- The tooltip names the item when the sidebar is a rail. RouterLink sets aria-current="page" on the current page -->
+        <span class="yk21w-tooltip yk21w-tooltip-end">
+          <RouterLink class="yk21w-sidebar-item" to="/settings">
+            <Yk21wIcon name="settings" /><span class="yk21w-sidebar-label">Settings</span>
+          </RouterLink>
+          <span class="yk21w-tooltip-content" role="tooltip">Settings</span>
+        </span>
+      </div>
+    </nav>
   </Yk21wSidebar>
   <div class="yk21w-app-backdrop"></div>
   <main class="yk21w-app-main">...</main>

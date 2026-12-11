@@ -9,7 +9,39 @@ window.Showcase.notes = {
     'Status tones are for actions with a clear outcome, such as error for deleting.',
     'Set aria-busy="true" while an action runs; the label stays for screen readers.',
   ],
-  'icon-button': ['Every icon button has a tooltip and an aria-label with the same text.'],
+  'icon-button': [
+    'Every icon button has a tooltip and an aria-label with the same text.',
+    'Without a variant it is tertiary. Use primary only for the main action of its area, such as sending a message.',
+    'It is a plain button by default. Inside a form, set type="submit" to send the form.',
+  ],
+  card: [
+    'Summary figures are cards in a Grid, each holding a short muted label and the value in yk21w-text-lg with yk21w-strong. They need no special component.',
+  ],
+  'data-table': [
+    'Each column names a field of the row objects with key, and sets label, sortable, and align: "end" for figures.',
+    'Each filter adds a dropdown to the toolbar over one column, with key, label and the exact values as options.',
+    'Custom cells come from a cell template for one column key. A status column uses Marker status with a tone class and an icon, as in Table.',
+    'Selecting rows reports the selected row objects through the selection change event.',
+  ],
+  dialog: [
+    'The closed event carries the value of the button that closed the dialog: the yk21wDialogClose value in Angular, the value passed to close() in Vue. It is empty when the dialog was dismissed.',
+    'The event fires once the dialog has closed, so act on the value there rather than in the button\'s own click handler.',
+    'An alert dialog closes only from its buttons. Point aria-labelledby at its heading and aria-describedby at its message.',
+  ],
+  'message-scroller': [
+    'The scroller fills the height of its parent and scrolls inside it, so give the parent a height, such as 70dvh or the rest of a page.',
+    'It follows new messages while the reader is at the bottom. After the user sends a message, call toBottom() so it shows even if they had scrolled up.',
+    'For older messages, add them inside prepend() so the reader keeps their place, and call endHistory() when there are none left.',
+    'The composer is a form with an input and a primary Icon Button with type="submit" and the send icon, or a primary button with a label.',
+  ],
+  sidebar: [
+    'Mark the current page\'s item with aria-current="page". Angular\'s routerLinkActive with ariaCurrentWhenActive="page" and Vue\'s RouterLink set it for you.',
+    'Keep each item inside its end-placed tooltip, so the rail still names every item.',
+    'Add remember to keep the expanded or collapsed state between visits.',
+  ],
+  stack: [
+    'The default gap is 16px. yk21w-stack-gap-1, -2, -3, -6, -8 and -12 set 4, 8, 12, 24, 32 and 48px.',
+  ],
   colours: [
     'Components use semantic tokens only. Palette tokens exist to feed them.',
     'Change --yk21w-primary-seed to re-theme the whole system.',

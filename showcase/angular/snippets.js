@@ -68,11 +68,35 @@
 </div>`,
     },
     'data-table': {
-      default: `<div yk21wDataTable [columns]="columns" [rows]="people" [filters]="filters" selectable searchLabel="Search people" (selectionChange)="picked = $event">
-  <ng-template yk21wCell="status" let-value>
-    <span class="yk21w-marker-status">{{ value }}</span>
-  </ng-template>
-</div>`,
+      default: ts(`import { Component, signal } from '@angular/core';
+import { DataColumn, DataFilter, Yk21wCell, Yk21wDataTable, Yk21wIcon } from 'yk21.web/angular';
+
+@Component({
+  selector: 'app-people',
+  imports: [Yk21wDataTable, Yk21wCell, Yk21wIcon],
+  template: \`
+    <div yk21wDataTable [columns]="columns" [rows]="people" [filters]="filters" selectable searchLabel="Search people" (selectionChange)="picked.set($event)">
+      <ng-template yk21wCell="status" let-value>
+        <span class="yk21w-marker-status" [class]="tone[value] ?? ''"><svg [yk21wIcon]="icon[value] ?? 'clock'"></svg>{{ value }}</span>
+      </ng-template>
+    </div>
+  \`,
+})
+export class People {
+  // key names a field of each row; align 'end' right-aligns figures.
+  readonly columns: DataColumn[] = [
+    { key: 'name', label: 'Name', sortable: true },
+    { key: 'team', label: 'Team', sortable: true },
+    { key: 'status', label: 'Status' },
+    { key: 'commits', label: 'Commits', sortable: true, align: 'end' },
+  ];
+  // Each filter is a dropdown over one column's exact values.
+  readonly filters: DataFilter[] = [{ key: 'team', label: 'Team', options: ['Design', 'Engineering', 'Support'] }];
+  readonly people = [{ name: 'Ada Lovelace', team: 'Engineering', status: 'Active', commits: 1204 }];
+  readonly tone: Record<string, string> = { Active: 'yk21w-success', Away: 'yk21w-warning' };
+  readonly icon: Record<string, string> = { Active: 'success', Away: 'warning' };
+  readonly picked = signal<Record<string, unknown>[]>([]);
+}`),
     },
     'date-picker': {
       single: `<label class="yk21w-label" for="due">Due date</label>
@@ -90,10 +114,10 @@
     <button class="yk21w-button" yk21wDialogClose="save">Save</button>
   </div>
 </dialog>`,
-      alert: `<!-- Closes only from its buttons -->
-<dialog yk21wDialog alert size="sm" tone="error" [(open)]="confirming" aria-labelledby="delete-title">
+      alert: `<!-- Closes only from its buttons. (closed) receives the pressed button's yk21wDialogClose value -->
+<dialog yk21wDialog alert size="sm" tone="error" [(open)]="confirming" aria-labelledby="delete-title" aria-describedby="delete-text" (closed)="$event === 'confirm' && deleteProject()">
   <div class="yk21w-dialog-header"><svg yk21wIcon="error"></svg><h2 id="delete-title">Delete Project</h2></div>
-  <div class="yk21w-dialog-content"><p class="yk21w-muted">This cannot be undone.</p></div>
+  <div class="yk21w-dialog-content"><p id="delete-text" class="yk21w-muted">This cannot be undone.</p></div>
   <div class="yk21w-dialog-footer">
     <button class="yk21w-button yk21w-button-secondary" yk21wDialogClose="cancel">Cancel</button>
     <button class="yk21w-button yk21w-button-error" yk21wDialogClose="confirm">Delete</button>
@@ -127,7 +151,9 @@
       variants: `<span yk21wIconButton icon="plus" label="Add item" variant="primary" (click)="add()"></span>
 <span yk21wIconButton icon="edit" label="Edit" variant="secondary"></span>
 <span yk21wIconButton icon="more-horizontal" label="More actions"></span>
-<span yk21wIconButton icon="trash" label="Delete" variant="error"></span>`,
+<span yk21wIconButton icon="trash" label="Delete" variant="error"></span>
+<!-- Without variant it is tertiary. In a form, type="submit" sends the form -->
+<span yk21wIconButton icon="send" label="Send message" variant="primary" type="submit"></span>`,
       sizes: `<span yk21wIconButton icon="settings" label="Settings" variant="secondary" size="sm"></span>
 <span yk21wIconButton icon="settings" label="Settings" variant="secondary" size="lg"></span>`,
     },
@@ -149,12 +175,48 @@
 </div>`,
     },
     'message-scroller': {
-      default: `<div yk21wMessageScroller #scroller="yk21wMessageScroller" history (loadHistory)="loadOlder()">
-  @for (m of messages(); track m.id) {
-    <div class="yk21w-message" [class.yk21w-message-end]="m.mine">...</div>
+      default: ts(`import { Component, signal, viewChild } from '@angular/core';
+import { Yk21wIconButton, Yk21wMessageScroller } from 'yk21.web/angular';
+
+interface Turn { id: number; text: string; mine: boolean }
+
+@Component({
+  selector: 'app-chat',
+  imports: [Yk21wMessageScroller, Yk21wIconButton],
+  // The scroller fills its parent's height, so give it one.
+  host: { style: 'display: block; block-size: 70dvh' },
+  template: \`
+    <div yk21wMessageScroller history (loadHistory)="loadOlder()" style="block-size: 100%">
+      @for (m of messages(); track m.id) {
+        <div class="yk21w-message" [class.yk21w-message-end]="m.mine">
+          <div class="yk21w-message-body"><div class="yk21w-bubble" [class.yk21w-bubble-primary]="m.mine">{{ m.text }}</div></div>
+        </div>
+      }
+      <form class="yk21w-scroller-composer" (submit)="send($event, draft.value); draft.value = ''">
+        <input #draft class="yk21w-input" aria-label="Message" placeholder="Write a message" />
+        <span yk21wIconButton icon="send" label="Send message" variant="primary" type="submit"></span>
+      </form>
+    </div>
+  \`,
+})
+export class Chat {
+  private readonly scroller = viewChild.required(Yk21wMessageScroller);
+  readonly messages = signal<Turn[]>([]);
+
+  send(e: Event, text: string): void {
+    e.preventDefault();
+    if (!text.trim()) return;
+    this.messages.update((list) => [...list, { id: Date.now(), text, mine: true }]);
+    // Follows new messages only while the reader is at the bottom; after sending, always go there.
+    this.scroller().toBottom();
   }
-  <form class="yk21w-scroller-composer" (submit)="send($event)">...</form>
-</div>`,
+
+  loadOlder(): void {
+    const older: Turn[] = [];
+    this.scroller().prepend(() => this.messages.update((list) => [...older, ...list]));
+    if (!older.length) this.scroller().endHistory();
+  }
+}`),
     },
     pagination: {
       default: `<nav yk21wPagination [total]="248" [(page)]="page" [(pageSize)]="size" (changed)="load($event)"></nav>
@@ -168,7 +230,17 @@
     ...
   </header>
   <aside yk21wSidebar #side="yk21wSidebar" aria-label="Main" remember>
-    <nav class="yk21w-sidebar-content">...</nav>
+    <nav class="yk21w-sidebar-content">
+      <div class="yk21w-sidebar-group">
+        <!-- The tooltip names the item when the sidebar is a rail. RouterLinkActive sets aria-current on the current page -->
+        <span class="yk21w-tooltip yk21w-tooltip-end">
+          <a class="yk21w-sidebar-item" routerLink="/settings" routerLinkActive ariaCurrentWhenActive="page">
+            <svg yk21wIcon="settings"></svg><span class="yk21w-sidebar-label">Settings</span>
+          </a>
+          <span class="yk21w-tooltip-content" role="tooltip">Settings</span>
+        </span>
+      </div>
+    </nav>
   </aside>
   <div class="yk21w-app-backdrop"></div>
   <main class="yk21w-app-main">...</main>
