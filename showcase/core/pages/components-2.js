@@ -512,7 +512,7 @@
     kind: 'CSS',
     keywords: 'table rows columns data grid striped compact',
     blocks: [
-      { id: 'default', title: 'Default', plain: true, html: table('sel') },
+      { id: 'default', title: 'Default', plain: true, html: table('sc-sel') },
       { id: 'striped', title: 'Striped', plain: true, html: table('yk21w-table-striped') },
       { id: 'compact', title: 'Compact and Bordered', plain: true, html: table('yk21w-table-compact yk21w-table-bordered') },
     ],

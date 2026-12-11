@@ -58,7 +58,8 @@
       if (classes.indexOf('sc-hint') >= 0) return el.remove();
       cleanMarkup(el);
       var own = classes.filter(function (c) { return c.indexOf('sc-') !== 0; });
-      if (classes.length && !own.length && /^(div|span|section)$/.test(el.localName)) {
+      // A showcase-only box that holds just text (demo content such as "Item") stays as a plain element.
+      if (classes.length && !own.length && /^(div|span|section)$/.test(el.localName) && el.children.length) {
         while (el.firstChild) parent.insertBefore(el.firstChild, el);
         return el.remove();
       }
