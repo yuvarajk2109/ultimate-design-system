@@ -14,7 +14,7 @@ Every change to this repository follows these rules, whoever makes it. A change 
 2. Headings use title case: every word capitalised except short joining words (a, an, and, as, at, but, by, for, in, of, on, or, the, to). The first word is always capitalised.
 3. Buttons, labels, body text and help text use sentence case.
 4. No separator characters between pieces of text: no `·`, `•`, `|` or `.` used as dividers. Separate with spacing or layout.
-5. One heading per block. No subheading or one-line description under a heading.
+5. One heading per block. No subheading or tagline under a heading. A block's own message, such as an empty state's or an alert's, is content, not a description.
 6. A heading never wraps to a second line. Shorten it, or let it truncate with an ellipsis where the space is fixed.
 
 ## Shape
