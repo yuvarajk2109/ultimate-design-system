@@ -1,5 +1,5 @@
 // Builds the publishable yk21.web package into dist/yk21.web: styles, fonts, icons, plain JavaScript,
-// Angular components (ng-packagr) and Vue components (Vite library build), under one package.json.
+// Angular components (ng-packagr), Vue components (Vite library build) and the agent instructions, under one package.json.
 // Run with --pack to also write the .tgz that `npm publish` would upload, into dist.
 import { execSync } from 'node:child_process';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -15,6 +15,7 @@ const out = p('dist/yk21.web');
 
 function buildAll() {
   run('node scripts/build.mjs');
+  run('node scripts/agent-docs.mjs');
   run('npx ng-packagr -p ng-package.json -c tsconfig.lib.json', p('packages/angular'));
   run('npx vite build', p('packages/vue'));
   run('npx vue-tsc -p tsconfig.lib.json', p('packages/vue'));
@@ -37,6 +38,8 @@ function copyFiles() {
     writeFileSync(path, readFileSync(path, 'utf8').replaceAll('"yk21.web-angular"', '"yk21.web/angular"'));
   }
   cpSync(p('packages/vue/dist'), join(out, 'vue'), { recursive: true });
+  // The generator's hash manifest stays in the repository.
+  cpSync(p('agent-instructions'), join(out, 'agent-instructions'), { recursive: true, filter: (src) => !src.endsWith('.generated.json') });
   cpSync(p('packages/README.md'), join(out, 'README.md'));
   cpSync(p('LICENSE'), join(out, 'LICENSE'));
 }
@@ -69,6 +72,7 @@ function writeManifest() {
         default: './angular/' + angular.exports['.'].default.replace('./', ''),
       },
       './vue': { types: './vue/types/index.d.ts', import: './vue/index.js' },
+      './agent-instructions/*': './agent-instructions/*',
     },
     peerDependencies: peers,
     peerDependenciesMeta: Object.fromEntries(Object.keys(peers).map((name) => [name, { optional: true }])),
