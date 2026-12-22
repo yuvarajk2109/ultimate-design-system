@@ -27,7 +27,7 @@ The npm package is `yk21.web`: one install holds the styles, icons and plain Jav
 | `packages/css` | Tokens, base styles, fonts and component styles grouped by family, bundled into `dist/styles.css` |
 | `packages/icons` | Hand-drawn SVG icons, built into a sprite and `icons.js` |
 | `packages/js` | Plain JavaScript behaviours for use without a framework, built into `yk21w.js` |
-| `scripts` | The dependency-free build, `package.mjs`, which assembles the npm package, and `agent-docs.mjs`, which generates the agent reference |
+| `scripts` | The dependency-free build, `package.mjs`, which assembles the npm package, `check-tints.mjs`, which stops the build on a tint, and `agent-docs.mjs`, which generates the agent reference |
 | `packages/angular` | Angular standalone components, one folder each |
 | `packages/vue` | Vue 3 single-file components, one folder each |
 | `apps/angular`, `apps/vue` | Live demo apps built from those components |
