@@ -5,6 +5,8 @@ export * from './lib/icon-button/icon-button';
 export * from './lib/avatar/avatar';
 export * from './lib/tabs/tabs';
 export * from './lib/pagination/pagination';
+export * from './lib/number-stepper/number-stepper';
+export * from './lib/filter-bar/filter-bar';
 export * from './lib/calendar/calendar';
 export * from './lib/date-picker/date-picker';
 export * from './lib/dialog/dialog';
