@@ -53,7 +53,7 @@ async function send() {
   await nextTick();
   const turn = document.getElementById(`demo-ms-${mineId}`);
   if (turn) scroller.value?.anchor(turn);
-  const words = 'Change one value, --yk21w-primary-seed, and every primary shade, the neutral tint, the header and the footer follow. Keep its lightness between 48 and 56 percent so white text stays readable on buttons. Everything else reads from semantic tokens, so nothing needs editing by hand.'.split(' ');
+  const words = 'Change one value, --yk21w-primary-seed, and every primary shade follows. Keep its lightness between 42 and 56 percent so white text stays readable on buttons. Everything else reads from semantic tokens, so nothing needs editing by hand.'.split(' ');
   let w = 0;
   const t = setInterval(() => {
     w++;

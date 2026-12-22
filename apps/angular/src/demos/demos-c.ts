@@ -245,7 +245,7 @@ export class MessageScrollerDemo {
       const turn = document.getElementById(`demo-ms-${mineId}`);
       if (turn) this.scroller().anchor(turn);
     });
-    const words = 'Change one value, --yk21w-primary-seed, and every primary shade, the neutral tint, the header and the footer follow. Keep its lightness between 48 and 56 percent so white text stays readable on buttons. Everything else reads from semantic tokens, so nothing needs editing by hand.'.split(' ');
+    const words = 'Change one value, --yk21w-primary-seed, and every primary shade follows. Keep its lightness between 42 and 56 percent so white text stays readable on buttons. Everything else reads from semantic tokens, so nothing needs editing by hand.'.split(' ');
     let w = 0;
     const t = setInterval(() => {
       w++;
@@ -269,7 +269,7 @@ export class MessageScrollerDemo {
       </header>
       <aside yk21wSidebar #side="yk21wSidebar" aria-label="Demo navigation"><nav class="yk21w-sidebar-content"><div class="yk21w-sidebar-group">
         @for (n of items; track n.label; let k = $index) {
-          <span class="yk21w-tooltip yk21w-tooltip-end"><a class="yk21w-sidebar-item" href="#" (click)="$event.preventDefault()" [attr.aria-current]="k === 0 ? 'page' : null"><svg [yk21wIcon]="n.icon"></svg><span class="yk21w-sidebar-label">{{ n.label }}</span></a><span class="yk21w-tooltip-content" role="tooltip">{{ n.label }}</span></span>
+          <span class="yk21w-tooltip yk21w-tooltip-end"><a class="yk21w-sidebar-item" href="#" [attr.aria-current]="k === 0 ? 'page' : null"><svg [yk21wIcon]="n.icon"></svg><span class="yk21w-sidebar-label">{{ n.label }}</span></a><span class="yk21w-tooltip-content" role="tooltip">{{ n.label }}</span></span>
         }
       </div></nav></aside>
       <div class="yk21w-app-backdrop"></div>
