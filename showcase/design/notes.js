@@ -15,7 +15,32 @@ window.Showcase.notes = {
     'It is a plain button by default. Inside a form, set type="submit" to send the form.',
   ],
   card: [
-    'Summary figures are cards in a Grid, each holding a short muted label and the value in yk21w-text-lg with yk21w-strong. They need no special component.',
+    'For a summary figure use a Stat Tile, which is a card with a label, a value and a change.',
+  ],
+  'input-group': [
+    'A button with text sits beside the field, in an input row. Only icon buttons, such as show password, go inside it.',
+  ],
+  stat: [
+    'Say the direction of a change in words, such as Up or Down. The colour alone does not carry it.',
+    'Green and red mean good and bad, not up and down: more overdue invoices is an error tone.',
+    'Tiles in a stat group share the row and wrap on narrow screens.',
+  ],
+  'description-list': [
+    'Use it for the facts of one record. Use a table when several records share the same columns.',
+    'Wrap each dt and dd pair in a div. A long value moves under its label.',
+  ],
+  timeline: [
+    'Use a timeline for what has happened, in order. For the steps of a process still under way use a stepper.',
+    'It is an ordered list, so screen readers announce the position of each event.',
+  ],
+  'number-stepper': [
+    'Use it for small counts, such as a quantity. For a rough value in a wide range use a slider.',
+    'Set min and max where they exist: each button turns off at its end, and a typed value is brought back inside them.',
+  ],
+  'filter-bar': [
+    'Use it above a list of cards or any other list. Data Table has the same toolbar built in.',
+    'Each filter is a dropdown of set choices, and its first option means no filter.',
+    'It reports the search and the chosen options; the project filters its own list.',
   ],
   'data-table': [
     'Each column names a field of the row objects with key, and sets label, sortable, and align: "end" for figures.',
@@ -45,7 +70,7 @@ window.Showcase.notes = {
   colours: [
     'Components use semantic tokens only. Palette tokens exist to feed them.',
     'Change --yk21w-primary-seed to re-theme the whole system.',
-    'Backgrounds, surfaces, header and footer never use primary: warm off-white and white in light mode, dark greys in dark mode. Borders are light grey.',
+    'Backgrounds, surfaces, header and footer never use primary: white in light mode, dark greys in dark mode. Greys have no hue.',
     'Header, footer and cards share one background: white in light mode, dark grey in dark mode.',
   ],
   input: ['Pair every input with a visible label through Field, or an aria-label where a label would repeat nearby text.'],

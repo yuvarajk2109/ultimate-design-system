@@ -349,9 +349,15 @@
         html:
           '<div class="yk21w-input-group sc-max-md"><span class="yk21w-input-addon">https://</span><input class="yk21w-input" placeholder="yoursite" aria-label="Website"><span class="yk21w-input-addon">.com</span></div>' +
           '<div class="yk21w-input-group sc-max-md">' + i('mail') + '<input class="yk21w-input" placeholder="Email address" aria-label="Email"></div>' +
-          '<div class="yk21w-input-group sc-max-md">' + i('search') + '<input class="yk21w-input" placeholder="Search files" aria-label="Search files"><button class="yk21w-button yk21w-button-sm">Search</button></div>' +
           '<div class="yk21w-input-group sc-max-md">' + i('lock') + '<input class="yk21w-input" type="password" value="secret-value" aria-label="Password">' +
           S.iconButton('eye', 'Show password', { size: 'yk21w-button-sm', place: 'start' }) + '</div>',
+      },
+      {
+        id: 'button',
+        title: 'With a Button',
+        stack: true,
+        html:
+          '<div class="yk21w-input-row sc-max-md"><div class="yk21w-input-group">' + i('search') + '<input class="yk21w-input" type="search" placeholder="Search files" aria-label="Search files"></div><button type="button" class="yk21w-button">Search</button></div>',
       },
     ],
   });

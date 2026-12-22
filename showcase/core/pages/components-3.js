@@ -473,4 +473,143 @@
       },
     ],
   });
+
+  S.add({
+    id: 'stat',
+    section: 'components',
+    title: 'Stat Tile',
+    icon: 'chart',
+    kind: 'CSS',
+    keywords: 'stat metric figure number kpi dashboard summary',
+    blocks: [
+      {
+        id: 'group',
+        title: 'Group',
+        plain: true,
+        html:
+          '<div class="yk21w-stat-group sc-w-full">' +
+          '<div class="yk21w-card yk21w-stat"><p class="yk21w-stat-label">Revenue this month</p><p class="yk21w-stat-value">48,200</p><p class="yk21w-stat-change yk21w-success">Up 12% on November</p></div>' +
+          '<div class="yk21w-card yk21w-stat"><p class="yk21w-stat-label">Overdue invoices</p><p class="yk21w-stat-value">7</p><p class="yk21w-stat-change yk21w-error">Up 3 on November</p></div>' +
+          '<div class="yk21w-card yk21w-stat"><p class="yk21w-stat-label">Active customers</p><p class="yk21w-stat-value">1,284</p><p class="yk21w-stat-change">Same as November</p></div></div>',
+      },
+    ],
+  });
+
+  S.add({
+    id: 'description-list',
+    section: 'components',
+    title: 'Description List',
+    icon: 'list',
+    kind: 'CSS',
+    keywords: 'description list details key value pairs properties summary',
+    blocks: [
+      {
+        id: 'default',
+        title: 'Default',
+        plain: true,
+        html:
+          '<div class="yk21w-card sc-w-full"><div class="yk21w-card-content"><dl class="yk21w-description-list">' +
+          [['Customer', 'Asha Verma'], ['Order', '10482'], ['Status', 'Paid'], ['Deliver to', '14 Harbour Street, Northgate, second floor']]
+            .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; })
+            .join('') +
+          '</dl></div></div>',
+      },
+    ],
+  });
+
+  S.add({
+    id: 'timeline',
+    section: 'components',
+    title: 'Timeline',
+    icon: 'clock',
+    kind: 'CSS',
+    keywords: 'timeline history activity events audit log feed',
+    blocks: [
+      {
+        id: 'default',
+        title: 'Default',
+        html:
+          '<ol class="yk21w-timeline">' +
+          [['Order placed', '12 January, 9:20'], ['Packed', '12 January, 16:05'], ['Out for delivery', '14 January, 8:10']]
+            .map(function (r) { return '<li class="yk21w-timeline-item"><p class="yk21w-timeline-title">' + r[0] + '</p><p class="yk21w-timeline-meta">' + r[1] + '</p></li>'; })
+            .join('') +
+          '</ol>',
+      },
+    ],
+  });
+
+  function stepper(id, label, attrs) {
+    var button = function (icon, word, step) {
+      return '<span class="yk21w-tooltip"><button type="button" class="yk21w-button yk21w-button-secondary yk21w-button-icon" data-yk21w-step="' + step + '" aria-label="' + word + ' ' + label.toLowerCase() + '">' + i(icon) +
+        '</button><span class="yk21w-tooltip-content" role="tooltip">' + word + ' ' + label.toLowerCase() + '</span></span>';
+    };
+    return (
+      '<div class="yk21w-field"><label class="yk21w-label" for="' + id + '">' + label + '</label>' +
+      '<div class="yk21w-number-stepper" role="group" aria-label="' + label + '" data-yk21w-number-stepper>' + button('minus', 'Decrease', '-1') +
+      '<input class="yk21w-input" id="' + id + '" type="number" ' + attrs + '>' + button('plus', 'Increase', '1') + '</div></div>'
+    );
+  }
+
+  S.add({
+    id: 'number-stepper',
+    section: 'components',
+    title: 'Number Stepper',
+    icon: 'plus',
+    kind: 'Component',
+    keywords: 'number stepper quantity counter increase decrease spin',
+    blocks: [
+      { id: 'default', title: 'Default', html: stepper('sc-qty', 'Quantity', 'value="2" min="1" max="10"') },
+      { id: 'steps', title: 'Decimal Steps', html: stepper('sc-weight', 'Weight', 'value="1.5" min="0" step="0.5"') },
+      { id: 'disabled', title: 'Disabled', html: stepper('sc-seats', 'Seats', 'value="4" disabled') },
+    ],
+  });
+
+  var orders = [
+    ['10482', 'Asha Verma', 'Paid', 'North'],
+    ['10483', 'Tom Reid', 'Pending', 'South'],
+    ['10484', 'Lena Fox', 'Paid', 'South'],
+    ['10485', 'Omar Aziz', 'Refunded', 'North'],
+    ['10486', 'Mia Chen', 'Pending', 'North'],
+  ];
+  function filterSelect(name, label, options) {
+    return '<select class="yk21w-select" name="' + name + '" aria-label="' + label + '"><option value="">' + label + ': all</option>' +
+      options.map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select>';
+  }
+
+  S.add({
+    id: 'filter-bar',
+    section: 'components',
+    title: 'Filter Bar',
+    icon: 'filter',
+    kind: 'Component',
+    keywords: 'filter bar search dropdown reset list toolbar',
+    blocks: [
+      {
+        id: 'default',
+        title: 'Search, Filters and Reset',
+        stack: true,
+        html:
+          '<div class="yk21w-filter-bar" data-yk21w-filter-bar id="sc-fb"><div class="yk21w-input-group">' + i('search') + '<input class="yk21w-input" type="search" placeholder="Search orders" aria-label="Search orders"></div>' +
+          filterSelect('status', 'Status', ['Paid', 'Pending', 'Refunded']) + filterSelect('region', 'Region', ['North', 'South']) +
+          '<span class="yk21w-filter-bar-count" aria-live="polite" id="sc-fb-count"></span>' +
+          '<span class="yk21w-tooltip yk21w-tooltip-start"><button type="button" class="yk21w-button yk21w-button-secondary yk21w-button-icon" data-yk21w-filter-reset aria-label="Reset filters" disabled>' + i('refresh') +
+          '</button><span class="yk21w-tooltip-content" role="tooltip">Reset filters</span></span></div>' +
+          '<ul class="yk21w-grid" id="sc-fb-list" style="margin:0;padding:0;list-style:none"></ul>',
+      },
+    ],
+    mount: function (root) {
+      function show(state) {
+        var found = orders.filter(function (o) {
+          return (!state.filters.status || o[2] === state.filters.status) && (!state.filters.region || o[3] === state.filters.region) &&
+            o.join(' ').toLowerCase().indexOf(state.search.toLowerCase()) >= 0;
+        });
+        root.querySelector('#sc-fb-count').textContent = found.length + (found.length === 1 ? ' order' : ' orders');
+        root.querySelector('#sc-fb-list').innerHTML = found
+          .map(function (o) { return '<li class="yk21w-card"><div class="yk21w-card-content"><p class="yk21w-strong">' + o[1] + '</p><p class="yk21w-muted">' + o[0] + '</p><p class="yk21w-muted">' + o[2] + ', ' + o[3] + '</p></div></li>'; })
+          .join('');
+      }
+      show({ search: '', filters: {} });
+      root.addEventListener('yk21w-filter', function (e) { show(e.detail); });
+    },
+  });
 })();

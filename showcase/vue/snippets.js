@@ -217,6 +217,24 @@ function loadOlder() {
 .chat { block-size: 70dvh; }
 </style>`,
     },
+    'number-stepper': {
+      default: `<label class="yk21w-label" for="qty">Quantity</label>
+<Yk21wNumberStepper label="Quantity" input-id="qty" :min="1" :max="10" v-model="quantity" />`,
+      steps: `<Yk21wNumberStepper label="Weight" :min="0" :step-size="0.5" v-model="weight" />`,
+      disabled: `<Yk21wNumberStepper label="Seats" disabled :model-value="4" />`,
+    },
+    'filter-bar': {
+      default: `<Yk21wFilterBar
+  search-label="Search orders"
+  :filters="[
+    { key: 'status', label: 'Status', options: ['Paid', 'Pending', 'Refunded'] },
+    { key: 'region', label: 'Region', options: ['North', 'South'] },
+  ]"
+  v-model:search="search"
+  v-model:values="values"
+  :count="\`\${found.length} orders\`"
+/>`,
+    },
     pagination: {
       default: `<Yk21wPagination :total="248" v-model:page="page" v-model:page-size="size" @changed="load" />
 <!-- Previous, page of total and next only -->

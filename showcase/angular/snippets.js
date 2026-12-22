@@ -218,6 +218,26 @@ export class Chat {
   }
 }`),
     },
+    'number-stepper': {
+      default: `<label class="yk21w-label" for="qty">Quantity</label>
+<div yk21wNumberStepper label="Quantity" inputId="qty" [min]="1" [max]="10" [(value)]="quantity"></div>`,
+      steps: `<div yk21wNumberStepper label="Weight" [min]="0" [stepSize]="0.5" [(value)]="weight"></div>`,
+      disabled: `<div yk21wNumberStepper label="Seats" disabled [value]="4"></div>`,
+    },
+    'filter-bar': {
+      default: {
+        lang: 'ts',
+        code: `filters = [
+  { key: 'status', label: 'Status', options: ['Paid', 'Pending', 'Refunded'] },
+  { key: 'region', label: 'Region', options: ['North', 'South'] },
+];
+search = signal('');
+values = signal<Record<string, string>>({});
+
+// <div yk21wFilterBar searchLabel="Search orders" [filters]="filters"
+//   [(search)]="search" [(values)]="values" [count]="found().length + ' orders'"></div>`,
+      },
+    },
     pagination: {
       default: `<nav yk21wPagination [total]="248" [(page)]="page" [(pageSize)]="size" (changed)="load($event)"></nav>
 <!-- Previous, page of total and next only -->
