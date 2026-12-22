@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
-import { Yk21wIcon, Yk21wIconButton, Yk21wSidebar, store } from 'yk21.web/vue';
+import { Yk21wIcon, Yk21wIconButton, Yk21wSidebar, store, toast } from 'yk21.web/vue';
 import { Showcase, sectionPages } from './showcase';
 
 const route = useRoute();
+Showcase.keepDemoLinks(toast);
 const side = ref<InstanceType<typeof Yk21wSidebar>>();
 const sections = Showcase.sections.map((s) => ({ ...s, pages: sectionPages(s.id) }));
 const isDark = () => {

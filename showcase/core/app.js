@@ -261,6 +261,7 @@
     btn.nextElementSibling.textContent = label;
   }
 
+  S.keepDemoLinks(window.yk21w.toast);
   shell();
   parse();
   render();

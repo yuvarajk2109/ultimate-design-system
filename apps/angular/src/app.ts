@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { Yk21wIcon, Yk21wIconButton, Yk21wSidebar, store } from 'yk21.web/angular';
+import { Yk21wIcon, Yk21wIconButton, Yk21wSidebar, Yk21wToastService, store } from 'yk21.web/angular';
 import { Showcase, sectionPages } from './showcase';
 
 const THEME_KEY = 'yk21w-showcase-theme';
@@ -37,8 +37,13 @@ const THEME_KEY = 'yk21w-showcase-theme';
   styles: `:host { display: contents; }`,
 })
 export class App {
+  private readonly toasts = inject(Yk21wToastService);
   protected readonly sections = Showcase.sections.map((s) => ({ ...s, pages: sectionPages(s.id) }));
   protected readonly dark = signal(this.isDark());
+
+  constructor() {
+    Showcase.keepDemoLinks((opts) => this.toasts.show(opts));
+  }
 
   private isDark(): boolean {
     const t = document.documentElement.getAttribute('data-theme');

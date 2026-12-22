@@ -24,6 +24,8 @@ interface ShowcaseGlobal {
   sections: { id: string; title: string }[];
   /** A demo block's HTML as a project would write it (see showcase/core/registry.js). */
   markup(html: string): string;
+  /** Keeps clicks on demo links on the page and names the link in a toast. Call once with the app's toast function. */
+  keepDemoLinks(toast: (opts: { tone: 'info'; title: string; message: string; duration: number }) => void): void;
   /** Usage snippets keyed by page id then block id: a template string, or code in another language. */
   snippets: Record<'angular' | 'vue', Record<string, Record<string, string | { lang: string; code: string }>>>;
 }
