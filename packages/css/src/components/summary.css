@@ -1,0 +1,59 @@
+/* Stat Tile, Description List and Timeline: read-only facts. */
+@layer yk21w.components {
+  /* Stat Tile: one figure with its label and change. Sits on a card. */
+  .yk21w-stat-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--yk21w-space-4); }
+  .yk21w-stat { display: grid; align-content: start; gap: var(--yk21w-space-1); min-width: 0; padding: var(--yk21w-space-4); }
+  .yk21w-stat-label { color: var(--yk21w-fg-muted); }
+  .yk21w-stat-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--yk21w-text-2xl);
+    line-height: var(--yk21w-leading-2xl);
+    font-weight: var(--yk21w-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  .yk21w-stat-change { color: var(--yk21w-fg-muted); }
+  .yk21w-stat-change.yk21w-info { color: var(--yk21w-info-fg); }
+  .yk21w-stat-change.yk21w-success { color: var(--yk21w-success-fg); }
+  .yk21w-stat-change.yk21w-warning { color: var(--yk21w-warning-fg); }
+  .yk21w-stat-change.yk21w-error { color: var(--yk21w-error-fg); }
+
+  /* Description List: label and value pairs. A pair that does not fit on one line puts its value underneath. */
+  .yk21w-description-list { min-width: 0; margin: 0; }
+  .yk21w-description-list > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--yk21w-space-1) var(--yk21w-space-4);
+    padding-block: var(--yk21w-space-3);
+  }
+  .yk21w-description-list > div + div { border-block-start: var(--yk21w-border-width) solid var(--yk21w-border); }
+  .yk21w-description-list dt { color: var(--yk21w-fg-muted); }
+  .yk21w-description-list dd { min-width: 0; margin: 0; font-weight: var(--yk21w-weight-medium); overflow-wrap: anywhere; }
+
+  /* Timeline: what has already happened, in order. */
+  .yk21w-timeline { min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .yk21w-timeline-item { position: relative; padding-inline-start: var(--yk21w-space-8); padding-block-end: var(--yk21w-space-6); }
+  .yk21w-timeline-item:last-child { padding-block-end: 0; }
+  .yk21w-timeline-item::before {
+    content: '';
+    position: absolute;
+    inset-block-start: var(--yk21w-space-1);
+    inset-inline-start: 0;
+    width: var(--yk21w-space-4);
+    height: var(--yk21w-space-4);
+    border-radius: var(--yk21w-radius-full);
+    background: var(--yk21w-primary);
+  }
+  .yk21w-timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-block: var(--yk21w-space-4) calc(-1 * var(--yk21w-space-1));
+    inset-inline-start: calc((var(--yk21w-space-4) - var(--yk21w-border-width-strong)) / 2);
+    width: var(--yk21w-border-width-strong);
+    background: var(--yk21w-primary);
+  }
+  .yk21w-timeline-title { font-weight: var(--yk21w-weight-semibold); }
+  .yk21w-timeline-meta { color: var(--yk21w-fg-muted); font-size: var(--yk21w-text-xs); line-height: var(--yk21w-leading-xs); }
+}
