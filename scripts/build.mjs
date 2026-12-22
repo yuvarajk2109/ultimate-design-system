@@ -5,12 +5,13 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync, wa
 import { createHash } from 'node:crypto';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkTints } from './check-tints.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const p = (...parts) => join(root, ...parts);
 
 // Icons that CSS needs as mask images (checkbox ticks, select chevrons and so on).
-const CSS_ICONS = ['check', 'minus', 'chevron-down', 'chevron-right', 'x', 'search', 'calendar'];
+const CSS_ICONS = ['check', 'minus', 'chevron-down', 'chevron-right', 'x', 'search', 'calendar', 'lock'];
 
 function readIcons() {
   const dir = p('packages/icons/svg');
@@ -66,6 +67,9 @@ function iconMaskCss(icons) {
       const svg = i.svg.replace(/stroke="currentColor"/g, 'stroke="black"').replace(/\s+/g, ' ');
       return `  --yk21w-mask-${i.name}: url("data:image/svg+xml,${encodeURIComponent(svg)}");`;
     });
+  // Inputs cannot hold a mask, so the lock they show is an image in a mid grey that reads in both modes.
+  const lock = icons.find((i) => i.name === 'lock').svg.replace(/stroke="currentColor"/g, 'stroke="#808080"').replace(/\s+/g, ' ');
+  lines.push(`  --yk21w-image-lock: url("data:image/svg+xml,${encodeURIComponent(lock)}");`);
   return `@layer yk21w.tokens {\n  :root {\n${lines.join('\n')}\n  }\n}\n`;
 }
 
@@ -136,6 +140,8 @@ function writeManifests() {
 
 function build() {
   const started = Date.now();
+  const tints = checkTints();
+  if (tints.length) throw new Error(`Build stopped: ${tints.length} ${tints.length === 1 ? 'tint' : 'tints'} found\n\n${tints.join('\n\n')}`);
   const edited = handEdits();
   if (edited.length && !process.argv.includes('--force')) {
     throw new Error(

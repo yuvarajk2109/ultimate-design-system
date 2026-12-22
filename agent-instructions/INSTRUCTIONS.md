@@ -26,7 +26,7 @@ The design system decides how things look. Custom styles only place things.
 - Spacing and sizes use the scale tokens (`var(--yk21w-space-4)` and the rest in `reference/tokens.md`), which are multiples of 4px.
 - Colours come only from the semantic tokens in `reference/tokens.md`, such as `var(--yk21w-fg-muted)`, `var(--yk21w-surface)` or `var(--yk21w-border)`. Never hex, rgb, hsl, oklch or named colours, and never palette tokens such as `--yk21w-neutral-200`.
 - Never restyle a system class: no selectors that target `yk21w-` classes, and no overriding of `--yk21w-` tokens except `--yk21w-primary-seed`, which re-themes the primary colour.
-- Never add what the system rules out, even in custom styles: shadows of any kind, gradients, tinted backgrounds (a pale wash of a colour), uppercase text, or font sizes and radii off the 4px scale.
+- Never add what the system rules out, even in custom styles: shadows of any kind, gradients, tints (a pale wash of a colour, a warm or cool grey, a see-through colour, partial opacity), uppercase text, or font sizes and radii off the 4px scale.
 - Use the system's own helper classes before writing styles:
   - Layout: `yk21w-stack` (16px gap), `yk21w-stack-row`, `yk21w-stack-gap-1`, `-2`, `-3`, `-6`, `-8` and `-12` (4px steps), `yk21w-stack-start`, `-center`, `-end`, `-between`, `yk21w-grid` (with `yk21w-grid-sm` or `yk21w-grid-lg`), `yk21w-page` (with `yk21w-page-narrow` or `yk21w-page-wide`). See `reference/layouts/`.
   - Text: `yk21w-text-xs`, `yk21w-text-md`, `yk21w-text-lg`, `yk21w-hero`, `yk21w-display`, `yk21w-strong`, `yk21w-muted`, `yk21w-subtle`, `yk21w-visually-hidden`.
@@ -35,7 +35,7 @@ The design system decides how things look. Custom styles only place things.
 
 ## Missing Designs
 
-Composing existing parts is not a missing design: summary figures as Cards holding a label and a value, or a settings page from Cards, Fields and Switches, need no question. A missing design is a new visual element or variant, such as a badge, a star rating or a coloured panel.
+Composing existing parts is not a missing design: a dashboard from Stat Tiles and a Data Table, or a settings page from Cards, Fields and Switches, need no question. A missing design is a new visual element or variant, such as a badge, a star rating or a coloured panel.
 
 When a request needs one, don't build a look-alike. Tell the user, in this form:
 
@@ -66,6 +66,7 @@ Shape and buttons
 - An icon that sits in a shape sits in a circle: icon buttons, icon tiles and avatars.
 
 Colour
+- Each colour has one job. Solid primary: chosen, current or the main action. Light grey (`surface-hover`, `surface-disabled`): pointed at or disabled. Mid grey (`surface-active`): pressed. White (`surface`): everything else.
 - Page and surfaces stay neutral. Never colour a page, card, header or footer with primary or a status colour.
 - Status (info, success, warning, error) shows through icons, text and borders, never a pale background.
 

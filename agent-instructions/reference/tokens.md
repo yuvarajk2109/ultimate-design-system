@@ -11,9 +11,12 @@ Spacing, sizes and type in custom styles use the scale tokens, which are multipl
 - `--yk21w-bg`
 - `--yk21w-surface`
 - `--yk21w-surface-raised`
-- `--yk21w-surface-sunken`
 - `--yk21w-surface-hover`
 - `--yk21w-surface-active`
+- `--yk21w-surface-disabled`
+- `--yk21w-surface-placeholder`
+- `--yk21w-emphasis`
+- `--yk21w-on-emphasis`
 
 ### Text
 
@@ -27,7 +30,6 @@ Spacing, sizes and type in custom styles use the scale tokens, which are multipl
 
 - `--yk21w-border`
 - `--yk21w-border-strong`
-- `--yk21w-border-subtle`
 - `--yk21w-border-hover`
 
 ### Primary
@@ -36,7 +38,6 @@ Spacing, sizes and type in custom styles use the scale tokens, which are multipl
 - `--yk21w-primary-hover`
 - `--yk21w-primary-active`
 - `--yk21w-primary-fg`
-- `--yk21w-primary-border`
 - `--yk21w-on-primary`
 
 ### Focus and overlay
@@ -49,29 +50,37 @@ Spacing, sizes and type in custom styles use the scale tokens, which are multipl
 
 - `--yk21w-info`
 - `--yk21w-on-info`
+- `--yk21w-info-hover`
+- `--yk21w-info-active`
 - `--yk21w-info-fg`
-- `--yk21w-info-border`
+- `--yk21w-info-accent`
 
 ### Status: success
 
 - `--yk21w-success`
 - `--yk21w-on-success`
+- `--yk21w-success-hover`
+- `--yk21w-success-active`
 - `--yk21w-success-fg`
-- `--yk21w-success-border`
+- `--yk21w-success-accent`
 
 ### Status: warning
 
 - `--yk21w-warning`
 - `--yk21w-on-warning`
+- `--yk21w-warning-hover`
+- `--yk21w-warning-active`
 - `--yk21w-warning-fg`
-- `--yk21w-warning-border`
+- `--yk21w-warning-accent`
 
 ### Status: error
 
 - `--yk21w-error`
 - `--yk21w-on-error`
+- `--yk21w-error-hover`
+- `--yk21w-error-active`
 - `--yk21w-error-fg`
-- `--yk21w-error-border`
+- `--yk21w-error-accent`
 
 ### Data
 

@@ -111,7 +111,7 @@
           '<div class="yk21w-bubble">Default bubble for incoming messages.</div>' +
           '<div class="yk21w-bubble yk21w-bubble-primary" style="align-self:flex-end">Primary bubble for your own messages.</div>' +
           '<div class="yk21w-bubble yk21w-bubble-outline">Outline bubble.</div>' +
-          '<div class="yk21w-bubble yk21w-bubble-subtle">Subtle bubble.</div>' +
+          '<div class="yk21w-bubble yk21w-bubble-outline-primary">Outline primary bubble.</div>' +
           tones.map(function (t) { return '<div class="yk21w-bubble yk21w-bubble-' + t + '">' + cap(t) + ' bubble.</div>'; }).join(''),
       },
       {
@@ -510,10 +510,9 @@
     title: 'Table',
     icon: 'grid',
     kind: 'CSS',
-    keywords: 'table rows columns data grid striped compact',
+    keywords: 'table rows columns data grid compact',
     blocks: [
       { id: 'default', title: 'Default', plain: true, html: table('sc-sel') },
-      { id: 'striped', title: 'Striped', plain: true, html: table('yk21w-table-striped') },
       { id: 'compact', title: 'Compact and Bordered', plain: true, html: table('yk21w-table-compact yk21w-table-bordered') },
     ],
   });

@@ -128,6 +128,23 @@
     return out.join('\n');
   };
 
+  // ---- Demo links ----
+  // Links in the demos lead nowhere (href="#"), and the router would read that as the home page. Every shell calls
+  // this once with its own toast function: the click stays on the page and a toast names the link instead.
+  S.keepDemoLinks = function (toast) {
+    function stay(e) {
+      var link = e.target.closest && e.target.closest('a[href="#"], a[href=""]');
+      if (!link) return;
+      e.preventDefault();
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      var name = link.getAttribute('aria-label') || link.innerText.trim().split('\n')[0] || link.textContent;
+      toast({ tone: 'info', title: 'Link clicked', message: name.replace(/\s+/g, ' ').trim(), duration: 3000 });
+    }
+    // Capture, so it works even where a demo stops the event. auxclick covers the middle button's new tab.
+    document.addEventListener('click', stay, true);
+    document.addEventListener('auxclick', stay, true);
+  };
+
   // Converts any computed CSS colour to #rrggbb by drawing it.
   var ctx;
   S.toHex = function (color) {

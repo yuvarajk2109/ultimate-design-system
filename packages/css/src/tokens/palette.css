@@ -4,11 +4,8 @@
     /* The one value that sets the primary colour: #2C4F89. Keep its lightness between 42% and 56%. */
     --yk21w-primary-seed: oklch(43.2% 0.105 260);
 
-    /* Primary scale, derived from the seed, with chroma scaled from it. Steps 50 to 500, 900 and 950 have a
+    /* Primary scale, derived from the seed, with chroma scaled from it. Steps 300 to 500, 900 and 950 have a
        fixed lightness; 700 and 800 sit evenly between the seed and 900, so they are always darker than it. */
-    --yk21w-primary-50: oklch(from var(--yk21w-primary-seed) 97.5% calc(c * 0.1) h);
-    --yk21w-primary-100: oklch(from var(--yk21w-primary-seed) 95% calc(c * 0.2) h);
-    --yk21w-primary-200: oklch(from var(--yk21w-primary-seed) 90% calc(c * 0.38) h);
     --yk21w-primary-300: oklch(from var(--yk21w-primary-seed) 82% calc(c * 0.58) h);
     --yk21w-primary-400: oklch(from var(--yk21w-primary-seed) 72% calc(c * 0.8) h);
     --yk21w-primary-500: oklch(from var(--yk21w-primary-seed) 62% calc(c * 0.95) h);
@@ -24,12 +21,9 @@
     --yk21w-primary-dark-700: oklch(from var(--yk21w-primary-seed) calc(max(l, 0.55) - 0.04) calc(c * 0.95) h);
     --yk21w-primary-dark-800: oklch(from var(--yk21w-primary-seed) calc(max(l, 0.55) - 0.08) calc(c * 0.9) h);
 
-    /* Neutral: never tinted with the primary. Steps 50 and 100 are a warm off-white for light backgrounds;
-       150 and darker are plain grey, so borders and text are grey and dark mode is a dark grey. */
-    --yk21w-neutral-hue: 91;
+    /* Neutral: pure grey with no hue at any step. */
     --yk21w-neutral-0: oklch(100% 0 0);
-    --yk21w-neutral-50: oklch(97.6% 0.004 var(--yk21w-neutral-hue));
-    --yk21w-neutral-100: oklch(95.6% 0.005 var(--yk21w-neutral-hue));
+    --yk21w-neutral-100: oklch(95.5% 0 0);
     --yk21w-neutral-150: oklch(93.5% 0 0);
     --yk21w-neutral-200: oklch(91% 0 0);
     --yk21w-neutral-300: oklch(82% 0 0);
@@ -45,9 +39,6 @@
     --yk21w-neutral-1000: oklch(15.5% 0 0);
 
     /* Info: a cyan-leaning blue, kept about 40 degrees of hue from primary. */
-    --yk21w-cyan-50: oklch(97% 0.02 216);
-    --yk21w-cyan-100: oklch(94% 0.04 216);
-    --yk21w-cyan-200: oklch(88% 0.07 216);
     --yk21w-cyan-300: oklch(80% 0.1 216);
     --yk21w-cyan-400: oklch(71% 0.12 216);
     --yk21w-cyan-500: oklch(62% 0.12 219);
@@ -58,9 +49,6 @@
     --yk21w-cyan-950: oklch(23% 0.045 222);
 
     /* Success: a leaf green, kept about 40 degrees of hue from primary. */
-    --yk21w-green-50: oklch(97% 0.025 140);
-    --yk21w-green-100: oklch(94% 0.05 140);
-    --yk21w-green-200: oklch(88% 0.09 140);
     --yk21w-green-300: oklch(80% 0.13 140);
     --yk21w-green-400: oklch(71% 0.15 140);
     --yk21w-green-500: oklch(62% 0.15 140);
@@ -70,9 +58,6 @@
     --yk21w-green-900: oklch(29% 0.065 140);
     --yk21w-green-950: oklch(23% 0.05 140);
 
-    --yk21w-amber-50: oklch(97.5% 0.03 85);
-    --yk21w-amber-100: oklch(95% 0.06 85);
-    --yk21w-amber-200: oklch(91% 0.11 85);
     --yk21w-amber-300: oklch(86% 0.15 82);
     --yk21w-amber-400: oklch(80% 0.16 75);
     --yk21w-amber-500: oklch(73% 0.16 68);
@@ -82,9 +67,6 @@
     --yk21w-amber-900: oklch(32% 0.075 50);
     --yk21w-amber-950: oklch(24% 0.055 50);
 
-    --yk21w-red-50: oklch(97% 0.015 22);
-    --yk21w-red-100: oklch(94% 0.035 22);
-    --yk21w-red-200: oklch(88% 0.07 22);
     --yk21w-red-300: oklch(79% 0.12 22);
     --yk21w-red-400: oklch(69% 0.17 24);
     --yk21w-red-500: oklch(61% 0.2 26);

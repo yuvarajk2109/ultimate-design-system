@@ -31,19 +31,27 @@
   }
 
   :is(.yk21w-input, .yk21w-textarea, .yk21w-select):is(:disabled, [aria-disabled='true']) {
-    --_border: var(--yk21w-border-subtle);
-    background: var(--yk21w-surface-sunken);
-    color: var(--yk21w-fg-disabled);
+    --_border: var(--yk21w-border);
+    background-color: var(--yk21w-surface-disabled);
+    color: var(--yk21w-fg-subtle);
     cursor: not-allowed;
   }
+  /* A lock marks a disabled input without relying on colour. Types with their own picker icon keep that instead. */
+  .yk21w-input:disabled:not([type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week']) {
+    padding-inline-end: var(--yk21w-space-10);
+    background-image: var(--yk21w-image-lock);
+    background-position: right var(--yk21w-space-3) center;
+    background-size: var(--yk21w-icon-sm);
+    background-repeat: no-repeat;
+  }
 
-  :is(.yk21w-input, .yk21w-textarea)[readonly] { background: var(--yk21w-surface-sunken); }
+  :is(.yk21w-input, .yk21w-textarea)[readonly] { border-style: dashed; }
 
   /* Validation tones */
-  :is(.yk21w-input, .yk21w-textarea, .yk21w-select):is(.yk21w-error, [aria-invalid='true']) { --_border: var(--yk21w-error); }
-  :is(.yk21w-input, .yk21w-textarea, .yk21w-select).yk21w-warning { --_border: var(--yk21w-warning); }
-  :is(.yk21w-input, .yk21w-textarea, .yk21w-select).yk21w-success { --_border: var(--yk21w-success); }
-  :is(.yk21w-input, .yk21w-textarea, .yk21w-select).yk21w-info { --_border: var(--yk21w-info); }
+  :is(.yk21w-input, .yk21w-textarea, .yk21w-select):is(.yk21w-error, [aria-invalid='true']) { --_border: var(--yk21w-error-accent); }
+  :is(.yk21w-input, .yk21w-textarea, .yk21w-select).yk21w-warning { --_border: var(--yk21w-warning-accent); }
+  :is(.yk21w-input, .yk21w-textarea, .yk21w-select).yk21w-success { --_border: var(--yk21w-success-accent); }
+  :is(.yk21w-input, .yk21w-textarea, .yk21w-select).yk21w-info { --_border: var(--yk21w-info-accent); }
 
   /* Sizes */
   :is(.yk21w-input, .yk21w-select).yk21w-input-sm,
@@ -113,10 +121,11 @@
     }
 
     .yk21w-select option:checked {
-      background: var(--yk21w-surface-active);
-      color: var(--yk21w-fg);
+      background: var(--yk21w-primary);
+      color: var(--yk21w-on-primary);
       font-weight: var(--yk21w-weight-medium);
     }
+    .yk21w-select option:checked:is(:hover, :focus-visible) { background: var(--yk21w-primary-hover); }
 
     .yk21w-select option::checkmark {
       order: 1;
@@ -154,7 +163,7 @@
     outline-offset: -1px;
   }
 
-  .yk21w-input-group:has([aria-invalid='true']) { --_border: var(--yk21w-error); }
+  .yk21w-input-group:has([aria-invalid='true']) { --_border: var(--yk21w-error-accent); }
 
   .yk21w-input-group > .yk21w-input {
     height: 100%;
@@ -175,7 +184,7 @@
     align-items: center;
     align-self: stretch;
     padding: 0 var(--yk21w-space-3);
-    background: var(--yk21w-surface-sunken);
+    background: var(--yk21w-surface);
     color: var(--yk21w-fg-muted);
     white-space: nowrap;
   }
@@ -183,8 +192,12 @@
   .yk21w-input-addon:last-child { border-inline-start: var(--yk21w-border-width) solid var(--yk21w-border); }
 
   .yk21w-input-group > .yk21w-button { margin-inline: var(--yk21w-space-1); }
-  .yk21w-input-group > .yk21w-button:not(.yk21w-button-icon) { height: var(--yk21w-control-sm); }
   .yk21w-input-group > .yk21w-tooltip > .yk21w-button { margin-inline: var(--yk21w-space-1); }
+
+  /* Input Row: a field with its text button beside it, at the same height. Only icon buttons go inside a field. */
+  .yk21w-input-row { display: flex; align-items: center; gap: var(--yk21w-space-2); width: 100%; min-width: 0; }
+  .yk21w-input-row > :is(.yk21w-input, .yk21w-input-group) { flex: 1; min-width: 0; }
+  .yk21w-input-row > .yk21w-button { flex: none; }
 
   /* Search input that collapses to a circular icon button in narrow containers. */
   .yk21w-search {
@@ -238,4 +251,14 @@
       z-index: calc(var(--yk21w-layer-popover) + 1);
     }
   }
+}
+
+/* Number Stepper: a number input between two icon-only buttons. */
+@layer yk21w.components {
+  .yk21w-number-stepper { display: inline-flex; width: fit-content; max-width: 100%; align-items: center; gap: var(--yk21w-space-2); }
+  .yk21w-number-stepper > .yk21w-input { appearance: textfield; width: var(--yk21w-space-20); text-align: center; font-variant-numeric: tabular-nums; }
+  .yk21w-number-stepper > .yk21w-input::-webkit-inner-spin-button,
+  .yk21w-number-stepper > .yk21w-input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+  /* The number stays centred, and the greyed buttons beside it already show it is off, so there is no lock. */
+  .yk21w-number-stepper > .yk21w-input:disabled { padding-inline: var(--yk21w-space-3); background-image: none; }
 }

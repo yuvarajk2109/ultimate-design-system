@@ -20,7 +20,7 @@ Every change to this repository follows these rules, whoever makes it. A change 
 ## Shape
 
 1. Buttons have fully rounded ends. No other text sits in a fully rounded capsule: no pills, tags or labels shaped that way.
-2. Every icon that sits in a shape sits in a circle, never a rounded square: icon-only buttons, icon-only inputs, icon tiles and avatars. Circles are used for nothing else.
+2. Every icon that sits in a shape sits in a circle, never a rounded square: icon-only buttons, icon-only inputs, icon tiles and avatars. The only other circles are controls and small solid markers: radios, switch thumbs, carousel dots, stepper markers and timeline points.
 3. No badges.
 
 ## Buttons
@@ -36,9 +36,17 @@ Every change to this repository follows these rules, whoever makes it. A change 
 4. Every token has a light and a dark value.
 5. The primary colour comes from a single seed token. Nothing hard-codes a primary shade.
 6. Status colours (info, success, warning, error) stay distinct from primary.
-7. Page backgrounds, surfaces, header and footer are never tinted with primary. Light mode sits on a warm off-white page with white surfaces; dark mode on a dark grey page with lighter grey surfaces. Borders are light grey. Neutral tokens never derive from the primary seed.
-8. Header and footer are black and white and share the card background (`surface`): white with dark text in light mode, dark grey with light text in dark mode, separated from the page by a border.
-9. No tinted backgrounds. A background is a neutral surface or a solid fill. Hover, selected and status states use neutral surfaces, borders and coloured icons or text, never a pale wash of a colour.
+7. Page backgrounds, surfaces, header and footer are never tinted. Light mode is a white page with white surfaces, told apart by solid grey borders; dark mode is a dark grey page with lighter grey surfaces. Greys carry no hue, and neutral tokens never derive from the primary seed.
+8. Header and footer are black and white and share the card background (`surface`): white with dark text in light mode, dark grey with light text in dark mode, separated from the page by a border. The one exception is the current header link, which is solid primary like every other current item.
+9. No tints. A background is white, a pure grey or a solid colour: never a pale wash of a colour, never a grey with a hue, never see-through.
+10. Each colour has one job, in every component:
+    - Primary, solid: chosen, current, or the main action.
+    - Light grey (`surface-hover`, `surface-disabled`): pointed at, or disabled.
+    - Mid grey (`surface-active`): pressed.
+    - Status colours: only that status, as an icon, border, text, button or progress fill.
+    - White (`surface`): everything else.
+11. Transparency is allowed only in the dialog and drawer cover, the full-page spinner cover, the skeleton's pulse, and motion that shows or hides something.
+12. `npm run build` runs the tint check, which stops the build on a colour that breaks these rules.
 
 ## Sizing
 

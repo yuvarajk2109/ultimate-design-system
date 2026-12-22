@@ -4,7 +4,7 @@ Kind: CSS: classes on native HTML, no framework component.
 
 Conversational content in a message bubble.
 
-Variants and properties: Variants; start or end alignment; grouping; reactions; collapsible content.
+Variants and properties: Neutral, primary, outline primary, the four events and ghost; start or end alignment; grouping; reactions; collapsible content.
 
 ## Variants
 
@@ -14,7 +14,7 @@ HTML
 <div class="yk21w-bubble">Default bubble for incoming messages.</div>
 <div class="yk21w-bubble yk21w-bubble-primary">Primary bubble for your own messages.</div>
 <div class="yk21w-bubble yk21w-bubble-outline">Outline bubble.</div>
-<div class="yk21w-bubble yk21w-bubble-subtle">Subtle bubble.</div>
+<div class="yk21w-bubble yk21w-bubble-outline-primary">Outline primary bubble.</div>
 <div class="yk21w-bubble yk21w-bubble-info">Info bubble.</div>
 <div class="yk21w-bubble yk21w-bubble-success">Success bubble.</div>
 <div class="yk21w-bubble yk21w-bubble-warning">Warning bubble.</div>

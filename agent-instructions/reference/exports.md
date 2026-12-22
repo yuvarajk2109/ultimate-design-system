@@ -19,6 +19,7 @@ Import Angular items from `yk21.web/angular` and add them to the standalone comp
 | `Yk21wDialog` | `dialog[yk21wDialog]` |
 | `Yk21wDialogClose` | `[yk21wDialogClose]` |
 | `Yk21wFileUpload` | `div[yk21wFileUpload]` |
+| `Yk21wFilterBar` | `div[yk21wFilterBar]` |
 | `Yk21wIcon` | `svg[yk21wIcon]` |
 | `Yk21wIconButton` | `span[yk21wIconButton]` |
 | `Yk21wInputOtp` | `div[yk21wInputOtp]` |
@@ -30,6 +31,7 @@ Import Angular items from `yk21.web/angular` and add them to the standalone comp
 | `Yk21wMenubar` | `div[yk21wMenubar]` |
 | `Yk21wMenubarTrigger` | `button[yk21wMenubarTrigger]` |
 | `Yk21wMessageScroller` | `div[yk21wMessageScroller]` |
+| `Yk21wNumberStepper` | `div[yk21wNumberStepper]` |
 | `Yk21wPagination` | `nav[yk21wPagination]` |
 | `Yk21wSidebar` | `aside[yk21wSidebar]` |
 | `Yk21wTab` | `ng-template[yk21wTab]` |
@@ -45,6 +47,8 @@ Import Angular items from `yk21.web/angular` and add them to the standalone comp
 - `Yk21wAvatar`
 - `Yk21wTabs`
 - `Yk21wPagination`
+- `Yk21wNumberStepper`
+- `Yk21wFilterBar`
 - `Yk21wCalendar`
 - `Yk21wDatePicker`
 - `Yk21wDialog`

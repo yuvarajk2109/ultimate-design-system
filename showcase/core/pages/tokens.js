@@ -4,16 +4,16 @@
 
   // ---- Colours ----
   var groups = [
-    { id: 'backgrounds', title: 'Backgrounds', tokens: ['bg', 'surface', 'surface-raised', 'surface-sunken', 'surface-hover', 'surface-active', 'backdrop'] },
+    { id: 'backgrounds', title: 'Backgrounds', tokens: ['bg', 'surface', 'surface-raised', 'surface-hover', 'surface-active', 'surface-disabled', 'surface-placeholder', 'emphasis', 'on-emphasis', 'backdrop', 'scrim'] },
     { id: 'text', title: 'Text', tokens: ['fg', 'fg-muted', 'fg-subtle', 'fg-disabled', 'fg-inverse'] },
-    { id: 'borders', title: 'Borders and Focus', tokens: ['border', 'border-subtle', 'border-strong', 'border-hover', 'focus-ring'] },
-    { id: 'primary', title: 'Primary', tokens: ['primary', 'primary-hover', 'primary-active', 'primary-fg', 'primary-border', 'on-primary'] },
-    { id: 'info', title: 'Info', tokens: ['info', 'on-info', 'info-fg', 'info-border'] },
-    { id: 'success', title: 'Success', tokens: ['success', 'on-success', 'success-fg', 'success-border'] },
-    { id: 'warning', title: 'Warning', tokens: ['warning', 'on-warning', 'warning-fg', 'warning-border'] },
-    { id: 'error', title: 'Error', tokens: ['error', 'on-error', 'error-fg', 'error-border'] },
+    { id: 'borders', title: 'Borders and Focus', tokens: ['border', 'border-strong', 'border-hover', 'focus-ring'] },
+    { id: 'primary', title: 'Primary', tokens: ['primary', 'primary-hover', 'primary-active', 'primary-fg', 'on-primary'] },
+    { id: 'info', title: 'Info', tokens: ['info', 'info-hover', 'info-active', 'on-info', 'info-fg', 'info-accent'] },
+    { id: 'success', title: 'Success', tokens: ['success', 'success-hover', 'success-active', 'on-success', 'success-fg', 'success-accent'] },
+    { id: 'warning', title: 'Warning', tokens: ['warning', 'warning-hover', 'warning-active', 'on-warning', 'warning-fg', 'warning-accent'] },
+    { id: 'error', title: 'Error', tokens: ['error', 'error-hover', 'error-active', 'on-error', 'error-fg', 'error-accent'] },
     { id: 'data', title: 'Data', tokens: ['data-1', 'data-2', 'data-3', 'data-4', 'data-5', 'data-6', 'data-7', 'data-8'] },
-    { id: 'code', title: 'Code', tokens: ['code-bg', 'code-fg', 'code-keyword', 'code-string', 'code-number', 'code-comment', 'code-function', 'code-tag', 'code-attr', 'code-added', 'code-removed'] },
+    { id: 'code', title: 'Code', tokens: ['code-bg', 'code-fg', 'code-keyword', 'code-string', 'code-number', 'code-comment', 'code-function', 'code-tag', 'code-attr'] },
     { id: 'tooltip', title: 'Tooltip', tokens: ['tooltip-bg', 'tooltip-fg'] },
   ];
 
@@ -39,8 +39,8 @@
     );
   }
 
-  var steps = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
-  var neutralSteps = ['0', '50', '100', '150', '200', '300', '400', '500', '600', '700', '750', '800', '850', '900', '950', '1000'];
+  var steps = ['300', '400', '500', '600', '700', '800', '900', '950'];
+  var neutralSteps = ['0', '100', '150', '200', '300', '400', '500', '600', '700', '750', '800', '850', '900', '950', '1000'];
 
   function scale(name, list) {
     return (

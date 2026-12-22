@@ -19,7 +19,7 @@ The decisions every style and component is built on. Colour has its own rule boo
 ## Principles
 
 - Flat surfaces. Depth comes from surface tone and borders, never shadows.
-- No tints. Backgrounds are neutral surfaces or solid fills, never a pale wash of a colour.
+- No tints. A background is white, a pure grey or a solid colour, and each colour has one job; see [COLOURS.md](COLOURS.md#what-each-colour-means).
 - Native HTML first. A component exists only where native elements cannot provide the behaviour.
 - A class is enough. Adding a component's classes gives a finished, responsive result with no extra CSS.
 - Calm text. No uppercase styling, no separator characters, one heading per block, headings on one line.
@@ -35,7 +35,7 @@ Layout adapts to the space it has, not to named screen sizes. In order of prefer
 
 - Font sizes stay fixed on the 4px scale; they do not scale with the viewport.
 - Everything works from 320px wide.
-- Content-sized components keep their size inside a stretching column: buttons, icon buttons and their tooltip wrappers, toggles, Toggle Group, contained tab lists, checkboxes, radios and switches, links, Kbd, Avatar Group, popover anchors, Calendar, Input OTP and Bubble use `width: fit-content` with `max-width: 100%`. Fields, alerts, cards, tables and groups fill their container.
+- Content-sized components keep their size inside a stretching column: buttons, icon buttons and their tooltip wrappers, toggles, Toggle Group, contained tab lists, checkboxes, radios and switches, links, Kbd, Avatar Group, popover anchors, Number Stepper, Calendar, Input OTP and Bubble use `width: fit-content` with `max-width: 100%`. Fields, alerts, cards, tables and groups fill their container.
 - Touch targets are at least 40px in each direction on touch devices.
 
 ## Spacing and Sizing
@@ -121,7 +121,8 @@ Both fonts ship as woff2 files in the `fonts` folder beside `styles.css`. Nothin
 - Filled controls, such as primary buttons, keep the ring 2px apart from the fill so it stays visible against it.
 - Outlined and plain controls, such as secondary and tertiary buttons, toggles and inputs, draw the ring over their own border, so focus replaces the border instead of adding a second one.
 - Hover, active, selected and disabled states change surface or border tokens only.
-- Disabled controls use `fg-disabled` and keep their layout.
+- Disabled controls use `surface-disabled` with `fg-subtle` text and keep their height. Buttons and inputs add a lock, so the state never relies on colour. Text-only disabled items use `fg-disabled`.
+- Read-only inputs stay white with a dashed border.
 
 ## Motion
 
@@ -169,6 +170,8 @@ The showcase is plain HTML, CSS and JavaScript that opens by double-click after 
 In Angular and Vue modes, examples on CSS pages show their HTML instead: the demo markup with showcase-only wrappers, `sc-*` classes, `sc-hint` explanations, inline handlers and layout-only inline styles removed. Paragraphs that only explain a demo take the `sc-hint` class.
 
 `showcase/core` holds the shell, sidebar, search, mode switch and live demos shared by all three.
+
+Links inside demos use `href="#"`. Clicking one stays on the page and shows a toast naming the link, in the showcase and both demo apps.
 
 `npm run agent-docs` turns the same pages, snippets and notes into `agent-instructions/reference`: one Markdown file per component and layout with its HTML, Angular and Vue examples, cleaned the same way as the HTML panels. A demo driven by a `mount` function also gets that function's source as its plain JavaScript usage.
 

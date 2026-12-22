@@ -7,7 +7,6 @@
     --_fill-hover: var(--yk21w-primary-hover);
     --_fill-active: var(--yk21w-primary-active);
     --_on: var(--yk21w-on-primary);
-    --_fg: var(--yk21w-primary-fg);
     --_size: var(--yk21w-control-md);
 
     display: inline-flex;
@@ -50,21 +49,16 @@
 
   .yk21w-button-tertiary {
     background: transparent;
-    color: var(--_fg);
+    color: var(--yk21w-fg);
   }
   .yk21w-button-tertiary:hover { background: var(--yk21w-surface-hover); }
   .yk21w-button-tertiary:active { background: var(--yk21w-surface-active); }
 
   /* Status styles: solid fills */
-  .yk21w-button-info { --_fill: var(--yk21w-info); --_on: var(--yk21w-on-info); }
-  .yk21w-button-success { --_fill: var(--yk21w-success); --_on: var(--yk21w-on-success); }
-  .yk21w-button-warning { --_fill: var(--yk21w-warning); --_on: var(--yk21w-on-warning); }
-  .yk21w-button-error { --_fill: var(--yk21w-error); --_on: var(--yk21w-on-error); }
-
-  :is(.yk21w-button-info, .yk21w-button-success, .yk21w-button-warning, .yk21w-button-error) {
-    --_fill-hover: oklch(from var(--_fill) calc(l - 0.05) c h);
-    --_fill-active: oklch(from var(--_fill) calc(l - 0.1) c h);
-  }
+  .yk21w-button-info { --_fill: var(--yk21w-info); --_fill-hover: var(--yk21w-info-hover); --_fill-active: var(--yk21w-info-active); --_on: var(--yk21w-on-info); }
+  .yk21w-button-success { --_fill: var(--yk21w-success); --_fill-hover: var(--yk21w-success-hover); --_fill-active: var(--yk21w-success-active); --_on: var(--yk21w-on-success); }
+  .yk21w-button-warning { --_fill: var(--yk21w-warning); --_fill-hover: var(--yk21w-warning-hover); --_fill-active: var(--yk21w-warning-active); --_on: var(--yk21w-on-warning); }
+  .yk21w-button-error { --_fill: var(--yk21w-error); --_fill-hover: var(--yk21w-error-hover); --_fill-active: var(--yk21w-error-active); --_on: var(--yk21w-on-error); }
 
   /* Focus: filled buttons keep the ring apart from the fill; outlined and plain ones draw it over their own border. */
   .yk21w-button:is(.yk21w-button-secondary, .yk21w-button-tertiary):focus-visible { outline-offset: calc(-1 * var(--yk21w-border-width-strong)); }
@@ -84,16 +78,27 @@
   .yk21w-button .yk21w-icon { width: var(--yk21w-icon-md); height: var(--yk21w-icon-md); }
   .yk21w-button-sm .yk21w-icon { width: var(--yk21w-icon-sm); height: var(--yk21w-icon-sm); }
 
-  /* Disabled and loading */
-  .yk21w-button:is(:disabled, [aria-disabled='true']) {
-    background: var(--yk21w-surface-sunken);
-    border-color: var(--yk21w-border-subtle);
-    color: var(--yk21w-fg-disabled);
+  /* Disabled and loading. A lock marks a disabled button without relying on colour; it takes the place of a
+     leading icon. Tertiary and icon-only buttons have no room for one, so they only turn grey. */
+  .yk21w-button:is(:disabled, [aria-disabled='true']):not([aria-busy='true']) {
+    background: var(--yk21w-surface-disabled);
+    border-color: var(--yk21w-border);
+    color: var(--yk21w-fg-subtle);
     cursor: not-allowed;
   }
-  .yk21w-button-tertiary:is(:disabled, [aria-disabled='true']) {
+  .yk21w-button:is(:disabled, [aria-disabled='true']):not([aria-busy='true'], .yk21w-button-tertiary, .yk21w-button-icon)::before {
+    content: '';
+    flex: none;
+    width: var(--yk21w-icon-sm);
+    height: var(--yk21w-icon-sm);
+    background-color: currentColor;
+    mask: var(--yk21w-mask-lock) center / contain no-repeat;
+  }
+  .yk21w-button:is(:disabled, [aria-disabled='true']):not([aria-busy='true'], .yk21w-button-tertiary, .yk21w-button-icon) > .yk21w-icon:first-child:not(:last-child) { display: none; }
+  .yk21w-button-tertiary:is(:disabled, [aria-disabled='true']):not([aria-busy='true']) {
     background: transparent;
     border-color: transparent;
+    color: var(--yk21w-fg-disabled);
   }
 
   .yk21w-button[aria-busy='true'] {
@@ -117,7 +122,7 @@
     margin: auto;
   }
   .yk21w-button-secondary[aria-busy='true'] { --_color: var(--yk21w-fg); }
-  .yk21w-button-tertiary[aria-busy='true'] { --_color: var(--_fg); }
+  .yk21w-button-tertiary[aria-busy='true'] { --_color: var(--yk21w-fg); }
 
   /* Button Group */
   .yk21w-button-group {
