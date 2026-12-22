@@ -8,7 +8,7 @@ Variants and properties: Bordered; interactive.
 
 ## Usage
 
-- Summary figures are cards in a Grid, each holding a short muted label and the value in yk21w-text-lg with yk21w-strong. They need no special component.
+- For a summary figure use a Stat Tile, which is a card with a label, a value and a change.
 
 ## Header, Content and Footer
 

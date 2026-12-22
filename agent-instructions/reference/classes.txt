@@ -37,8 +37,8 @@ yk21w-bubble-group
 yk21w-bubble-info
 yk21w-bubble-more-label
 yk21w-bubble-outline
+yk21w-bubble-outline-primary
 yk21w-bubble-primary
-yk21w-bubble-subtle
 yk21w-bubble-success
 yk21w-bubble-warning
 yk21w-button
@@ -66,7 +66,6 @@ yk21w-card-content
 yk21w-card-footer
 yk21w-card-header
 yk21w-card-interactive
-yk21w-card-sunken
 yk21w-carousel
 yk21w-carousel-buttons
 yk21w-carousel-controls
@@ -125,6 +124,7 @@ yk21w-date-panel-body
 yk21w-date-picker
 yk21w-date-presets
 yk21w-day
+yk21w-description-list
 yk21w-dialog
 yk21w-dialog-bottom
 yk21w-dialog-content
@@ -154,6 +154,8 @@ yk21w-field-message-info
 yk21w-field-message-success
 yk21w-field-message-warning
 yk21w-fieldset-legend
+yk21w-filter-bar
+yk21w-filter-bar-count
 yk21w-footer
 yk21w-footer-bottom
 yk21w-footer-column
@@ -180,6 +182,7 @@ yk21w-input
 yk21w-input-addon
 yk21w-input-group
 yk21w-input-lg
+yk21w-input-row
 yk21w-input-sm
 yk21w-kbd
 yk21w-kbd-combo
@@ -219,6 +222,7 @@ yk21w-nav-panel-grid
 yk21w-nav-panel-link
 yk21w-nav-trigger
 yk21w-num
+yk21w-number-stepper
 yk21w-option
 yk21w-option-hint
 yk21w-otp
@@ -299,6 +303,11 @@ yk21w-stack-gap-6
 yk21w-stack-gap-8
 yk21w-stack-row
 yk21w-stack-start
+yk21w-stat
+yk21w-stat-change
+yk21w-stat-group
+yk21w-stat-label
+yk21w-stat-value
 yk21w-step
 yk21w-step-check
 yk21w-step-hint
@@ -318,7 +327,6 @@ yk21w-tab-panel
 yk21w-table
 yk21w-table-bordered
 yk21w-table-compact
-yk21w-table-striped
 yk21w-table-wrap
 yk21w-tabs
 yk21w-tabs-contained
@@ -327,6 +335,10 @@ yk21w-text-lg
 yk21w-text-md
 yk21w-text-xs
 yk21w-textarea
+yk21w-timeline
+yk21w-timeline-item
+yk21w-timeline-meta
+yk21w-timeline-title
 yk21w-toast
 yk21w-toast-action
 yk21w-toast-message
