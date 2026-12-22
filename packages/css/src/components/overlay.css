@@ -101,10 +101,10 @@
   .yk21w-dialog-full { --_w: 100vw; height: calc(100dvh - var(--yk21w-space-8)); max-height: none; }
 
   /* Alert dialog tones colour the header icon */
-  .yk21w-dialog-info { --_tone: var(--yk21w-info); }
-  .yk21w-dialog-success { --_tone: var(--yk21w-success); }
-  .yk21w-dialog-warning { --_tone: var(--yk21w-warning); }
-  .yk21w-dialog-error { --_tone: var(--yk21w-error); }
+  .yk21w-dialog-info { --_tone: var(--yk21w-info-accent); }
+  .yk21w-dialog-success { --_tone: var(--yk21w-success-accent); }
+  .yk21w-dialog-warning { --_tone: var(--yk21w-warning-accent); }
+  .yk21w-dialog-error { --_tone: var(--yk21w-error-accent); }
 
   /* Sheet placements */
   .yk21w-dialog-side {
